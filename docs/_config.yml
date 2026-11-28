@@ -1,0 +1,10 @@
+title: "Create'a Colony (modified)"
+description: "Modpack-Server: Installation und Mitspielen"
+theme: jekyll-theme-cayman
+lang: de
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+exclude:
+  - _spieler.md

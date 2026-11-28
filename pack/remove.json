@@ -1,0 +1,9 @@
+[
+  { "projectID": 890127,  "name": "Sinytra Connector",            "reason": "Kein Mod im Pack braucht Fabric-Kompatibilitaet; Beta, verlaengert den Start" },
+  { "projectID": 889079,  "name": "Forgified Fabric API",         "reason": "Nur fuer Sinytra Connector noetig" },
+  { "projectID": 533097,  "name": "C2ME",                         "reason": "Alpha-Version, riskant mit Create/Aeronautics/Sable" },
+  { "projectID": 686437,  "name": "Born in Chaos",                "reason": "In der Instanz deaktiviert" },
+  { "projectID": 1019091, "name": "Born In Configuration",        "reason": "In der Instanz deaktiviert" },
+  { "projectID": 1061929, "name": "Chaos Moon",                   "reason": "In der Instanz deaktiviert" },
+  { "projectID": 1419969, "name": "Enhanced Celestials Shader Support", "reason": "In der Instanz deaktiviert (veraltet)" }
+]

@@ -1,0 +1,95 @@
+# Minecraft-Server fuer das Modpack in pack/ (Server-Paket: dist/server.zip, gebaut von scripts/build_pack.py).
+# Start/Update: scripts/deploy.sh   Anleitung: docs/ADMIN.md
+name: createa-colony
+
+services:
+  mc:
+    image: itzg/minecraft-server:java21
+    container_name: createa-colony-mc
+    environment:
+      EULA: "TRUE"
+      TYPE: AUTO_CURSEFORGE
+      # Eigenes (veraendertes) Pack: Mods kommen aus manifest.json im Server-Paket, nicht aus dem CurseForge-Katalog
+      CF_MODPACK_ZIP: /pack/server.zip
+      CF_SLUG: createa-colony-custom
+      # Welche Mods auf den Server gehoeren, entscheidet allein das Server-Paket (sides.json) -
+      # die eingebaute Ausschlussliste des Images wird deshalb abgeschaltet.
+      CF_EXCLUDE_INCLUDE_FILE: ""
+      # Bei jedem Start Mods mit dem Server-Paket abgleichen. Ohne das erkennt das Image eine neue
+      # Version des eigenen ZIPs nicht ("already installed") und behielte die alten Mods (getestet).
+      CF_FORCE_SYNCHRONIZE: "true"
+      # Das Image bringt einen CurseForge-API-Key mit. Eigener Key nur bei Problemen, siehe docs/ADMIN.md.
+      MEMORY: ${MC_MEMORY:-10G}
+      USE_AIKAR_FLAGS: "true"
+      TZ: ${TZ:-Europe/Berlin}
+      MOTD: ${MC_MOTD:-Create'a Colony}
+      DIFFICULTY: ${MC_DIFFICULTY:-normal}
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      WHITELIST: ${MC_WHITELIST:-}
+      OPS: ${MC_OPS:-}
+      RCON_PASSWORD: ${RCON_PASSWORD:?RCON_PASSWORD in .env setzen}
+      VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-10}
+      SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-8}
+      SPAWN_PROTECTION: "0"
+      # Fluggeraete (Create Aeronautics, Jetpacks) sonst "Flying is not enabled"-Kick
+      ALLOW_FLIGHT: "TRUE"
+      # Grosse Modpacks brauchen beim Weltladen laenger als 60 s pro Tick - Watchdog aus
+      MAX_TICK_TIME: "-1"
+    ports:
+      - "${MC_PORT:-25565}:25565/tcp"
+    volumes:
+      - ./data:/data
+      - ./dist:/pack:ro
+      # Mods, die CurseForge nicht automatisch herausgibt, hier ablegen (siehe docs/ADMIN.md)
+      - ./downloads:/downloads
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    stop_grace_period: 2m
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      start_period: 15m
+      interval: 60s
+      retries: 5
+
+  backup:
+    image: itzg/mc-backup
+    container_name: createa-colony-backup
+    depends_on:
+      - mc
+    environment:
+      RCON_HOST: mc
+      RCON_PASSWORD: ${RCON_PASSWORD}
+      BACKUP_INTERVAL: ${BACKUP_INTERVAL:-6h}
+      PRUNE_BACKUPS_DAYS: ${BACKUP_KEEP_DAYS:-7}
+      INITIAL_DELAY: 15m
+      PAUSE_IF_NO_PLAYERS: "true"
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
+    restart: unless-stopped
+
+  # Haelt mc.<domain> bei Cloudflare auf der aktuellen oeffentlichen IP (nur DNS, graue Wolke).
+  # Abschalten bei fester IP: COMPOSE_PROFILES in .env leeren.
+  ddns:
+    image: favonia/cloudflare-ddns:1
+    container_name: createa-colony-ddns
+    profiles: ["ddns"]
+    user: "1000:1000"
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    environment:
+      # (kein ":?" hier - Compose wuerde sonst auch ohne aktives ddns-Profil abbrechen)
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+      DOMAINS: ${MC_DOMAIN:-}
+      PROXIED: "false"
+      IP6_PROVIDER: none
+      TZ: ${TZ:-Europe/Berlin}
+    restart: unless-stopped
+
+networks:
+  default:
+    name: createa-colony

@@ -1,0 +1,19 @@
+{
+  "_info": "Abweichungen von den Standard-Tasten, damit sich im Spiel keine Tasten doppelt belegen. export-pack.ps1 -Keybinds wendet sie auf die key_*-Zeilen der Instanz an (-> pack/overrides/client/options.txt). Tasten-Namen sind Minecraft/GLFW-Namen (US-Lage): key.keyboard.z ist auf deutscher Tastatur die Taste Y, key.keyboard.y die Taste Z. key.keyboard.unknown = nicht belegt.",
+  "overrides": {
+    "key.saveToolbarActivator":                     { "label": "Kreativ-Hotbar speichern",       "was": "key.keyboard.c",          "key": "key.keyboard.unknown",          "why": "kollidierte mit Rucksack/TaCZ/Kanonen" },
+    "key.loadToolbarActivator":                     { "label": "Kreativ-Hotbar laden",           "was": "key.keyboard.x",          "key": "key.keyboard.unknown",          "why": "Taste fuer TaCZ-Nahkampf frei" },
+    "iris.keybind.reload":                          { "label": "Shader neu laden",                "was": "key.keyboard.r",          "key": "key.keyboard.unknown",          "why": "R = Waffe nachladen" },
+    "iris.keybind.shaderPackSelection":             { "label": "Shader auswählen",               "was": "key.keyboard.o",          "key": "key.keyboard.k:SHIFT",          "why": "O = TaCZ Interagieren; Shader an/aus bleibt K" },
+    "gui.xaero_enlarge_map":                        { "label": "Minimap vergrößern",            "was": "key.keyboard.z",          "key": "key.keyboard.unknown",          "why": "Taste = Zoom" },
+    "gui.xaero_new_waypoint":                       { "label": "Neuer Wegpunkt",                  "was": "key.keyboard.b",          "key": "key.keyboard.n",                "why": "B = Rucksack oeffnen" },
+    "key.effortlessbuilding.undo.desc":             { "label": "Effortless Building: Rückgängig", "was": "key.keyboard.z",        "key": "key.keyboard.y:CONTROL",        "why": "wie gewohnt Strg+Z" },
+    "key.effortlessbuilding.redo.desc":             { "label": "Effortless Building: Wiederholen", "was": "key.keyboard.y",         "key": "key.keyboard.z:CONTROL",        "why": "wie gewohnt Strg+Y" },
+    "key.effortlessbuilding.open_radial_menu":      { "label": "Effortless Building: Radialmenü", "was": "key.keyboard.left.alt",  "key": "key.keyboard.grave.accent",     "why": "Alt = Create-Werkzeugkasten/-Menue" },
+    "key.effortlessbuilding.open_modifiers_screen": { "label": "Effortless Building: Modifikatoren", "was": "key.keyboard.keypad.add", "key": "key.keyboard.keypad.multiply", "why": "Num + = Sofort-Wegpunkt" },
+    "key.constructionwand.void_sack_toggle":        { "label": "Bauzauberstab: Void-Sack",        "was": "key.keyboard.m",          "key": "key.keyboard.period",           "why": "M = Weltkarte" },
+    "key.curios.open.desc":                         { "label": "Curios-Inventar",                 "was": "key.keyboard.g",          "key": "key.keyboard.apostrophe",       "why": "G = Feuermodus; Curios auch ueber Knopf im Inventar" },
+    "key.tacz.melee.desc":                          { "label": "TaCZ: Nahkampf",                  "was": "key.keyboard.v",          "key": "key.keyboard.x",                "why": "V = Zielfernrohr (war in TaCZ doppelt)" },
+    "key.tacz.refit.desc":                          { "label": "TaCZ: Waffe umbauen",             "was": "key.keyboard.z",          "key": "key.keyboard.semicolon",        "why": "Taste = Zoom" }
+  }
+}

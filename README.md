@@ -1,0 +1,150 @@
+# Create'a Colony (modified): Minecraft-Server
+
+Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) mit Create, MineColonies, Create Aeronautics und rund 120 Mods, plus alles für den eigenen Server:
+
+- **Spieler**: Client-ZIP herunterladen, in der CurseForge-App importieren, verbinden. Anleitung unten und als Webseite unter [GitHub Pages](docs/index.md).
+- **Admin**: Docker-Container auf einem Linux-Server, Erreichbarkeit über Cloudflare-DNS. Siehe **[docs/ADMIN.md](docs/ADMIN.md)**.
+- **Pack-Pflege**: Die Modliste liegt als Text in [`pack/`](pack). Daraus entstehen bei jedem Release ein Client- und ein Server-Paket mit identischen Mod-Versionen.
+
+<!-- SPIELER:START -->
+<!-- Erzeugt aus docs/_spieler.md - dort aendern, dann: python3 scripts/build_pack.py --docs -->
+
+## Mitspielen
+
+| | |
+|---|---|
+| **Server-Adresse** | `mc.example.com` |
+| **Pack-Version** | 1.0.0 |
+| **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
+| **Arbeitsspeicher fürs Spiel** | 8 GB |
+
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.0)](https://github.com/OWNER/REPO/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/OWNER/REPO/releases)
+
+### 1. Was du brauchst
+
+- **Minecraft Java Edition** (gekauft, mit Microsoft-Konto)
+- **CurseForge-App**: <https://www.curseforge.com/download/app>. Java und Minecraft-Launcher bringt sie selbst mit.
+- PC mit **mindestens 16 GB RAM**; davon bekommt das Spiel 8 GB. Etwa 3 GB freier Speicherplatz.
+- Dein **Minecraft-Name auf der Whitelist**: Schick ihn dem Admin, sonst kommst du nicht auf den Server.
+
+### 2. Modpack herunterladen
+
+Lade oben die **Client-ZIP** herunter. **Nicht entpacken.** Die ZIP enthält keine Mods, sondern nur die Liste, die CurseForge dann selbst herunterlädt, plus Einstellungen und Tastenbelegung.
+
+### 3. In CurseForge importieren
+
+1. CurseForge öffnen und links **Minecraft** wählen.
+2. Oben rechts **„+ Create Custom Profile“** (Benutzerdefiniertes Profil erstellen) anklicken.
+3. Im Fenster unten auf **„Import“** klicken und die heruntergeladene ZIP auswählen.
+4. Warten, bis alle Mods geladen sind (je nach Internet ein paar Minuten).
+5. **Arbeitsspeicher einstellen:** Beim Profil auf **⋮ → Profile Options** gehen, „Use System Memory Settings“ ausschalten und **8192 MB** einstellen.
+   Mit weniger stürzt das Spiel beim Betreten der Welt ab (`OutOfMemoryError`).
+6. **Play** drücken. Der erste Start dauert 2–5 Minuten.
+
+> Lieber **Prism Launcher**? Dort geht es über *Instanz hinzufügen → Importieren → ZIP-Datei*. Prism meldet manchmal Mods, die man im Browser selbst herunterladen muss; folge dann dem angezeigten Link.
+
+### 4. Auf den Server
+
+**Mehrspieler → Server hinzufügen** → Adresse **`mc.example.com`** → Fertig → Beitreten.
+
+Beim ersten Betreten lädt die Welt eine Weile, das ist bei so vielen Mods normal.
+
+### 5. Tastenbelegung
+
+Das Pack bringt eine aufgeräumte Tastenbelegung mit, damit sich keine Tasten doppelt belegen. Geändert gegenüber dem Standard:
+
+| Aktion | vorher | jetzt (deutsche Tastatur) |
+|---|---|---|
+| Kreativ-Hotbar speichern | `C` | nicht belegt |
+| Kreativ-Hotbar laden | `X` | nicht belegt |
+| Shader neu laden | `R` | nicht belegt |
+| Shader auswählen | `O` | **`Shift + K`** |
+| Minimap vergrößern | `Y` | nicht belegt |
+| Neuer Wegpunkt | `B` | **`N`** |
+| Effortless Building: Rückgängig | `Y` | **`Strg + Z`** |
+| Effortless Building: Wiederholen | `Z` | **`Strg + Y`** |
+| Effortless Building: Radialmenü | `linke Alt` | **`^`** |
+| Effortless Building: Modifikatoren | `Num +` | **`Num *`** |
+| Bauzauberstab: Void-Sack | `M` | **`.`** |
+| Curios-Inventar | `G` | **`Ä`** |
+| TaCZ: Nahkampf | `V` | **`X`** |
+| TaCZ: Waffe umbauen | `Y` | **`Ö`** |
+
+Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten nur mit Waffe in der Hand, TFMG-Tasten nur im Fahrzeug, JEI-Tasten nur im Rezeptfenster), sind absichtlich so.
+Ändern kannst du alles unter *Optionen → Steuerung → Tastenbelegung*; dort zeigt Minecraft die Taste so an, wie sie auf deiner Tastatur heißt.
+
+**Shader:** Iris ist dabei, mit BSL und Complementary Reimagined. **K** schaltet Shader an und aus, **Shift + K** öffnet die Auswahl. Bei Rucklern als Erstes die Shader ausschalten.
+
+### 6. Updates
+
+Wenn der Admin eine neue Version ankündigt:
+
+1. Neue Client-ZIP herunterladen ([Download](https://github.com/OWNER/REPO/releases/latest/download/createa-colony-client.zip)) und wie oben **als neues Profil importieren**.
+2. Arbeitsspeicher wieder auf 8192 MB stellen.
+3. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
+
+Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
+
+### 7. Wenn etwas nicht geht
+
+| Problem | Lösung |
+|---|---|
+| Absturz beim Laden oder beim Betreten der Welt, `OutOfMemoryError` | Arbeitsspeicher auf 8192 MB stellen (Schritt 3.5) |
+| „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
+| „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
+| „Connection timed out“ | Adresse `mc.example.com` prüfen. Ist der Server an? Frag den Admin |
+| Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken, in den Distant-Horizons-Einstellungen die LOD-Sichtweite senken |
+| Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
+
+[Modliste](docs/modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub](https://github.com/OWNER/REPO)
+<!-- SPIELER:END -->
+
+## Aufbau des Repos
+
+| Pfad | Inhalt |
+|---|---|
+| `pack/pack.json` | Name, Version, Minecraft/NeoForge-Version, Server-Adresse |
+| `pack/mods.json` | Modliste (CurseForge-Projekt- und Datei-IDs, Seite client/server/both, Abhängigkeiten); erzeugt von `export-pack.ps1` |
+| `pack/remove.json`, `pack/add.json` | Mods, die beim Export entfernt bzw. ergänzt werden |
+| `pack/sides.json` | Mods, die nur auf den Client (oder nur auf den Server) gehören |
+| `pack/keybinds.json` | Änderungen an der Tastenbelegung |
+| `pack/overrides/` | Configs: `common/` für beide, `client/` nur für den Client (inkl. `options.txt` mit Tasten) |
+| `scripts/export-pack.ps1` | CurseForge-Instanz (Windows) → `pack/` |
+| `scripts/build_pack.py` | Kompatibilitätsprüfung + Bau von `dist/*-client-*.zip` und `dist/*-server-*.zip` |
+| `scripts/deploy.sh` | Server: Release holen, Server-Paket bauen, Container starten |
+| `docker-compose.yml` | Minecraft (`itzg/minecraft-server`), Backups (`itzg/mc-backup`), DDNS (`favonia/cloudflare-ddns`) |
+| `docs/` | Spieler-Seite (GitHub Pages), Modliste, Admin-Anleitung |
+
+## Pack ändern und neue Version veröffentlichen
+
+1. In der CurseForge-App die Vorlagen-Instanz ändern (Mods hinzufügen/entfernen/aktualisieren, Configs anpassen) und **einmal starten**, um zu prüfen, dass sie lädt.
+2. Exportieren und prüfen (Windows, im Repo-Ordner):
+   ```powershell
+   ./scripts/export-pack.ps1 -Keybinds
+   python scripts/build_pack.py --docs
+   ```
+   `build_pack.py` bricht ab, wenn eine Pflicht-Abhängigkeit fehlt, eine Version nicht passt, eine harte Inkompatibilität besteht oder ein Server-Mod einen reinen Client-Mod braucht.
+   Neue Client-only-Mods in `pack/sides.json` eintragen.
+3. Version in `pack/pack.json` erhöhen, dann `python scripts/build_pack.py --docs` (aktualisiert Seite und README).
+4. Committen, Tag setzen und pushen:
+   ```powershell
+   git commit -am "Pack 1.0.1: ..."
+   git tag v1.0.1
+   git push origin main --tags
+   ```
+   Die GitHub Action baut Client- und Server-ZIP und hängt sie ans Release. Die Webseite verlinkt automatisch das neueste Release.
+5. Admin: `scripts/deploy.sh` auf dem Server ausführen ([ADMIN.md](docs/ADMIN.md#updates)).
+
+## Bekannte Punkte (Stand 1.0.0)
+
+- Statisch geprüft: Bei 324 von 326 Pflicht-Abhängigkeiten passen die Versionen, keine Inkompatibilität. Vier Mods geben fälschlich Minecraft `[1.21,1.21.1)` an, laden aber.
+- Server-Probelauf (Docker, 2026-11-28): Alle 106 Server-Mods laden aus der CurseForge-API, keiner muss von Hand heruntergeladen werden. Welt erzeugt, `Done`, Healthcheck ok. Ein Update auf eine neue Pack-Version (Mod entfernt) und der Rollback (Mod wieder da) werden beim Neustart übernommen.
+- Client-Paket noch nicht als Import getestet: Die bisherige Instanz lädt bis in die Welt (mit 4 GB RAM dann Absturz wegen Speicher, deshalb 8 GB).
+- Weitere Fehler in den Mods selbst: *Create: Tracks* nutzt ungültige Namen in Tags und Loot-Tabellen, einige Tracks-Blöcke lassen sich deshalb evtl. nicht mit dem passenden Werkzeug abbauen bzw. droppen nichts. *Aeronautics: No Horizon* meldet einen doppelten Eintrag im Kreativmenü (abgefangen). *Sable* kennt zwei Copycat-Blöcke nicht. *Steam 'n' Rails* meldet Loot-Tabellen für Holzarten anderer, nicht installierter Mods.
+- Kleinere Fehler in den Mods selbst, nicht durch die Kombination: Create Radar hat leere Modell-Dateien (einige Blöcke ohne Modell), ein paar Rezepte von *CBC: Advanced Technologies*, *Midgard*, *Create Deco* und *Create: Steel Armor Blocks* laden nicht, *CBC: Going Ballistic* kennt einige Munitionsarten von *CBC: Advanced Technologies* nicht.
+- *Fresh Animations* (Resourcepack) wirkt nur mit den Mods *Entity Model Features* und *Entity Texture Features*, die nicht im Pack sind.
+- Alpha- bzw. inoffizielle Mods: Steam 'n' Rails 0.3.0-alpha.2, TaCZ und Citadel (inoffizielle Ports), Create: Going Nuclear. Backups laufen deshalb automatisch alle 6 Stunden.
+
+## Lizenz der Inhalte
+
+Das Repo enthält **keine Mod-Dateien**, nur CurseForge-IDs und Configs. Die Mods lädt CurseForge bzw. der Server direkt bei den Autoren herunter.

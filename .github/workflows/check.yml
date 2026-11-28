@@ -1,0 +1,32 @@
+name: Pack pruefen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kompatibilitaet pruefen und Pakete bauen
+        run: python3 scripts/build_pack.py
+      - name: Doku aktuell? (docs/index.md, README, Modliste)
+        run: |
+          python3 scripts/build_pack.py --docs --check
+          git diff --exit-code -- docs README.md || {
+            echo "::error::Doku ist nicht aktuell - lokal 'python scripts/build_pack.py --docs' ausfuehren und committen"; exit 1; }
+      - name: Keine Geheimnisse im Repo
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$'; then echo "::error::.env ist eingecheckt"; exit 1; fi
+          if git grep -nE '\$2a\$10\$[A-Za-z0-9./]{20,}|CLOUDFLARE_API_TOKEN=[A-Za-z0-9_-]{20,}' -- . ':!*.md'; then
+            echo "::error::Moeglicher API-Key im Repo"; exit 1; fi
+      - name: docker-compose gueltig
+        run: |
+          printf 'RCON_PASSWORD=ci\n' > .env
+          docker compose config --quiet
+          docker compose --profile ddns config --quiet

@@ -1,0 +1,11 @@
+{
+  "name": "Create'a Colony (modified)",
+  "slug": "createa-colony",
+  "version": "1.0.0",
+  "author": "SbeevYT (Basis), angepasst",
+  "minecraft": "1.21.1",
+  "loader": "neoforge-21.1.268",
+  "recommendedRamMB": 8192,
+  "serverAddress": "mc.example.com",
+  "repository": "OWNER/REPO"
+}
