@@ -71,6 +71,29 @@ services:
       - ./backups:/backups
     restart: unless-stopped
 
+  # Ohne oeffentliche IP (DS-Lite/CGNAT): Verbindung zum frp-Server auf einem VPS aufbauen,
+  # der Minecraft-Spieler annimmt und hierher weiterreicht. Aktivieren: COMPOSE_PROFILES=relay
+  # Gegenstueck auf dem VPS: relay/vps/  -  Anleitung: docs/ADMIN.md
+  relay:
+    image: fatedier/frpc:v0.72.0
+    container_name: createa-colony-frpc
+    profiles: ["relay"]
+    command: ["-c", "/etc/frp/frpc.toml"]
+    depends_on:
+      - mc
+    environment:
+      # (kein ":?" hier - Compose wuerde sonst auch ohne aktives relay-Profil abbrechen)
+      FRP_SERVER: ${FRP_SERVER:-}
+      FRP_SERVER_PORT: ${FRP_SERVER_PORT:-7000}
+      FRP_TOKEN: ${FRP_TOKEN:-}
+      FRP_PUBLIC_PORT: ${FRP_PUBLIC_PORT:-25565}
+    volumes:
+      - ./relay/frpc.toml:/etc/frp/frpc.toml:ro
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+
   # Haelt mc.<domain> bei Cloudflare auf der aktuellen oeffentlichen IP (nur DNS, graue Wolke).
   # Abschalten bei fester IP: COMPOSE_PROFILES in .env leeren.
   ddns:

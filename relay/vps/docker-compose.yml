@@ -1,0 +1,23 @@
+# Laeuft auf dem VPS (Weiterleitung), NICHT auf dem Minecraft-Server.
+# Einrichtung: docs/ADMIN.md, Abschnitt "Ohne oeffentliche IP: Weiterleitung ueber einen VPS".
+#   cd /opt/createa-colony-relay && cp .env.example .env && nano .env && docker compose up -d
+name: createa-colony-relay
+
+services:
+  frps:
+    image: fatedier/frps:v0.72.0
+    container_name: createa-colony-frps
+    command: ["-c", "/etc/frp/frps.toml"]
+    environment:
+      FRP_TOKEN: ${FRP_TOKEN:?FRP_TOKEN in .env setzen (gleicher Wert wie auf dem Minecraft-Server)}
+      FRP_SERVER_PORT: ${FRP_SERVER_PORT:-7000}
+      FRP_PUBLIC_PORT: ${FRP_PUBLIC_PORT:-25565}
+    ports:
+      - "${FRP_SERVER_PORT:-7000}:${FRP_SERVER_PORT:-7000}/tcp"   # Verbindung vom Heim-Server
+      - "${FRP_PUBLIC_PORT:-25565}:${FRP_PUBLIC_PORT:-25565}/tcp" # Minecraft-Spieler
+    volumes:
+      - ./frps.toml:/etc/frp/frps.toml:ro
+    read_only: true
+    cap_drop: [all]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped

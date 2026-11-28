@@ -113,7 +113,8 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | `scripts/export-pack.ps1` | CurseForge-Instanz (Windows) → `pack/` |
 | `scripts/build_pack.py` | Kompatibilitätsprüfung + Bau von `dist/*-client-*.zip` und `dist/*-server-*.zip` |
 | `scripts/deploy.sh` | Server: Release holen, Server-Paket bauen, Container starten |
-| `docker-compose.yml` | Minecraft (`itzg/minecraft-server`), Backups (`itzg/mc-backup`), DDNS (`favonia/cloudflare-ddns`) |
+| `docker-compose.yml` | Minecraft (`itzg/minecraft-server`), Backups (`itzg/mc-backup`), Weiterleitung zum VPS (`frpc`, Profil `relay`), DDNS (Profil `ddns`, nur mit öffentlicher IP) |
+| `relay/` | frp-Weiterleitung: `frpc.toml` (Heim-Server), `vps/` (frps auf dem VPS mit öffentlicher IP) |
 | `docs/` | Spieler-Seite (GitHub Pages), Modliste, Admin-Anleitung |
 
 ## Pack ändern und neue Version veröffentlichen

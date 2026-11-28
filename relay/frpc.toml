@@ -1,0 +1,23 @@
+# frp-Client: laeuft neben dem Minecraft-Server (docker-compose.yml, Profil "relay")
+# und baut von innen eine Verbindung zum VPS auf - keine oeffentliche IP / Portfreigabe noetig.
+# Werte kommen aus .env (FRP_SERVER, FRP_TOKEN, FRP_PUBLIC_PORT).
+serverAddr = "{{ .Envs.FRP_SERVER }}"
+serverPort = {{ .Envs.FRP_SERVER_PORT }}
+
+auth.method = "token"
+auth.token = "{{ .Envs.FRP_TOKEN }}"
+
+# Verbindung zum VPS verschluesseln (Standard ab frp 0.50, hier ausdruecklich)
+transport.tls.enable = true
+# Verbindung bei Abbruch neu aufbauen, nicht beenden
+loginFailExit = false
+
+log.to = "console"
+log.level = "info"
+
+[[proxies]]
+name = "minecraft"
+type = "tcp"
+localIP = "mc"
+localPort = 25565
+remotePort = {{ .Envs.FRP_PUBLIC_PORT }}

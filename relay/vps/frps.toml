@@ -1,0 +1,17 @@
+# frp-Server auf dem VPS: nimmt Minecraft-Verbindungen auf FRP_PUBLIC_PORT an und reicht sie
+# durch die Verbindung, die der Heim-Server (frpc) aufgebaut hat, weiter.
+bindPort = {{ .Envs.FRP_SERVER_PORT }}
+
+auth.method = "token"
+auth.token = "{{ .Envs.FRP_TOKEN }}"
+
+# Nur Clients mit TLS annehmen
+transport.tls.force = true
+
+# Clients duerfen nur diesen einen Port oeffnen (nichts anderes auf dem VPS kapern)
+allowPorts = [
+  { single = {{ .Envs.FRP_PUBLIC_PORT }} }
+]
+
+log.to = "console"
+log.level = "info"
