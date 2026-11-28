@@ -9,12 +9,12 @@ title: Mitspielen
 
 | | |
 |---|---|
-| **Server-Adresse** | `mc.example.com` |
+| **Server-Adresse** | `mc.mtm-elecetric.uk` |
 | **Pack-Version** | 1.0.0 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.0)](https://github.com/OWNER/REPO/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/OWNER/REPO/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ## 1. Was du brauchst
 
@@ -41,7 +41,7 @@ Lade oben die **Client-ZIP** herunter. **Nicht entpacken.** Die ZIP enthält kei
 
 ## 4. Auf den Server
 
-**Mehrspieler → Server hinzufügen** → Adresse **`mc.example.com`** → Fertig → Beitreten.
+**Mehrspieler → Server hinzufügen** → Adresse **`mc.mtm-elecetric.uk`** → Fertig → Beitreten.
 
 Beim ersten Betreten lädt die Welt eine Weile, das ist bei so vielen Mods normal.
 
@@ -75,7 +75,7 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 Wenn der Admin eine neue Version ankündigt:
 
-1. Neue Client-ZIP herunterladen ([Download](https://github.com/OWNER/REPO/releases/latest/download/createa-colony-client.zip)) und wie oben **als neues Profil importieren**.
+1. Neue Client-ZIP herunterladen ([Download](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)) und wie oben **als neues Profil importieren**.
 2. Arbeitsspeicher wieder auf 8192 MB stellen.
 3. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
 
@@ -88,8 +88,8 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | Absturz beim Laden oder beim Betreten der Welt, `OutOfMemoryError` | Arbeitsspeicher auf 8192 MB stellen (Schritt 3.5) |
 | „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
-| „Connection timed out“ | Adresse `mc.example.com` prüfen. Ist der Server an? Frag den Admin |
+| „Connection timed out“ | Adresse `mc.mtm-elecetric.uk` prüfen. Ist der Server an? Frag den Admin |
 | Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken, in den Distant-Horizons-Einstellungen die LOD-Sichtweite senken |
 | Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
 
-[Modliste](modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub](https://github.com/OWNER/REPO)
+[Modliste](modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub](https://github.com/M-0-K/createa-colony-server)

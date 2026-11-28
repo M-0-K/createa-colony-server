@@ -59,7 +59,7 @@ Läuft Docker schon für andere Anwendungen, nur prüfen: `docker compose versio
 
 ```bash
 sudo mkdir -p /opt/createa-colony && sudo chown $USER: /opt/createa-colony
-git clone https://github.com/OWNER/REPO.git /opt/createa-colony
+git clone https://github.com/M-0-K/createa-colony-server.git /opt/createa-colony
 cd /opt/createa-colony
 cp .env.example .env
 chmod 600 .env
@@ -70,7 +70,7 @@ Die Variablen in `.env`:
 
 | Variable | Bedeutung |
 |---|---|
-| `MC_DOMAIN` | Name, unter dem die Spieler verbinden, z. B. `mc.example.com`. Die Domain muss bei Cloudflare liegen. |
+| `MC_DOMAIN` | Name, unter dem die Spieler verbinden, hier `mc.mtm-elecetric.uk`. Die Domain muss bei Cloudflare liegen. |
 | `CLOUDFLARE_API_TOKEN` | Token aus Schritt 2.1 |
 | `COMPOSE_PROFILES` | `ddns` = DDNS-Container läuft mit (bei wechselnder Heim-IP). Bei fester IP leer lassen und den A-Record einmal von Hand setzen. |
 | `MC_PORT` | Port nach außen, Standard `25565` |
@@ -96,7 +96,7 @@ Die Variablen in `.env`:
    Die **orange Wolke (Proxy) darf nicht an sein**, weil Cloudflare-Proxy und Cloudflare Tunnel kein Minecraft-Protokoll durchlassen. Prüfen:
    ```bash
    docker compose logs ddns | tail     # sollte das Setzen des A-Records für mc.<domain> melden, keine Fehler
-   dig +short mc.example.com           # muss deine öffentliche IP zeigen, keine Cloudflare-IP (104.x / 172.6x.x)
+   dig +short mc.mtm-elecetric.uk          # muss deine öffentliche IP zeigen, keine Cloudflare-IP (104.x / 172.6x.x)
    curl -4 -s https://ifconfig.me      # deine öffentliche IP zum Vergleich
    ```
 
@@ -195,7 +195,7 @@ docker compose up -d mc
 cd /opt/createa-colony && docker compose down
 tar -czf ~/createa-colony-umzug.tgz data .env backups
 # neuer Server: Docker installieren (Schritt 1), dann
-git clone https://github.com/OWNER/REPO.git /opt/createa-colony
+git clone https://github.com/M-0-K/createa-colony-server.git /opt/createa-colony
 tar -xzf ~/createa-colony-umzug.tgz -C /opt/createa-colony
 cd /opt/createa-colony && scripts/deploy.sh
 ```
@@ -210,4 +210,4 @@ Router-Freigabe auf die neue Maschine umstellen. Der DDNS-Container trägt die n
 | `createa-colony-backup` | `itzg/mc-backup` | Backups über RCON (speichert vorher die Welt) |
 | `createa-colony-ddns` | `favonia/cloudflare-ddns` | Hält `mc.<domain>` bei Cloudflare auf der aktuellen öffentlichen IP (nur mit `COMPOSE_PROFILES=ddns`) |
 
-Welche Mods auf dem Server landen, bestimmt allein das Server-Paket. Client-Mods (Sodium, Iris, Distant Horizons usw.) fehlen dort absichtlich, siehe [`pack/sides.json`](https://github.com/OWNER/REPO/blob/main/pack/sides.json).
+Welche Mods auf dem Server landen, bestimmt allein das Server-Paket. Client-Mods (Sodium, Iris, Distant Horizons usw.) fehlen dort absichtlich, siehe [`pack/sides.json`](https://github.com/M-0-K/createa-colony-server/blob/main/pack/sides.json).

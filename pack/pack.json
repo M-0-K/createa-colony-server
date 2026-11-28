@@ -6,6 +6,6 @@
   "minecraft": "1.21.1",
   "loader": "neoforge-21.1.268",
   "recommendedRamMB": 8192,
-  "serverAddress": "mc.example.com",
-  "repository": "OWNER/REPO"
+  "serverAddress": "mc.mtm-elecetric.uk",
+  "repository": "M-0-K/createa-colony-server"
 }
