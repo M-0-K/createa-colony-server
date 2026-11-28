@@ -93,7 +93,8 @@ Die Variablen in `.env`:
    ```
    Hinweis: Docker setzt veröffentlichte Ports an `ufw` vorbei durch. Der Port ist also auch ohne die Regel offen, die Regel dokumentiert es aber.
 3. **DNS** (Cloudflare): Der DDNS-Container legt `mc.<domain>` selbst als A-Record an und hält ihn aktuell, mit **grauer Wolke (DNS only)**.
-   Die **orange Wolke (Proxy) darf nicht an sein**, weil Cloudflare-Proxy und Cloudflare Tunnel kein Minecraft-Protokoll durchlassen. Prüfen:
+   Die **orange Wolke (Proxy) darf nicht an sein**, weil Cloudflare-Proxy und Cloudflare Tunnel kein Minecraft-Protokoll durchlassen.
+   **Keine „Published application“ bzw. Tunnel-Route für `mc` anlegen.** Die würde einen eigenen DNS-Eintrag auf den Tunnel setzen, und normale Minecraft-Clients kommen darüber nicht rein. Ein vorhandener Tunnel für andere Web-Apps stört nicht. Prüfen:
    ```bash
    docker compose logs ddns | tail     # sollte das Setzen des A-Records für mc.<domain> melden, keine Fehler
    dig +short mc.mtm-elcetric.uk          # muss deine öffentliche IP zeigen, keine Cloudflare-IP (104.x / 172.6x.x)
