@@ -17,7 +17,7 @@ Spieler ──TCP 25565──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-S
 
 ---
 
-## Aktueller Stand (2026-11-28)
+## Aktueller Stand (2026-11-28): in Betrieb
 
 | Teil | Stand |
 |---|---|
@@ -25,8 +25,8 @@ Spieler ──TCP 25565──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-S
 | **Geheimnis `FRP_TOKEN`** | liegt nur auf dem VPS in `/opt/createa-colony-relay/.env`. Für den Heim-Server auslesen: `ssh root@31.70.105.70 'grep ^FRP_TOKEN= /opt/createa-colony-relay/.env'` und die Zeile in die `.env` des Minecraft-Servers übernehmen. |
 | **Weiterleitung getestet** | ✅ Ein Test-Server (gleiches Pack, v1.0.1) hat sich per frpc zum VPS verbunden und war über `31.70.105.70:25565` von außen erreichbar. |
 | **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt |
-| **DNS `mc.mtm-elcetric.uk`** | ❌ noch offen: A-Record `mc` → `31.70.105.70`, **graue Wolke** (Abschnitt 4.3) |
-| **Minecraft-Server zu Hause** | ❌ noch offen: Abschnitte 1, 3, 4.2 und 5. In der `.env`: `COMPOSE_PROFILES=relay`, `FRP_SERVER=31.70.105.70`, `FRP_TOKEN=…` (s. o.) |
+| **DNS `mc.mtm-elcetric.uk`** | ✅ A-Record `mc` → `31.70.105.70` (graue Wolke) |
+| **Minecraft-Server** | ✅ läuft auf dem Server-PC (Pack v1.0.1), per frpc mit dem VPS verbunden. Von außen erreichbar über `mc.mtm-elcetric.uk` und `31.70.105.70` (geprüft 2026-11-28). Whitelist/OPs auf dem Server-PC pflegen (Abschnitt 6), nicht auf dem VPS. |
 
 Zugang zum VPS: per SSH-Schlüssel als `root` (Passwort-Login ist abgeschaltet). Wer neu Zugang braucht, lässt seinen öffentlichen Schlüssel in `/root/.ssh/authorized_keys` eintragen.
 
