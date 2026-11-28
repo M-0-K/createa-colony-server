@@ -17,7 +17,7 @@ Spieler ──TCP 25565──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-S
 
 ---
 
-## Aktueller Stand (2026-11-28): in Betrieb
+## Aktueller Stand (2026-11-29): in Betrieb, Update auf v1.0.2 offen
 
 | Teil | Stand |
 |---|---|
@@ -26,7 +26,8 @@ Spieler ──TCP 25565──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-S
 | **Weiterleitung getestet** | ✅ Ein Test-Server (gleiches Pack, v1.0.1) hat sich per frpc zum VPS verbunden und war über `31.70.105.70:25565` von außen erreichbar. |
 | **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt |
 | **DNS `mc.mtm-elcetric.uk`** | ✅ A-Record `mc` → `31.70.105.70` (graue Wolke) |
-| **Minecraft-Server** | ✅ läuft auf dem Server-PC (Pack v1.0.1), per frpc mit dem VPS verbunden. Von außen erreichbar über `mc.mtm-elcetric.uk` und `31.70.105.70` (geprüft 2026-11-28). Whitelist/OPs auf dem Server-PC pflegen (Abschnitt 6), nicht auf dem VPS. |
+| **Minecraft-Server** | ✅ läuft auf dem Server-PC, per frpc mit dem VPS verbunden. Von außen erreichbar über `mc.mtm-elcetric.uk` und `31.70.105.70` (geprüft 2026-11-28). Whitelist/OPs auf dem Server-PC pflegen (Abschnitt 6), nicht auf dem VPS. |
+| **Absturz 2026-11-29 00:02** | ⚠️ Kampfwiener hat einen Spawner mit Carry On aufgehoben (Shift + Rechtsklick), der Server ist abgestürzt (`CarryOnCommon.potionLevel`, Fehler in Carry On 2.2.4.4). Der Spawner steckt in Kampfwieners Spielerdatei, deshalb crasht der Server erneut, sobald er joint. **Lösung: Abschnitt 7.1 einmal durchgehen.** Pack v1.0.2 sperrt Spawner für Carry On. |
 
 Zugang zum VPS: per SSH-Schlüssel als `root` (Passwort-Login ist abgeschaltet). Wer neu Zugang braucht, lässt seinen öffentlichen Schlüssel in `/root/.ssh/authorized_keys` eintragen.
 
@@ -225,25 +226,67 @@ Whitelist und OPs aus `.env` werden bei jedem Start gesetzt. Was du per Befehl h
 | Spieler: `Mod rejections` / `Incompatible mod set` | Spieler hat eine andere Pack-Version. Er soll die Client-ZIP des Releases importieren, das auf dem Server läuft (`git describe --tags`). |
 | `Can't keep up! Is the server overloaded?` | Gelegentlich normal. Dauerhaft: Spark-Profil machen (s. o.), `MC_VIEW_DISTANCE`/`MC_SIMULATION_DISTANCE` senken, Welt mit Chunky vorgenerieren. |
 
-## 8. Updates
+### 7.1 Server ist abgestürzt (z. B. durch Carry On)
 
-Neue Pack-Versionen erscheinen als **Release-Tag** (`v1.0.1` …) im Repo; die Spieler laden dazu die passende Client-ZIP.
+Woran man es erkennt: `docker compose ps` zeigt `mc` als `unhealthy`, oder der Container startet ständig neu. Im Log steht `Encountered an unexpected exception`, der Bericht liegt in `data/crash-reports/`. Die Welt wird beim Absturz noch gespeichert („All dimensions are saved“), es geht also nichts verloren.
 
 ```bash
 cd /opt/createa-colony
-scripts/backup-now.sh         # Sicherheit vor dem Update
-scripts/deploy.sh             # neuestes Tag
-docker compose logs -f mc
+ls -t data/crash-reports | head -3              # neuester Bericht
+docker compose logs --tail 200 mc | grep -B2 -A12 'unexpected exception'
 ```
+
+**Absturz durch Carry On** (im Bericht steht `tschipp.carryon`): Der getragene Block ist in der Spielerdatei gespeichert, der Server crasht also bei jedem Join dieses Spielers erneut. Ein einfacher Neustart reicht deshalb nicht. Bei gestopptem Server den Carry-On-Eintrag entfernen:
+
+```bash
+cd /opt/createa-colony
+docker compose stop mc
+git fetch --tags && git -c advice.detachedHead=false checkout refs/tags/v1.0.2   # Skript holen (ab v1.0.2)
+python3 scripts/carryon-clear.py Kampfwiener    # Name des Spielers, der etwas getragen hat
+scripts/deploy.sh                               # sichert die Welt, baut das Pack, startet den Server
+```
+
+- `carryon-clear.py` ändert nur den Carry-On-Eintrag. Inventar, Position und Fortschritt bleiben, der getragene Block ist danach weg. Vorher legt das Skript eine Kopie `<uuid>.dat.vor-carryon-clear-…` an. Ohne Namen prüft es alle Spieler.
+- `Permission denied`: Die Dateien gehören dem Container-Benutzer (UID 1000). Dann mit `sudo python3 scripts/carryon-clear.py …` ausführen.
+- Bis das erledigt ist, können alle anderen nach `docker compose restart mc` normal spielen. Nur der betroffene Spieler darf nicht joinen.
+
+**Anderer Absturz:** Erst `docker compose restart mc`. Kommt er wieder, den Crash-Bericht sichern und das Mod suchen, das darin ganz oben unter `at TRANSFORMER/<mod>@…` steht.
+
+## 8. Updates (die Welt bleibt erhalten)
+
+Neue Pack-Versionen erscheinen als **Release-Tag** (`v1.0.2` …) im Repo; die Spieler laden dazu die passende Client-ZIP.
+
+**Wo die Welt liegt:** Alles, was zum Spielstand gehört, liegt in `/opt/createa-colony/data/`: die Welt `data/world` (mit Nether, End und Spielerdaten), dazu `whitelist.json`, `ops.json` und `server.properties`. Der Container ist nur das Programm. Ihn zu löschen, neu zu bauen oder ein neues Image zu ziehen, lässt `data/` unberührt. Ein Update tauscht nur Mods und Configs aus.
+
+**Update in einem Schritt:**
+
+```bash
+cd /opt/createa-colony
+scripts/deploy.sh             # neuestes Tag
+docker compose logs -f mc     # warten bis "Done (...)! For help, type "help""
+```
+
+Was `deploy.sh` dabei macht:
+
+1. **Sichert die Welt** nach `backups/`: über den Backup-Container, wenn der Server läuft. Läuft er nicht (z. B. nach einem Absturz), hält das Skript ihn an und packt `data/world` direkt nach `backups/vor-update-<Zeit>.tgz`. Nur bei sehr großen Welten und eigenem frischem Backup: `SKIP_BACKUP=1 scripts/deploy.sh`.
+2. Holt das Tag und prüft das Pack (bricht bei Fehlern ab, bevor etwas am Server passiert).
+3. Startet die Container und **startet den Server neu, wenn sich das Pack geändert hat**. Beim Stoppen speichert der Server die Welt (`stop_grace_period: 2m`).
 
 Ein bestimmtes Tag oder **Rollback** auf das vorige:
 
 ```bash
 git tag -l 'v*' --sort=-v:refname   # vorhandene Versionen
-scripts/deploy.sh v1.0.0
+scripts/deploy.sh v1.0.1
 ```
 
-Nach einem Wechsel der Pack-Version ersetzt der Container beim Start die Mods passend zum neuen Server-Paket. Dafür sorgt `CF_FORCE_SYNCHRONIZE: "true"` in `docker-compose.yml`, nicht entfernen: Ohne die Einstellung meldet das Image „already installed“ und behält die alten Mods. Die Welt bleibt. Wurden Mods entfernt, verschwinden deren Blöcke aus der Welt. Deshalb vorher das Backup.
+**Nie machen**, denn damit ist die Welt weg:
+
+- `data/` löschen oder verschieben, oder den Repo-Ordner löschen bzw. neu klonen, ohne `data/` mitzunehmen
+- `git clean -fdx` im Repo-Ordner (löscht alle nicht versionierten Dateien, also auch `data/`, `backups/` und `.env`)
+
+Harmlos sind dagegen `docker compose down`, `docker compose down -v`, `docker compose pull` und `docker system prune`: Die Welt ist ein normaler Ordner auf dem Server-PC, kein Docker-Volume.
+
+Beim Wechsel der Pack-Version ersetzt der Container die Mods passend zum neuen Server-Paket. Dafür sorgt `CF_FORCE_SYNCHRONIZE: "true"` in `docker-compose.yml`, nicht entfernen: Ohne die Einstellung meldet das Image „already installed“ und behält die alten Mods. Configs aus dem Pack überschreiben bei jedem Start die in `data/config/`. Configs deshalb nicht auf dem Server von Hand ändern, sondern im Pack. Wurden Mods entfernt, verschwinden deren Blöcke aus der Welt. Deshalb das Backup vorher.
 
 Die Docker-Images (`itzg/minecraft-server:java21` usw.) aktualisiert `deploy.sh` mit `docker compose pull`.
 

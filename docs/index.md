@@ -10,11 +10,11 @@ title: Mitspielen
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.0.1 |
+| **Pack-Version** | 1.0.2 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.1)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.2)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ## 1. Was du brauchst
 

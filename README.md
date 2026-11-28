@@ -14,11 +14,11 @@ Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) m
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.0.1 |
+| **Pack-Version** | 1.0.2 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.1)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.2)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ### 1. Was du brauchst
 
@@ -112,7 +112,8 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | `pack/overrides/` | Configs: `common/` für beide, `client/` nur für den Client (inkl. `options.txt` mit Tasten) |
 | `scripts/export-pack.ps1` | CurseForge-Instanz (Windows) → `pack/` |
 | `scripts/build_pack.py` | Kompatibilitätsprüfung + Bau von `dist/*-client-*.zip` und `dist/*-server-*.zip` |
-| `scripts/deploy.sh` | Server: Release holen, Server-Paket bauen, Container starten |
+| `scripts/deploy.sh` | Server: Welt sichern, Release holen, Server-Paket bauen, Container (neu) starten |
+| `scripts/carryon-clear.py` | Server: getragenen Carry-On-Block aus einer Spielerdatei entfernen (nach einem Carry-On-Absturz) |
 | `docker-compose.yml` | Minecraft (`itzg/minecraft-server`), Backups (`itzg/mc-backup`), Weiterleitung zum VPS (`frpc`, Profil `relay`), DDNS (Profil `ddns`, nur mit öffentlicher IP) |
 | `relay/` | frp-Weiterleitung: `frpc.toml` (Heim-Server), `vps/` (frps auf dem VPS mit öffentlicher IP) |
 | `docs/` | Spieler-Seite (GitHub Pages), Modliste, Admin-Anleitung |
@@ -135,15 +136,16 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
    git push origin main --tags
    ```
    Die GitHub Action baut Client- und Server-ZIP und hängt sie ans Release. Die Webseite verlinkt automatisch das neueste Release.
-5. Admin: `scripts/deploy.sh` auf dem Server ausführen ([ADMIN.md](docs/ADMIN.md#updates)).
+5. Admin: `scripts/deploy.sh` auf dem Server ausführen ([ADMIN.md](docs/ADMIN.md#8-updates-die-welt-bleibt-erhalten)).
 
-## Bekannte Punkte (Stand 1.0.0)
+## Bekannte Punkte (Stand 1.0.2)
 
 - Statisch geprüft: Bei 324 von 326 Pflicht-Abhängigkeiten passen die Versionen, keine Inkompatibilität. Vier Mods geben fälschlich Minecraft `[1.21,1.21.1)` an, laden aber.
 - Server-Probelauf (Docker, 2026-11-28): Alle 106 Server-Mods laden aus der CurseForge-API, keiner muss von Hand heruntergeladen werden. Welt erzeugt, `Done`, Healthcheck ok. Ein Update auf eine neue Pack-Version (Mod entfernt) und der Rollback (Mod wieder da) werden beim Neustart übernommen.
 - Client-Paket getestet (2026-11-28): Release-ZIP in CurseForge importiert, mit 8 GB gestartet und dem lokalen Testserver beigetreten, Spielen funktioniert. Mit 4 GB stürzt das Spiel beim Betreten der Welt ab.
 - Weitere Fehler in den Mods selbst: *Create: Tracks* nutzt ungültige Namen in Tags und Loot-Tabellen, einige Tracks-Blöcke lassen sich deshalb evtl. nicht mit dem passenden Werkzeug abbauen bzw. droppen nichts. *Aeronautics: No Horizon* meldet einen doppelten Eintrag im Kreativmenü (abgefangen). *Sable* kennt zwei Copycat-Blöcke nicht. *Steam 'n' Rails* meldet Loot-Tabellen für Holzarten anderer, nicht installierter Mods.
 - Kleinere Fehler in den Mods selbst, nicht durch die Kombination: Create Radar hat leere Modell-Dateien (einige Blöcke ohne Modell), ein paar Rezepte von *CBC: Advanced Technologies*, *Midgard*, *Create Deco* und *Create: Steel Armor Blocks* laden nicht, *CBC: Going Ballistic* kennt einige Munitionsarten von *CBC: Advanced Technologies* nicht.
+- *Carry On* 2.2.4.4 (Shift + Rechtsklick mit leerer Hand): Einen Spawner aufzuheben hat den Server abstürzen lassen (2026-11-29, Fehler in Carry On beim Lesen der Blockdaten). Ab 1.0.2 sind Spawner und Trial-Spawner für Carry On gesperrt. Crasht ein anderer Block genauso, kommt er in `forbiddenTiles` in `config/carryon-common.toml`. Aufräumen nach so einem Absturz: [ADMIN.md, Abschnitt 7.1](docs/ADMIN.md#71-server-ist-abgestürzt-z-b-durch-carry-on).
 - *Fresh Animations* (Resourcepack) wirkt nur mit den Mods *Entity Model Features* und *Entity Texture Features*, die nicht im Pack sind.
 - Alpha- bzw. inoffizielle Mods: Steam 'n' Rails 0.3.0-alpha.2, TaCZ und Citadel (inoffizielle Ports), Create: Going Nuclear. Backups laufen deshalb automatisch alle 6 Stunden.
 
