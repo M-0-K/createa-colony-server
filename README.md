@@ -13,7 +13,7 @@ Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) m
 
 | | |
 |---|---|
-| **Server-Adresse** | `mc.mtm-elecetric.uk` |
+| **Server-Adresse** | `mc.mtm-elcetric.uk` |
 | **Pack-Version** | 1.0.0 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
@@ -45,7 +45,7 @@ Lade oben die **Client-ZIP** herunter. **Nicht entpacken.** Die ZIP enthält kei
 
 ### 4. Auf den Server
 
-**Mehrspieler → Server hinzufügen** → Adresse **`mc.mtm-elecetric.uk`** → Fertig → Beitreten.
+**Mehrspieler → Server hinzufügen** → Adresse **`mc.mtm-elcetric.uk`** → Fertig → Beitreten.
 
 Beim ersten Betreten lädt die Welt eine Weile, das ist bei so vielen Mods normal.
 
@@ -92,7 +92,7 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | Absturz beim Laden oder beim Betreten der Welt, `OutOfMemoryError` | Arbeitsspeicher auf 8192 MB stellen (Schritt 3.5) |
 | „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
-| „Connection timed out“ | Adresse `mc.mtm-elecetric.uk` prüfen. Ist der Server an? Frag den Admin |
+| „Connection timed out“ | Adresse `mc.mtm-elcetric.uk` prüfen. Ist der Server an? Frag den Admin |
 | Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken, in den Distant-Horizons-Einstellungen die LOD-Sichtweite senken |
 | Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
 

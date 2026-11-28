@@ -70,7 +70,7 @@ Die Variablen in `.env`:
 
 | Variable | Bedeutung |
 |---|---|
-| `MC_DOMAIN` | Name, unter dem die Spieler verbinden, hier `mc.mtm-elecetric.uk`. Die Domain muss bei Cloudflare liegen. |
+| `MC_DOMAIN` | Name, unter dem die Spieler verbinden, hier `mc.mtm-elcetric.uk`. Die Domain muss bei Cloudflare liegen. |
 | `CLOUDFLARE_API_TOKEN` | Token aus Schritt 2.1 |
 | `COMPOSE_PROFILES` | `ddns` = DDNS-Container läuft mit (bei wechselnder Heim-IP). Bei fester IP leer lassen und den A-Record einmal von Hand setzen. |
 | `MC_PORT` | Port nach außen, Standard `25565` |
@@ -96,7 +96,7 @@ Die Variablen in `.env`:
    Die **orange Wolke (Proxy) darf nicht an sein**, weil Cloudflare-Proxy und Cloudflare Tunnel kein Minecraft-Protokoll durchlassen. Prüfen:
    ```bash
    docker compose logs ddns | tail     # sollte das Setzen des A-Records für mc.<domain> melden, keine Fehler
-   dig +short mc.mtm-elecetric.uk          # muss deine öffentliche IP zeigen, keine Cloudflare-IP (104.x / 172.6x.x)
+   dig +short mc.mtm-elcetric.uk          # muss deine öffentliche IP zeigen, keine Cloudflare-IP (104.x / 172.6x.x)
    curl -4 -s https://ifconfig.me      # deine öffentliche IP zum Vergleich
    ```
 
