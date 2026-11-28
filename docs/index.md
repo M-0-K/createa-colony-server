@@ -85,6 +85,7 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 
 | Problem | Lösung |
 |---|---|
+| Profil verschwindet direkt nach dem Import / „Initialisieren“ | Die Internetverbindung ist während des Imports kurz abgerissen; CurseForge bricht dann ab und löscht das Profil. Mit stabiler Verbindung (am besten LAN-Kabel, kein VPN-Wechsel) erneut importieren. Den Grund zeigt die Logdatei unter `%APPDATA%\CurseForge\logs` (Suche nach `ImportModpackTask`). |
 | Absturz beim Laden oder beim Betreten der Welt, `OutOfMemoryError` | Arbeitsspeicher auf 8192 MB stellen (Schritt 3.5) |
 | „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
