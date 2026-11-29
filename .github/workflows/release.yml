@@ -34,6 +34,10 @@ jobs:
 
           Der Server muss genau diese Version haben, sonst lehnt er die Verbindung ab.
           EOF
+          # Neuerungen und erledigte Issues der Version (optional, docs/releases/<tag>.md)
+          if [ -f "docs/releases/${GITHUB_REF_NAME}.md" ]; then
+            { echo; cat "docs/releases/${GITHUB_REF_NAME}.md"; } >> notes.md
+          fi
       - uses: softprops/action-gh-release@v2
         with:
           body_path: notes.md
