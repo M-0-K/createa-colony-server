@@ -1,8 +1,9 @@
+# Ordner nur im Repo-Root ausschliessen (sonst fehlt z. B. data/ in Datenpaketen)
 .env
-data/
-backups/
-downloads/
-dist/
+/data/
+/backups/
+/downloads/
+/dist/
 __pycache__/
 *.pyc
 
