@@ -3,6 +3,7 @@
 Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) mit Create, MineColonies, Create Aeronautics und rund 120 Mods, plus alles für den eigenen Server:
 
 - **Spieler**: Client-ZIP herunterladen, in der CurseForge-App importieren, verbinden. Anleitung unten und als Webseite unter [GitHub Pages](https://m-0-k.github.io/createa-colony-server/).
+- **Discord**: <https://discord.gg/NSD2YJgmfk>. Neue landen im Eingangsbereich (Regeln, Server-Info, Whitelist); Chat, Hilfe und Sprachkanäle schaltet der Admin mit der Rolle *Spieler* frei.
 - **Admin**: Docker-Container auf einem Linux-Server, Erreichbarkeit über Cloudflare-DNS. Siehe **[docs/ADMIN.md](docs/ADMIN.md)**.
 - **Pack-Pflege**: Die Modliste liegt als Text in [`pack/`](pack). Daraus entstehen bei jedem Release ein Client- und ein Server-Paket mit identischen Mod-Versionen.
 
@@ -25,7 +26,7 @@ Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) m
 - **Minecraft Java Edition** (gekauft, mit Microsoft-Konto)
 - **CurseForge-App**: <https://www.curseforge.com/download/app>. Java und Minecraft-Launcher bringt sie selbst mit.
 - PC mit **mindestens 16 GB RAM**; davon bekommt das Spiel 8 GB. Etwa 3 GB freier Speicherplatz.
-- Dein **Minecraft-Name auf der Whitelist**: Schick ihn dem Admin, sonst kommst du nicht auf den Server.
+- Dein **Minecraft-Name auf der Whitelist**: Tritt unserem **[Discord](https://discord.gg/NSD2YJgmfk)** bei und poste ihn dort in *#whitelist*, sonst kommst du nicht auf den Server. Sobald der Admin dich eingetragen hat, bekommst du die Rolle *Spieler* und siehst alle Kanäle.
 
 ### 2. Modpack herunterladen
 
