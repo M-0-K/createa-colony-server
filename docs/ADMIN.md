@@ -17,7 +17,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-11-29): in Betrieb, Update auf v1.1.0 offen (Abschnitt 8.1)
+## Aktueller Stand (2026-11-29): in Betrieb mit v1.1.0, Update auf v1.1.1 offen (Abschnitt 8.2)
 
 | Teil | Stand |
 |---|---|
@@ -28,6 +28,8 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 | **DNS `mc.mtm-elcetric.uk`** | ✅ A-Record `mc` → `31.70.105.70` (graue Wolke) |
 | **Minecraft-Server** | ✅ läuft auf dem Server-PC, per frpc mit dem VPS verbunden. Von außen erreichbar über `mc.mtm-elcetric.uk` und `31.70.105.70` (geprüft 2026-11-28). Whitelist/OPs auf dem Server-PC pflegen (Abschnitt 6), nicht auf dem VPS. |
 | **Absturz 2026-11-29 00:02** | ⚠️ Kampfwiener hat einen Spawner mit Carry On aufgehoben (Shift + Rechtsklick), der Server ist abgestürzt (`CarryOnCommon.potionLevel`, Fehler in Carry On 2.2.4.4). Der Spawner steckt in Kampfwieners Spielerdatei, deshalb crasht der Server erneut, sobald er joint. **Lösung: Abschnitt 7.1 einmal durchgehen.** Pack v1.0.2 sperrt Spawner für Carry On. |
+| **Absturz 2026-11-29 abends** | ⚠️ Gleicher Fehler mit einer Schublade (Storage Drawers). Lösung wie oben (Abschnitt 7.1); v1.1.1 sperrt Schubladen für Carry On. |
+| **Statistik-Datenpaket** | In v1.1.0 fehlten die Funktionen (nur `pack.mcmeta` kam an). Am 2026-11-29 von Hand nachgeladen, alle 10 Zähler da. v1.1.1 bringt das Paket vollständig mit. |
 
 Zugang zum VPS: per SSH-Schlüssel als `root` (Passwort-Login ist abgeschaltet). Wer neu Zugang braucht, lässt seinen öffentlichen Schlüssel in `/root/.ssh/authorized_keys` eintragen.
 
@@ -380,12 +382,37 @@ v1.1.0 bringt Claims/Chunk-Loader (Open Parties and Claims), Fast Leaf Decay, Sp
    Im Spiel (mit Client 1.1.0) **Alt + V** drücken: Das Menü öffnet sich, das Symbol über der Hotbar ist nicht durchgestrichen.
 5. **Wenn etwas schiefgeht:** `scripts/deploy.sh v1.0.2` stellt die alte Version wieder her (die Welt bleibt). Geht nur der Sprachchat nicht, kann der Server trotzdem laufen: VPS-Firewall und `relay`-Log prüfen (Abschnitt 4.5).
 
+### 8.2 Checkliste: Update auf v1.1.1
+
+v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage Drawers) mehr aufheben, das Statistik-Datenpaket ist vollständig, und `deploy.sh` erkennt fehlgeschlagene Backups. **Die Mods sind unverändert**, Spieler mit Client 1.1.0 können weiter verbinden. VPS und Ports bleiben, wie sie sind.
+
+1. **Steckt noch ein getragener Block in einer Spielerdatei** (Server stürzt beim Join ab)? Dann zuerst Abschnitt 7.1. Danach die alte Sicherungskopie aus `playerdata` holen, sonst scheitern die Backups:
+   ```bash
+   docker run --rm -v "$PWD/data:/data" -v "$PWD/backups:/backups" alpine sh -c 'mv /data/world/playerdata/*.vor-carryon-clear-* /backups/' 2>/dev/null || true
+   ```
+2. **Update** (`/opt/createa-colony`):
+   ```bash
+   cd /opt/createa-colony
+   git status                                  # muss sauber sein
+   git fetch --tags origin
+   git checkout refs/tags/v1.1.1               # erst das neue deploy.sh holen
+   scripts/deploy.sh v1.1.1                    # sichert die Welt, baut das Pack, startet neu
+   docker compose logs -f mc                   # warten bis "Done (...)"
+   ```
+3. **Prüfen:**
+   ```bash
+   docker compose exec mc rcon-cli function createa:laden       # "Executed ..." statt "Unknown function"
+   grep -c 'storagedrawers:\*' data/config/carryon-common.toml   # 1
+   ```
+   Im Spiel: `/trigger statistik` zeigt die eigenen Werte. Shift + Rechtsklick auf eine Schublade hebt sie nicht mehr auf.
+4. **Rollback:** `scripts/deploy.sh v1.1.0` (die Welt bleibt).
+
 ## 9. Backups
 
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.
 - Sofort: `scripts/backup-now.sh`
 - Am besten zusätzlich den Ordner `backups/` auf eine andere Maschine kopieren, z. B. per nächtlichem `rsync`.
-- **Backups prüfen:** `docker compose logs backup | grep -iE 'failed|error'` muss leer bleiben, und `ls -lt backups | head -3` muss frische Dateien zeigen. Der Backup-Container meldet Fehler nur im Log. `deploy.sh` prüft das ab der nächsten Version nach 1.1.0 selbst und sichert notfalls direkt.
+- **Backups prüfen:** `docker compose logs backup | grep -iE 'failed|error'` muss leer bleiben, und `ls -lt backups | head -3` muss frische Dateien zeigen. Der Backup-Container meldet Fehler nur im Log. `deploy.sh` prüft das ab v1.1.1 selbst und sichert notfalls direkt.
 - **„tar: … Permission denied“ / „Backup failed“:** Im Weltordner liegt eine Datei, die der Backup-Container nicht lesen darf. Bekannter Fall: die Sicherungskopie von `carryon-clear` aus v1.0.2 in `data/world/playerdata/`. Weg damit (einmalig, braucht `sudo`):
   ```bash
   sudo mv data/world/playerdata/*.vor-carryon-clear-* backups/
