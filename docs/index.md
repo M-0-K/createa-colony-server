@@ -21,7 +21,7 @@ title: Mitspielen
 - **Minecraft Java Edition** (gekauft, mit Microsoft-Konto)
 - **CurseForge-App**: <https://www.curseforge.com/download/app>. Java und Minecraft-Launcher bringt sie selbst mit.
 - PC mit **mindestens 16 GB RAM**; davon bekommt das Spiel 8 GB. Etwa 3 GB freier Speicherplatz.
-- Dein **Minecraft-Name auf der Whitelist**: Schick ihn dem Admin, sonst kommst du nicht auf den Server.
+- Dein **Minecraft-Name auf der Whitelist**: Tritt unserem **[Discord](https://discord.gg/NSD2YJgmfk)** bei und poste ihn dort in *#whitelist*, sonst kommst du nicht auf den Server. Sobald der Admin dich eingetragen hat, bekommst du die Rolle *Spieler* und siehst alle Kanäle.
 
 ## 2. Modpack herunterladen
 
