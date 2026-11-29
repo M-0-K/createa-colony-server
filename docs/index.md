@@ -84,7 +84,11 @@ Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler
 - Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
 - Bitte nur laden, was wirklich laufen muss: Jeder geladene Chunk kostet den Server Leistung.
 
-## 7. Updates
+## 7. Spielzeit und Tode
+
+In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
+
+## 8. Updates
 
 Wenn der Admin eine neue Version ankündigt:
 
@@ -94,7 +98,7 @@ Wenn der Admin eine neue Version ankündigt:
 
 Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
 
-## 8. Wenn etwas nicht geht
+## 9. Wenn etwas nicht geht
 
 | Problem | Lösung |
 |---|---|

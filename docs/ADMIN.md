@@ -231,6 +231,15 @@ Spieler sichern Gebiete selbst und halten Chunks geladen. Das geht im Spiel übe
 - **Standardwerte für Spieler:** `data/world/serverconfig/openpartiesandclaims-default-player-config.toml`. Das Pack bringt eine Vorlage mit (`defaultconfigs/`, darin `offlineForceload = true`, damit Chunk-Loader auch ohne Spieler online laufen). NeoForge kopiert die Vorlage aber nur, wenn die Datei auf dem Server **noch fehlt**. Spätere Änderungen an der Vorlage kommen also nicht von selbst an. Dann entweder die Datei bei gestopptem Server löschen (wird beim Start neu angelegt), oder im Spiel mit `/opac default-player-config set …` ändern.
 - **Lag durch Forceloads:** Mit spark prüfen (Abschnitt 6, „Lag untersuchen“). Liegt es an geladenen Chunks, `maxPlayerClaimForceloads` in der Server-Config senken und `docker compose restart mc` ausführen.
 
+### 6.2 Spielzeit und Tode (Datenpaket, ab v1.1.0)
+
+Das Server-Paket bringt das Datenpaket `world/datapacks/createa-statistik` mit (Quelle: `pack/overrides/server/world/datapacks/`). Es läuft nur auf dem Server, die Spieler brauchen dafür nichts. Beim ersten Start aktiviert Minecraft es von selbst.
+
+- **Tab-Liste:** Spielzeit als „X h Y min“ (alle 10 Sekunden aktualisiert). **Seitenleiste:** Tode. `/trigger statistik` zeigt jedem Spieler seine Werte im Chat.
+- Gezählt wird erst ab dem ersten Start mit dem Datenpaket. Ältere Werte aus `world/stats` übernimmt Minecraft nicht.
+- Die Anzeige wird nur beim allerersten Laden gesetzt. Danach kannst du sie dauerhaft ändern, z. B. Seitenleiste aus: `docker compose exec mc rcon-cli scoreboard objectives setdisplay sidebar`. Wieder an: `… setdisplay sidebar cs_tode`.
+- Abschalten: `docker compose exec mc rcon-cli datapack disable "file/createa-statistik"`.
+
 ## 7. Typische Fehler
 
 | Meldung im Log | Ursache und Lösung |
