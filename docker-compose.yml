@@ -22,7 +22,12 @@ services:
       MEMORY: ${MC_MEMORY:-10G}
       USE_AIKAR_FLAGS: "true"
       TZ: ${TZ:-Europe/Berlin}
-      MOTD: ${MC_MOTD:-Create'a Colony}
+      # Text in der Serverliste (zwei Zeilen, \n = Zeilenumbruch, § = Minecraft-Farbcodes).
+      # Steht absichtlich hier und nicht in .env, damit er mit dem Repo aktualisiert wird.
+      MOTD: '§6§l⚙ §e§lCREATE''A COLONY §6§l⚙ §r§8» §d120+ Mods\n§b✈ Luftschiffe §8• §a⛏ Kolonien §8• §c☠ Wildnis'
+      # Icon in der Serverliste (assets/server-icon.png, erzeugt von scripts/make_icon.py)
+      ICON: /assets/server-icon.png
+      OVERRIDE_ICON: "TRUE"
       DIFFICULTY: ${MC_DIFFICULTY:-normal}
       ENABLE_WHITELIST: "true"
       ENFORCE_WHITELIST: "true"
@@ -41,6 +46,7 @@ services:
     volumes:
       - ./data:/data
       - ./dist:/pack:ro
+      - ./assets:/assets:ro
       # Mods, die CurseForge nicht automatisch herausgibt, hier ablegen (siehe docs/ADMIN.md)
       - ./downloads:/downloads
     stdin_open: true

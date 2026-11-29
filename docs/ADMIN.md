@@ -104,11 +104,13 @@ Die Variablen in `.env`:
 | `RCON_PASSWORD` | Passwort aus Schritt 2.2 (Pflicht) |
 | `MC_WHITELIST` | Minecraft-Namen, die rein dürfen, kommagetrennt: `Alice,Bob` |
 | `MC_OPS` | Admins im Spiel (dürfen `/gamemode`, `/tp` usw.), kommagetrennt |
-| `MC_MOTD`, `MC_DIFFICULTY` | Text in der Serverliste, Schwierigkeit (`peaceful`/`easy`/`normal`/`hard`) |
+| `MC_DIFFICULTY` | Schwierigkeit (`peaceful`/`easy`/`normal`/`hard`) |
 | `MC_VIEW_DISTANCE`, `MC_SIMULATION_DISTANCE` | Sicht- und Simulationsweite in Chunks (10 / 8); kleiner = weniger Last |
 | `BACKUP_INTERVAL`, `BACKUP_KEEP_DAYS` | Backup alle `6h`, aufbewahren `7` Tage |
 
 `.env` steht in `.gitignore` und darf **nie** ins Repo (das Repo ist öffentlich).
+
+**Serverliste (Text und Icon)** stehen nicht in `.env`, sondern im Repo: der Text als `MOTD` in `docker-compose.yml`, das Icon als `assets/server-icon.png` (neu zeichnen mit `python3 scripts/make_icon.py`). Sie kommen mit jedem Update über `scripts/deploy.sh` mit. Eine alte Zeile `MC_MOTD=…` in `.env` wird nicht mehr gelesen und kann raus.
 
 ## 4. Netzwerk: Weiterleitung über den VPS
 
