@@ -1,0 +1,91 @@
+---
+---
+// Farben aus dem Server-Icon (scripts/make_icon.py): Nachtblau, Messing-Zahnrad, Abendhimmel
+$nacht-hell:   #1c3048;
+$nacht:        #0f1a2b;
+$nacht-tief:   #080e18;
+$messing-hell: #ffd678;
+$messing:      #e0a84a;
+$messing-tief: #9c601a;
+$kante:        #5c340c;
+$abend:        #f08c46;
+$text:         #e6dccb;
+$text-leise:   #a9b3c2;
+
+$header-heading-color: $messing-hell;
+$header-bg-color: $nacht-tief;
+$header-bg-color-secondary: $nacht-hell;
+$section-headings-color: $messing;
+$body-text-color: $text;
+$body-link-color: $messing-hell;
+$blockquote-text-color: $text-leise;
+$code-bg-color: #16243a;
+$code-text-color: $messing-hell;
+$border-color: #2a3c57;
+$table-border-color: #2a3c57;
+$hr-border-color: #2a3c57;
+
+@import "{{ site.theme }}";
+
+html, body { background: $nacht-tief; }
+body { color: $text; }
+
+// Kopf: Nachthimmel mit Messing-Schein und dem Server-Logo
+.page-header {
+  background-color: $nacht-tief;
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(255, 170, 60, 0.22), transparent 60%),
+    linear-gradient(180deg, $nacht-hell 0%, $nacht-tief 100%);
+  border-bottom: 3px solid $messing-tief;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 128px;
+    height: 128px;
+    margin: 0 auto 1rem;
+    background: url("../img/logo-256.png") center / contain no-repeat;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+  }
+}
+.project-name { color: $messing-hell; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); }
+.project-tagline { color: $text; opacity: 0.85; }
+
+.btn {
+  color: $messing-hell;
+  background-color: rgba(255, 214, 120, 0.08);
+  border-color: rgba(255, 214, 120, 0.35);
+  &:hover { color: $nacht-tief; background-color: $messing; border-color: $messing; text-decoration: none; }
+}
+
+// Inhalt
+.main-content {
+  color: $text;
+  h1, h2, h3, h4, h5, h6 { color: $messing; }
+  h1 { border-bottom: 1px solid $border-color; padding-bottom: 0.3em; }
+  h2 { border-bottom: 1px solid rgba(224, 168, 74, 0.25); padding-bottom: 0.25em; }
+  strong { color: #f3ead9; }
+  a { color: $messing-hell; text-decoration-color: rgba(255, 214, 120, 0.4); }
+  a:hover { color: $abend; }
+
+  code { background-color: $code-bg-color; color: $code-text-color; }
+  pre { background-color: $code-bg-color; border-color: $border-color; color: $text; }
+  pre > code { color: $text; }
+
+  blockquote { border-left-color: $messing-tief; color: $text-leise; }
+
+  table {
+    th { background-color: #15233a; color: $messing-hell; border-color: $table-border-color; }
+    td { border-color: $table-border-color; }
+    tr:nth-child(even) td { background-color: rgba(255, 255, 255, 0.025); }
+    // Markdown-Tabellen ohne Ueberschrift ("| | |") haben eine leere Kopfzeile
+    thead:not(:has(th:not(:empty))) { display: none; }
+  }
+
+  hr { background-color: $hr-border-color; }
+
+  .site-footer {
+    border-top-color: $border-color;
+    .site-footer-owner, .site-footer-credits { color: $text-leise; }
+  }
+}
