@@ -20,13 +20,25 @@ MC_WAS_UP="$(docker compose ps -q mc 2>/dev/null || true)"
 # 1) Sicherung der Welt, bevor irgendetwas geaendert wird
 if [ -d data/world ] && [ "${SKIP_BACKUP:-0}" != "1" ]; then
   echo "==> Welt sichern (backups/)"
-  if [ -n "$MC_WAS_UP" ] && docker compose exec -T backup backup now; then
+  BACKUP_OK=""
+  if [ -n "$MC_WAS_UP" ]; then
+    # Der Backup-Container meldet einen Fehler (z. B. "tar: Permission denied") nur im Text,
+    # sein Exit-Code ist trotzdem 0 - deshalb die Ausgabe pruefen, nicht nur den Exit-Code.
+    if OUT="$(docker compose exec -T backup backup now 2>&1)"; then
+      echo "$OUT" | sed 's/^/    /'
+      echo "$OUT" | grep -qiE 'backup failed|error' || BACKUP_OK=1
+    else
+      echo "$OUT" | sed 's/^/    /'
+    fi
+  fi
+  if [ -n "$BACKUP_OK" ]; then
     echo "    Backup ueber den Backup-Container erstellt"
   else
-    # Server laeuft nicht (z. B. nach einem Absturz): Server sicher anhalten und den Ordner kopieren.
-    # Die Weltdateien gehoeren dem Container-Benutzer (UID 1000), daher packt ein kurzer
-    # Hilfscontainer das Archiv - so braucht der Admin kein sudo. Das Archiv gehoert danach ihm.
-    echo "    Backup-Container nicht nutzbar - Server wird angehalten und data/world direkt kopiert"
+    # Server laeuft nicht (z. B. nach einem Absturz) oder der Backup-Container ist gescheitert:
+    # Server sicher anhalten und den Ordner kopieren. Die Weltdateien gehoeren dem
+    # Container-Benutzer (UID 1000), daher packt ein kurzer Hilfscontainer (root) das Archiv -
+    # so braucht der Admin kein sudo. Das Archiv gehoert danach ihm.
+    echo "    Backup-Container nicht nutzbar oder fehlgeschlagen - Server wird angehalten und data/world direkt kopiert"
     docker compose stop mc >/dev/null 2>&1 || true
     MC_WAS_UP=""   # startet unten ohnehin frisch mit dem neuen Pack
     NAME="vor-update-$(date +%F_%H%M%S).tgz"

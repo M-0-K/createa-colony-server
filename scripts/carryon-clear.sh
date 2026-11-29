@@ -13,5 +13,9 @@ if [ -n "$(docker compose ps -q mc 2>/dev/null || true)" ]; then
   echo "FEHLER: Der Server laeuft noch - erst 'docker compose stop mc', sonst ueberschreibt er die Aenderung."; exit 1
 fi
 
-docker run --rm -v "$PWD/data:/data" -v "$PWD/scripts/carryon-clear.py:/carryon-clear.py:ro" \
-  python:3.12-alpine python -I /carryon-clear.py --data /data "$@"
+# Sicherungskopien landen in backups/carryon-clear/ und gehoeren danach dem aufrufenden Benutzer.
+mkdir -p backups
+docker run --rm -v "$PWD/data:/data" -v "$PWD/backups:/backups" \
+  -v "$PWD/scripts/carryon-clear.py:/carryon-clear.py:ro" \
+  python:3.12-alpine python -I /carryon-clear.py --data /data \
+  --sicherung /backups/carryon-clear --besitzer "$(id -u):$(id -g)" "$@"

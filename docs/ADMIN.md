@@ -302,7 +302,7 @@ scripts/carryon-clear.sh Kampfwiener    # Name des Spielers, der etwas getragen 
 scripts/deploy.sh                       # sichert die Welt, baut das Pack, startet den Server
 ```
 
-- Das Skript ändert nur den Carry-On-Eintrag. Inventar, Position und Fortschritt bleiben, der getragene Block ist danach weg. Vorher legt es eine Kopie `<uuid>.dat.vor-carryon-clear-…` an. Ohne Namen prüft es alle Spieler.
+- Das Skript ändert nur den Carry-On-Eintrag. Inventar, Position und Fortschritt bleiben, der getragene Block ist danach weg. Vorher legt es eine Kopie `backups/carryon-clear/<uuid>.dat.vor-carryon-clear-…` an (bis v1.1.0 lag die Kopie in `data/world/playerdata/` und hat die Backups blockiert, siehe Abschnitt 9). Ohne Namen prüft es alle Spieler.
 - **Kein `sudo` nötig.** Die Weltdateien gehören dem Container-Benutzer (UID 1000), darum läuft die Bearbeitung in einem kurzen Python-Container (`python:3.12-alpine`, wird beim ersten Mal geladen). Läuft der Server noch, bricht das Skript ab.
 - Ältere Stände ohne `carryon-clear.sh` (v1.0.2): `sudo python3 scripts/carryon-clear.py Kampfwiener`.
 - Bis das erledigt ist, können alle anderen nach `docker compose restart mc` normal spielen. Nur der betroffene Spieler darf nicht joinen.
@@ -385,6 +385,12 @@ v1.1.0 bringt Claims/Chunk-Loader (Open Parties and Claims), Fast Leaf Decay, Sp
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.
 - Sofort: `scripts/backup-now.sh`
 - Am besten zusätzlich den Ordner `backups/` auf eine andere Maschine kopieren, z. B. per nächtlichem `rsync`.
+- **Backups prüfen:** `docker compose logs backup | grep -iE 'failed|error'` muss leer bleiben, und `ls -lt backups | head -3` muss frische Dateien zeigen. Der Backup-Container meldet Fehler nur im Log. `deploy.sh` prüft das ab der nächsten Version nach 1.1.0 selbst und sichert notfalls direkt.
+- **„tar: … Permission denied“ / „Backup failed“:** Im Weltordner liegt eine Datei, die der Backup-Container nicht lesen darf. Bekannter Fall: die Sicherungskopie von `carryon-clear` aus v1.0.2 in `data/world/playerdata/`. Weg damit (einmalig, braucht `sudo`):
+  ```bash
+  sudo mv data/world/playerdata/*.vor-carryon-clear-* backups/
+  docker compose exec -T backup backup now   # jetzt ohne "Backup failed"
+  ```
 
 **Wiederherstellen:**
 

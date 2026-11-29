@@ -15,7 +15,9 @@ in einem Container ausfuehrt (die Weltdateien gehoeren UID 1000):
     scripts/deploy.sh            (oder: docker compose start mc)
 
 Ohne Namen werden alle Spieler geprueft. Vor jeder Aenderung entsteht eine Kopie
-<uuid>.dat.vor-carryon-clear-<Zeit>. Braucht nur Python 3, keine Zusatzpakete.
+<uuid>.dat.vor-carryon-clear-<Zeit> in backups/carryon-clear/ (NICHT in der Welt: dort
+haette der Backup-Container sie mitsichern wollen und waere an den Rechten gescheitert).
+Braucht nur Python 3, keine Zusatzpakete.
 """
 import argparse
 import gzip
@@ -113,6 +115,8 @@ def main():
     ap.add_argument("--data", default=str(Path(__file__).resolve().parent.parent / "data"),
                     help="Server-Datenordner (Standard: ./data neben scripts/)")
     ap.add_argument("--welt", default="world")
+    ap.add_argument("--sicherung", help="Ordner fuer die Kopien (Standard: backups/carryon-clear neben data/)")
+    ap.add_argument("--besitzer", help="UID:GID, dem die Kopien gehoeren sollen (Standard: wie das Original)")
     args = ap.parse_args()
 
     data = Path(args.data)
@@ -135,6 +139,7 @@ def main():
         files = sorted(pdir.glob("*.dat"))
 
     stamp = time.strftime("%Y%m%d-%H%M%S")
+    sdir = Path(args.sicherung) if args.sicherung else data.parent / "backups" / "carryon-clear"
     changed = 0
     for f in files:
         who = names.get(f.stem, f.stem)
@@ -145,17 +150,20 @@ def main():
         if not strip_carry(root):
             print(f"  {who}: traegt nichts - unveraendert")
             continue
-        backup = f.with_name(f"{f.name}.vor-carryon-clear-{stamp}")
+        sdir.mkdir(parents=True, exist_ok=True)
+        backup = sdir / f"{f.name}.vor-carryon-clear-{stamp}"
         shutil.copy2(f, backup)
         st = f.stat()
-        try:  # Sicherung soll demselben Benutzer gehoeren wie das Original (UID 1000)
-            os.chown(backup, st.st_uid, st.st_gid)
+        uid, gid = (int(x) for x in args.besitzer.split(":")) if args.besitzer else (st.st_uid, st.st_gid)
+        try:  # Sicherung soll dem Admin (bzw. dem Besitzer des Originals) gehoeren, nicht root
+            os.chown(backup, uid, gid)
+            os.chown(sdir, uid, gid)
         except (AttributeError, PermissionError):
             pass
         save(f, name, root)
         load(f)  # Gegenprobe: neue Datei ist gueltig
         changed += 1
-        print(f"  {who}: Carry-On-Eintrag entfernt (Sicherung: {backup.name})")
+        print(f"  {who}: Carry-On-Eintrag entfernt (Sicherung: {backup})")
     print(f"Fertig: {changed} Spielerdatei(en) geaendert.")
 
 
