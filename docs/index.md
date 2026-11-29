@@ -10,11 +10,11 @@ title: Mitspielen
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.0.2 |
+| **Pack-Version** | 1.1.0 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.2)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.1.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ## 1. Was du brauchst
 
@@ -65,13 +65,26 @@ Das Pack bringt eine aufgeräumte Tastenbelegung mit, damit sich keine Tasten do
 | Curios-Inventar | `G` | **`Ä`** |
 | TaCZ: Nahkampf | `V` | **`X`** |
 | TaCZ: Waffe umbauen | `Y` | **`Ö`** |
+| Open Parties and Claims: Menü | `Ä` | **`,`** |
 
 Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten nur mit Waffe in der Hand, TFMG-Tasten nur im Fahrzeug, JEI-Tasten nur im Rezeptfenster), sind absichtlich so.
 Ändern kannst du alles unter *Optionen → Steuerung → Tastenbelegung*; dort zeigt Minecraft die Taste so an, wie sie auf deiner Tastatur heißt.
 
 **Shader:** Iris ist dabei, mit BSL und Complementary Reimagined. **K** schaltet Shader an und aus, **Shift + K** öffnet die Auswahl. Bei Rucklern als Erstes die Shader ausschalten.
 
-## 6. Updates
+**Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst.
+
+## 6. Chunks geladen halten (Claims)
+
+Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
+
+- **Menü:** Taste **,** (Komma) öffnet Open Parties and Claims. Dort legst du auch eine **Party** an und lädst Mitspieler ein; Party-Mitglieder dürfen in euren Chunks bauen.
+- **Weltkarte** (Xaero's World Map): Rechtsklick auf einen Chunk, dann im Menü *Claim* bzw. *Forceload* wählen.
+- **Befehle** für den Chunk, in dem du stehst: `/oclaims claim`, danach `/oclaims forceload`. Rückgängig mit `/oclaims unforceload` bzw. `/oclaims unclaim`.
+- Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
+- Bitte nur laden, was wirklich laufen muss: Jeder geladene Chunk kostet den Server Leistung.
+
+## 7. Updates
 
 Wenn der Admin eine neue Version ankündigt:
 
@@ -81,7 +94,7 @@ Wenn der Admin eine neue Version ankündigt:
 
 Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
 
-## 7. Wenn etwas nicht geht
+## 8. Wenn etwas nicht geht
 
 | Problem | Lösung |
 |---|---|
@@ -90,7 +103,7 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
 | „Connection timed out“ | Adresse `mc.mtm-elcetric.uk` prüfen. Ist der Server an? Frag den Admin |
-| Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken, in den Distant-Horizons-Einstellungen die LOD-Sichtweite senken |
+| Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken. Distant Horizons ausschalten (*Optionen → DH → Enable Rendering* aus) oder dort die LOD-Sichtweite senken |
 | Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
 
 [Modliste](modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub](https://github.com/M-0-K/createa-colony-server)

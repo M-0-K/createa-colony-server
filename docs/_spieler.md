@@ -49,7 +49,19 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Shader:** Iris ist dabei, mit BSL und Complementary Reimagined. **K** schaltet Shader an und aus, **Shift + K** öffnet die Auswahl. Bei Rucklern als Erstes die Shader ausschalten.
 
-## 6. Updates
+**Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst.
+
+## 6. Chunks geladen halten (Claims)
+
+Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
+
+- **Menü:** Taste **,** (Komma) öffnet Open Parties and Claims. Dort legst du auch eine **Party** an und lädst Mitspieler ein; Party-Mitglieder dürfen in euren Chunks bauen.
+- **Weltkarte** (Xaero's World Map): Rechtsklick auf einen Chunk, dann im Menü *Claim* bzw. *Forceload* wählen.
+- **Befehle** für den Chunk, in dem du stehst: `/oclaims claim`, danach `/oclaims forceload`. Rückgängig mit `/oclaims unforceload` bzw. `/oclaims unclaim`.
+- Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
+- Bitte nur laden, was wirklich laufen muss: Jeder geladene Chunk kostet den Server Leistung.
+
+## 7. Updates
 
 Wenn der Admin eine neue Version ankündigt:
 
@@ -59,7 +71,7 @@ Wenn der Admin eine neue Version ankündigt:
 
 Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
 
-## 7. Wenn etwas nicht geht
+## 8. Wenn etwas nicht geht
 
 | Problem | Lösung |
 |---|---|
@@ -68,7 +80,7 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | „You are not white-listed on this server“ | Minecraft-Namen an den Admin schicken |
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
 | „Connection timed out“ | Adresse `{{SERVER}}` prüfen. Ist der Server an? Frag den Admin |
-| Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken, in den Distant-Horizons-Einstellungen die LOD-Sichtweite senken |
+| Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken. Distant Horizons ausschalten (*Optionen → DH → Enable Rendering* aus) oder dort die LOD-Sichtweite senken |
 | Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
 
 [Modliste]({{DOCS}}modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub]({{REPO_URL}})

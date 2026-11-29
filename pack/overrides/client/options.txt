@@ -186,3 +186,4 @@ key_create_radar.key.binocular.fire:key.mouse.left
 key_key.minecolonies.toggle_goggles:key.keyboard.unknown
 key_key.minecolonies_tweaks.resourcescroll_book:key.keyboard.unknown
 key_justzoom.keybinds.keybind.zoom:key.keyboard.z
+key_gui.xaero_pac_key_open_menu:key.keyboard.comma

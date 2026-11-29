@@ -2290,6 +2290,24 @@
                                       ]
                  },
                  {
+                     "name":  "Fast Leaf Decay",
+                     "projectID":  230976,
+                     "fileID":  5849090,
+                     "fileName":  "fastleafdecay-35.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "fastleafdecay"
+                                ],
+                     "modVersions":  {
+                                         "fastleafdecay":  "35"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "FerriteCore ((Neo)Forge)",
                      "projectID":  429235,
                      "fileID":  7524151,
@@ -3042,6 +3060,24 @@
                                               "range":  "[21.0,)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "Open Parties and Claims",
+                     "projectID":  636608,
+                     "fileID":  9221991,
+                     "fileName":  "open-parties-and-claims-neoforge-1.21.1-0.33.0.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "openpartiesandclaims"
+                                ],
+                     "modVersions":  {
+                                         "openpartiesandclaims":  "0.33.0"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  },
                  {
                      "name":  "Puzzles Lib",

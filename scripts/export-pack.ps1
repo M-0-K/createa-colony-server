@@ -6,6 +6,7 @@
   Liest minecraftinstance.json und die Mod-Jars der Instanz und schreibt:
     pack/mods.json                 Modliste (CurseForge projectID/fileID, side, modIds, Abhaengigkeiten)
     pack/overrides/common/config   Configs fuer Client und Server
+    pack/overrides/common/defaultconfigs  Vorlagen fuer Welt-Configs (world/serverconfig)
     pack/overrides/client/config   Client-Configs (*-client.*)
     pack/overrides/client/options.txt  nur mit -Keybinds: Tastenbelegung (key_*-Zeilen) aus der Instanz
 
@@ -148,19 +149,24 @@ $out = [ordered]@{ minecraft = $inst.gameVersion; loader = $inst.baseModLoader.n
 Write-Text (Join-Path $pack 'mods.json') ($out | ConvertTo-Json -Depth 8)
 
 # ---------- Configs ----------
-foreach ($d in 'overrides\common\config', 'overrides\client\config') {
+# config/ und defaultconfigs/ (Vorlagen fuer Welt-Configs in world/serverconfig, z. B. Open Parties and Claims;
+# NeoForge kopiert sie nur, wenn die Datei in der Welt noch fehlt)
+foreach ($d in 'overrides\common\config', 'overrides\client\config', 'overrides\common\defaultconfigs', 'overrides\client\defaultconfigs') {
   $p = Join-Path $pack $d; if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Recurse -Force }
 }
-$cfgRoot = Join-Path $Instance 'config'
 $n = @{ common = 0; client = 0 }
-foreach ($file in Get-ChildItem -LiteralPath $cfgRoot -Recurse -File) {
-  if ($file.Name -match '\.bak$|\.bak\d*$|\.log$|\.tmp$') { continue }
-  $rel = $file.FullName.Substring($cfgRoot.Length + 1)
-  $bucket = if ($file.Name -match '(^|[-_])client([-_.]|$)' -or $rel -match '(^|\\)client\\') { 'client' } else { 'common' }
-  $dest = Join-Path $pack "overrides\$bucket\config\$rel"
-  New-Item -ItemType Directory -Force (Split-Path -Parent $dest) | Out-Null
-  Copy-Item -LiteralPath $file.FullName -Destination $dest
-  $n[$bucket]++
+foreach ($sub in 'config', 'defaultconfigs') {
+  $cfgRoot = Join-Path $Instance $sub
+  if (-not (Test-Path -LiteralPath $cfgRoot)) { continue }
+  foreach ($file in Get-ChildItem -LiteralPath $cfgRoot -Recurse -File) {
+    if ($file.Name -match '\.bak$|\.bak\d*$|\.log$|\.tmp$') { continue }
+    $rel = $file.FullName.Substring($cfgRoot.Length + 1)
+    $bucket = if ($file.Name -match '(^|[-_])client([-_.]|$)' -or $rel -match '(^|\\)client\\') { 'client' } else { 'common' }
+    $dest = Join-Path $pack "overrides\$bucket\$sub\$rel"
+    New-Item -ItemType Directory -Force (Split-Path -Parent $dest) | Out-Null
+    Copy-Item -LiteralPath $file.FullName -Destination $dest
+    $n[$bucket]++
+  }
 }
 
 if ($Keybinds) {
@@ -176,7 +182,13 @@ if ($Keybinds) {
     $o = $map.PSObject.Properties[$name]
     if ($o) { $changed++; "key_${name}:$($o.Value.key)" } else { $l }
   }
-  foreach ($p in $map.PSObject.Properties) { if (-not $seen.ContainsKey($p.Name)) { Write-Warning "keybinds.json: '$($p.Name)' gibt es in der Instanz nicht" } }
+  # Tasten von Mods, die nur ueber add.json ins Pack kommen, stehen nicht in der options.txt der Instanz.
+  # Eintraege mit "addJson": true werden deshalb angehaengt.
+  foreach ($p in $map.PSObject.Properties) {
+    if ($seen.ContainsKey($p.Name)) { continue }
+    if ($p.Value.addJson) { $changed++; $keys = @($keys) + "key_$($p.Name):$($p.Value.key)" }
+    else { Write-Warning "keybinds.json: '$($p.Name)' gibt es in der Instanz nicht" }
+  }
   # Nur version + Tasten: alle anderen Einstellungen (Grafik, Sprache, ...) setzt Minecraft auf Standard bzw. waehlt jeder selbst
   Write-Text (Join-Path $pack 'overrides\client\options.txt') (((@($version) + $keys) -join "`n") + "`n")
   Write-Host "Tastenbelegung uebernommen: $($keys.Count) Eintraege, davon $changed angepasst (keybinds.json)"

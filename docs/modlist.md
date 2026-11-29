@@ -5,7 +5,7 @@ title: Modliste
 
 # Modliste
 
-Create'a Colony (modified) 1.0.2 - Minecraft 1.21.1, neoforge-21.1.268.
+Create'a Colony (modified) 1.1.0 - Minecraft 1.21.1, neoforge-21.1.268.
 Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 
 | Mod | Datei | Seite | CurseForge |
@@ -78,6 +78,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Falling Leaves (NeoForge/Forge) | `fallingleaves-1.21.1-2.5.1.jar` | nur Client | [463155](https://www.curseforge.com/projects/463155) |
 | Farmer's Delight | `FarmersDelight-1.21.1-1.3.2.jar` | Client + Server | [398521](https://www.curseforge.com/projects/398521) |
 | Farmer's Sandwiches (A Farmer's Delight Add-on) | `farmers_sandwiches-0.1.2-neoforge-1.21.1.jar` | Client + Server | [1527587](https://www.curseforge.com/projects/1527587) |
+| Fast Leaf Decay | `fastleafdecay-35.jar` | Client + Server | [230976](https://www.curseforge.com/projects/230976) |
 | FerriteCore ((Neo)Forge) | `ferritecore-7.0.3-neoforge.jar` | Client + Server | [429235](https://www.curseforge.com/projects/429235) |
 | FramedBlocks | `FramedBlocks-10.5.3.jar` | Client + Server | [441647](https://www.curseforge.com/projects/441647) |
 | Freecam | `freecam-neoforge-1.3.0+mc1.21.jar` | nur Client | [557076](https://www.curseforge.com/projects/557076) |
@@ -103,6 +104,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Naturalist | `naturalist-1.0.2-neoforge-1.21.1.jar` | Client + Server | [627986](https://www.curseforge.com/projects/627986) |
 | Nature's Compass | `NaturesCompass-1.21.1-3.4.0-neoforge.jar` | Client + Server | [252848](https://www.curseforge.com/projects/252848) |
 | Oh The Trees You'll Grow | `Oh-The-Trees-Youll-Grow-neoforge-1.21.1-5.2.0.jar` | Client + Server | [962544](https://www.curseforge.com/projects/962544) |
+| Open Parties and Claims | `open-parties-and-claims-neoforge-1.21.1-0.33.0.jar` | Client + Server | [636608](https://www.curseforge.com/projects/636608) |
 | Puzzles Lib | `PuzzlesLib-v21.1.51-1.21.1-NeoForge.jar` | Client + Server | [495476](https://www.curseforge.com/projects/495476) |
 | Rechiseled | `rechiseled-1.2.4-neoforge-mc1.21.jar` | Client + Server | [558998](https://www.curseforge.com/projects/558998) |
 | Rechiseled: Create | `rechiseledcreate-1.1.0-neoforge-mc1.21.jar` | Client + Server | [888624](https://www.curseforge.com/projects/888624) |
