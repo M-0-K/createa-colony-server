@@ -213,6 +213,20 @@ Danach: `docker compose ps` zeigt `healthy`. Aus dem LAN mit `<Server-IP>` verbi
 
 Whitelist und OPs aus `.env` werden bei jedem Start gesetzt. Was du per Befehl hinzufügst, bleibt ebenfalls erhalten.
 
+### 6.1 Claims und Chunk-Loader (Open Parties and Claims, ab v1.1.0)
+
+Spieler sichern Gebiete selbst und halten Chunks geladen. Das geht im Spiel über das OPAC-Menü (Taste Komma) oder per Befehl:
+
+| Befehl | Wofür |
+|---|---|
+| `/oclaims` | Chunks beanspruchen, freigeben, als Forceload markieren |
+| `/oparties` | Partys (Gruppen) verwalten |
+| `/opac` | Admin- und Config-Befehle (nicht `/openpac-…`) |
+
+- **Server-Grenzen:** `data/config/openpartiesandclaims-server.toml`. Diese Datei liegt nicht im Pack, es gelten die Standardwerte: `maxPlayerClaims` 500, `maxPlayerClaimForceloads` 10.
+- **Standardwerte für Spieler:** `data/world/serverconfig/openpartiesandclaims-default-player-config.toml`. Das Pack bringt eine Vorlage mit (`defaultconfigs/`, darin `offlineForceload = true`, damit Chunk-Loader auch ohne Spieler online laufen). NeoForge kopiert die Vorlage aber nur, wenn die Datei auf dem Server **noch fehlt**. Spätere Änderungen an der Vorlage kommen also nicht von selbst an. Dann entweder die Datei bei gestopptem Server löschen (wird beim Start neu angelegt), oder im Spiel mit `/opac default-player-config set …` ändern.
+- **Lag durch Forceloads:** Mit spark prüfen (Abschnitt 6, „Lag untersuchen“). Liegt es an geladenen Chunks, `maxPlayerClaimForceloads` in der Server-Config senken und `docker compose restart mc` ausführen.
+
 ## 7. Typische Fehler
 
 | Meldung im Log | Ursache und Lösung |
