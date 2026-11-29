@@ -21,7 +21,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 | Teil | Stand |
 |---|---|
-| **VPS (Weiterleitung)** | ✅ eingerichtet: Strato-VPS `31.70.105.70`, Ubuntu 26.04. frps läuft als Container `createa-colony-frps` in `/opt/createa-colony-relay` (Abschnitt 4.1). ufw erlaubt `7000/tcp` und `25565/tcp`. **Für v1.1.0 fehlt noch `24454/udp` (Sprachchat), siehe Abschnitt 4.5.** Der MQTT-Broker (`vps-broker-mosquitto-1`, Port 8883) läuft unverändert daneben. |
+| **VPS (Weiterleitung)** | ✅ eingerichtet: Strato-VPS `31.70.105.70`, Ubuntu 26.04. frps läuft als Container `createa-colony-frps` in `/opt/createa-colony-relay` (Abschnitt 4.1). ufw erlaubt `7000/tcp`, `25565/tcp` und `24454/udp` (Sprachchat). Relay-Dateien für v1.1.0 eingespielt (2026-11-29, alte Fassung in `alt-v1.0/`): **Für v1.1.0 ist der VPS fertig, Schritt 2 in Abschnitt 8.1 entfällt.** Der MQTT-Broker (`vps-broker-mosquitto-1`, Port 8883) läuft unverändert daneben. |
 | **Geheimnis `FRP_TOKEN`** | liegt nur auf dem VPS in `/opt/createa-colony-relay/.env`. Für den Heim-Server auslesen: `ssh root@31.70.105.70 'grep ^FRP_TOKEN= /opt/createa-colony-relay/.env'` und die Zeile in die `.env` des Minecraft-Servers übernehmen. |
 | **Weiterleitung getestet** | ✅ Ein Test-Server (gleiches Pack, v1.0.1) hat sich per frpc zum VPS verbunden und war über `31.70.105.70:25565` von außen erreichbar. |
 | **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt |
@@ -352,7 +352,7 @@ Die Docker-Images (`itzg/minecraft-server:java21` usw.) aktualisiert `deploy.sh`
 v1.1.0 bringt Claims/Chunk-Loader (Open Parties and Claims), Fast Leaf Decay, Sprachchat (Simple Voice Chat), das Statistik-Datenpaket und enthält alle Korrekturen aus v1.0.2. **Neu ist ein zweiter Port (24454/UDP) für den Sprachchat**, deshalb zuerst der VPS, dann der Server-PC.
 
 1. **Spieler vorwarnen:** Der Server ist ca. 5–15 Minuten weg, danach brauchen alle die neue Client-ZIP 1.1.0.
-2. **VPS** (`ssh root@31.70.105.70`), Abschnitt 4.5:
+2. **VPS** (`ssh root@31.70.105.70`), Abschnitt 4.5 (✅ am 2026-11-29 erledigt):
    ```bash
    cd /opt/createa-colony-relay
    for f in docker-compose.yml frps.toml; do
