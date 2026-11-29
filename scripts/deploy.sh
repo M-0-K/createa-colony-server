@@ -23,13 +23,16 @@ if [ -d data/world ] && [ "${SKIP_BACKUP:-0}" != "1" ]; then
   if [ -n "$MC_WAS_UP" ] && docker compose exec -T backup backup now; then
     echo "    Backup ueber den Backup-Container erstellt"
   else
-    # Server laeuft nicht (z. B. nach einem Absturz): Server sicher anhalten und den Ordner kopieren
+    # Server laeuft nicht (z. B. nach einem Absturz): Server sicher anhalten und den Ordner kopieren.
+    # Die Weltdateien gehoeren dem Container-Benutzer (UID 1000), daher packt ein kurzer
+    # Hilfscontainer das Archiv - so braucht der Admin kein sudo. Das Archiv gehoert danach ihm.
     echo "    Backup-Container nicht nutzbar - Server wird angehalten und data/world direkt kopiert"
     docker compose stop mc >/dev/null 2>&1 || true
     MC_WAS_UP=""   # startet unten ohnehin frisch mit dem neuen Pack
-    FILE="backups/vor-update-$(date +%F_%H%M%S).tgz"
-    tar -czf "$FILE" -C data world
-    echo "    $FILE ($(du -h "$FILE" | cut -f1))"
+    NAME="vor-update-$(date +%F_%H%M%S).tgz"
+    docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/backups:/backups" alpine:3 \
+      sh -c "tar -czf /backups/$NAME -C /data world && chown $(id -u):$(id -g) /backups/$NAME"
+    echo "    backups/$NAME ($(du -h "backups/$NAME" | cut -f1))"
   fi
 fi
 

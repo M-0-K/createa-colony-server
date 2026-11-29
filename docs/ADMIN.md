@@ -241,13 +241,14 @@ docker compose logs --tail 200 mc | grep -B2 -A12 'unexpected exception'
 ```bash
 cd /opt/createa-colony
 docker compose stop mc
-git fetch --tags && git -c advice.detachedHead=false checkout refs/tags/v1.0.2   # Skript holen (ab v1.0.2)
-python3 scripts/carryon-clear.py Kampfwiener    # Name des Spielers, der etwas getragen hat
-scripts/deploy.sh                               # sichert die Welt, baut das Pack, startet den Server
+git fetch --tags && git -c advice.detachedHead=false checkout "refs/tags/$(git tag -l 'v*' --sort=-v:refname | head -n1)"
+scripts/carryon-clear.sh Kampfwiener    # Name des Spielers, der etwas getragen hat
+scripts/deploy.sh                       # sichert die Welt, baut das Pack, startet den Server
 ```
 
-- `carryon-clear.py` ändert nur den Carry-On-Eintrag. Inventar, Position und Fortschritt bleiben, der getragene Block ist danach weg. Vorher legt das Skript eine Kopie `<uuid>.dat.vor-carryon-clear-…` an. Ohne Namen prüft es alle Spieler.
-- `Permission denied`: Die Dateien gehören dem Container-Benutzer (UID 1000). Dann mit `sudo python3 scripts/carryon-clear.py …` ausführen.
+- Das Skript ändert nur den Carry-On-Eintrag. Inventar, Position und Fortschritt bleiben, der getragene Block ist danach weg. Vorher legt es eine Kopie `<uuid>.dat.vor-carryon-clear-…` an. Ohne Namen prüft es alle Spieler.
+- **Kein `sudo` nötig.** Die Weltdateien gehören dem Container-Benutzer (UID 1000), darum läuft die Bearbeitung in einem kurzen Python-Container (`python:3.12-alpine`, wird beim ersten Mal geladen). Läuft der Server noch, bricht das Skript ab.
+- Ältere Stände ohne `carryon-clear.sh` (v1.0.2): `sudo python3 scripts/carryon-clear.py Kampfwiener`.
 - Bis das erledigt ist, können alle anderen nach `docker compose restart mc` normal spielen. Nur der betroffene Spieler darf nicht joinen.
 
 **Anderer Absturz:** Erst `docker compose restart mc`. Kommt er wieder, den Crash-Bericht sichern und das Mod suchen, das darin ganz oben unter `at TRANSFORMER/<mod>@…` steht.
@@ -268,7 +269,7 @@ docker compose logs -f mc     # warten bis "Done (...)! For help, type "help""
 
 Was `deploy.sh` dabei macht:
 
-1. **Sichert die Welt** nach `backups/`: über den Backup-Container, wenn der Server läuft. Läuft er nicht (z. B. nach einem Absturz), hält das Skript ihn an und packt `data/world` direkt nach `backups/vor-update-<Zeit>.tgz`. Nur bei sehr großen Welten und eigenem frischem Backup: `SKIP_BACKUP=1 scripts/deploy.sh`.
+1. **Sichert die Welt** nach `backups/`: über den Backup-Container, wenn der Server läuft. Läuft er nicht (z. B. nach einem Absturz), hält das Skript ihn an und packt `data/world` direkt nach `backups/vor-update-<Zeit>.tgz`. Das erledigt ein kurzer `alpine`-Container, deshalb braucht es kein `sudo`, obwohl die Weltdateien UID 1000 gehören. Nur bei sehr großen Welten und eigenem frischem Backup: `SKIP_BACKUP=1 scripts/deploy.sh`.
 2. Holt das Tag und prüft das Pack (bricht bei Fehlern ab, bevor etwas am Server passiert).
 3. Startet die Container und **startet den Server neu, wenn sich das Pack geändert hat**. Beim Stoppen speichert der Server die Welt (`stop_grace_period: 2m`).
 

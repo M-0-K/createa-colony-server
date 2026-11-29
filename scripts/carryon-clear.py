@@ -7,10 +7,12 @@ der Spieler nach einem Neustart joint. Dieses Skript loescht nur den Carry-On-Ei
 (NeoForge-Anhang "carryon:carry_on_data"). Inventar, Position usw. bleiben; der
 getragene Block ist danach weg.
 
-Nur bei GESTOPPTEM Server ausfuehren (sonst ueberschreibt der Server die Datei wieder):
+Nur bei GESTOPPTEM Server ausfuehren (sonst ueberschreibt der Server die Datei wieder).
+Auf dem Server ueber den Wrapper aufrufen - der braucht kein sudo, weil er dieses Skript
+in einem Container ausfuehrt (die Weltdateien gehoeren UID 1000):
     docker compose stop mc
-    python3 scripts/carryon-clear.py Kampfwiener
-    docker compose start mc
+    scripts/carryon-clear.sh Kampfwiener
+    scripts/deploy.sh            (oder: docker compose start mc)
 
 Ohne Namen werden alle Spieler geprueft. Vor jeder Aenderung entsteht eine Kopie
 <uuid>.dat.vor-carryon-clear-<Zeit>. Braucht nur Python 3, keine Zusatzpakete.
@@ -18,6 +20,7 @@ Ohne Namen werden alle Spieler geprueft. Vor jeder Aenderung entsteht eine Kopie
 import argparse
 import gzip
 import json
+import os
 import shutil
 import struct
 import sys
@@ -144,6 +147,11 @@ def main():
             continue
         backup = f.with_name(f"{f.name}.vor-carryon-clear-{stamp}")
         shutil.copy2(f, backup)
+        st = f.stat()
+        try:  # Sicherung soll demselben Benutzer gehoeren wie das Original (UID 1000)
+            os.chown(backup, st.st_uid, st.st_gid)
+        except (AttributeError, PermissionError):
+            pass
         save(f, name, root)
         load(f)  # Gegenprobe: neue Datei ist gueltig
         changed += 1

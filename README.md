@@ -14,11 +14,11 @@ Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) m
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.0.2 |
+| **Pack-Version** | 1.1.0 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.0.2)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.1.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ### 1. Was du brauchst
 
@@ -113,7 +113,7 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | `scripts/export-pack.ps1` | CurseForge-Instanz (Windows) → `pack/` |
 | `scripts/build_pack.py` | Kompatibilitätsprüfung + Bau von `dist/*-client-*.zip` und `dist/*-server-*.zip` |
 | `scripts/deploy.sh` | Server: Welt sichern, Release holen, Server-Paket bauen, Container (neu) starten |
-| `scripts/carryon-clear.py` | Server: getragenen Carry-On-Block aus einer Spielerdatei entfernen (nach einem Carry-On-Absturz) |
+| `scripts/carryon-clear.sh` | Server: getragenen Carry-On-Block aus einer Spielerdatei entfernen (nach einem Carry-On-Absturz). Ruft `carryon-clear.py` in einem Container auf, ohne `sudo` |
 | `docker-compose.yml` | Minecraft (`itzg/minecraft-server`), Backups (`itzg/mc-backup`), Weiterleitung zum VPS (`frpc`, Profil `relay`), DDNS (Profil `ddns`, nur mit öffentlicher IP) |
 | `relay/` | frp-Weiterleitung: `frpc.toml` (Heim-Server), `vps/` (frps auf dem VPS mit öffentlicher IP) |
 | `docs/` | Spieler-Seite (GitHub Pages), Modliste, Admin-Anleitung |
