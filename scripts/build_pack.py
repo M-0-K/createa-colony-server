@@ -254,6 +254,7 @@ _DE_KEYS = {"z": "Y", "y": "Z", "semicolon": "Ö", "apostrophe": "Ä", "left.bra
             "period": ".", "comma": ",", "minus": "ß", "slash": "-", "equal": "´", "backslash": "#",
             "keypad.multiply": "Num *", "keypad.add": "Num +", "keypad.subtract": "Num -",
             "left.alt": "linke Alt", "left.shift": "linke Shift", "left.control": "linke Strg", "space": "Leertaste",
+            "caps.lock": "Feststelltaste",
             "unknown": "–"}
 _MODS = {"SHIFT": "Shift", "CONTROL": "Strg", "ALT": "Alt"}
 

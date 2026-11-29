@@ -21,3 +21,13 @@ type = "tcp"
 localIP = "mc"
 localPort = 25565
 remotePort = {{ .Envs.FRP_PUBLIC_PORT }}
+
+# Simple Voice Chat: Sprache laeuft per UDP auf einem eigenen Port.
+# Der Client nimmt die Adresse des Minecraft-Servers und den Port aus der Server-Config (24454),
+# deshalb muss der VPS denselben Port nach aussen anbieten.
+[[proxies]]
+name = "voicechat"
+type = "udp"
+localIP = "mc"
+localPort = 24454
+remotePort = {{ .Envs.FRP_VOICE_PORT }}

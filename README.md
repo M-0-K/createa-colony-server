@@ -70,6 +70,12 @@ Das Pack bringt eine aufgeräumte Tastenbelegung mit, damit sich keine Tasten do
 | TaCZ: Nahkampf | `V` | **`X`** |
 | TaCZ: Waffe umbauen | `Y` | **`Ö`** |
 | Open Parties and Claims: Menü | `Ä` | **`,`** |
+| Sprachchat: Sprechen (gedrückt halten) | `nicht belegt` | **`Feststelltaste`** |
+| Sprachchat: Menü | `V` | **`Alt + V`** |
+| Sprachchat: Gruppen | `G` | **`Alt + G`** |
+| Sprachchat: Mikro stumm | `M` | **`Alt + M`** |
+| Sprachchat: aus/an | `N` | **`Alt + N`** |
+| Sprachchat: Symbole ausblenden | `H` | **`Alt + H`** |
 
 Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten nur mit Waffe in der Hand, TFMG-Tasten nur im Fahrzeug, JEI-Tasten nur im Rezeptfenster), sind absichtlich so.
 Ändern kannst du alles unter *Optionen → Steuerung → Tastenbelegung*; dort zeigt Minecraft die Taste so an, wie sie auf deiner Tastatur heißt.
@@ -88,11 +94,24 @@ Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler
 - Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
 - Bitte nur laden, was wirklich laufen muss: Jeder geladene Chunk kostet den Server Leistung.
 
-### 7. Spielzeit und Tode
+### 7. Sprachchat im Spiel (ohne Discord)
+
+Wer nicht auf Discord will, kann direkt im Spiel reden: Das Pack hat **Simple Voice Chat**. Spieler in deiner Nähe hören dich, und je weiter weg sie sind, desto leiser wirst du.
+
+- **Beim ersten Start** fragt der Sprachchat nach Mikrofon und Lautsprecher. Lieber erst später? Mit **Alt + V** kommst du jederzeit ins Menü.
+- **Sprechen:** **Feststelltaste (Caps Lock) gedrückt halten** (Push-to-Talk). Im Menü (**Alt + V**) kannst du stattdessen auf Sprachaktivierung umstellen, dann überträgt das Mikro, sobald du sprichst.
+- **Gruppen** (**Alt + G**): eigener Kanal, in dem euch die Gruppe unabhängig von der Entfernung hört, z. B. fürs gemeinsame Bauen an verschiedenen Orten. Gruppen können ein Passwort haben.
+- **Mikro stumm:** **Alt + M**. **Sprachchat ganz aus/an:** **Alt + N**. **Symbole ausblenden:** **Alt + H**.
+- Lautstärke einzelner Spieler stellst du im Menü (**Alt + V**) ein.
+- Über der Hotbar zeigt ein Symbol den Zustand an. **Durchgestrichenes Symbol / „nicht verbunden“:** Der Sprachchat erreicht den Server nicht. Spielen geht trotzdem; sag dem Admin Bescheid.
+
+Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachchat im Spiel einfach mit **Alt + N** aus.
+
+### 8. Spielzeit und Tode
 
 In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
 
-### 8. Updates
+### 9. Updates
 
 Wenn der Admin eine neue Version ankündigt:
 
@@ -102,7 +121,7 @@ Wenn der Admin eine neue Version ankündigt:
 
 Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
 
-### 9. Wenn etwas nicht geht
+### 10. Wenn etwas nicht geht
 
 | Problem | Lösung |
 |---|---|
@@ -112,6 +131,8 @@ Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die
 | „Mod rejections“ / „Incompatible mod set“ / falsche Version | Neueste Client-ZIP importieren |
 | „Connection timed out“ | Adresse `mc.mtm-elcetric.uk` prüfen. Ist der Server an? Frag den Admin |
 | Ruckeln / wenig FPS | Shader aus (**K**), in *Optionen → Video* die Sichtweite senken. Distant Horizons ausschalten (*Optionen → DH → Enable Rendering* aus) oder dort die LOD-Sichtweite senken |
+| Sprachchat: niemand hört dich | Mit **Alt + V** ins Menü: richtiges Mikrofon gewählt? Beim Sprechen die **Feststelltaste** gedrückt halten (oder Sprachaktivierung einschalten). Mikro nicht stumm (**Alt + M**)? Windows: *Einstellungen → Datenschutz → Mikrofon*, Zugriff für Desktop-Apps erlauben |
+| Sprachchat: durchgestrichenes Symbol / „nicht verbunden“ | Der Sprachchat-Port des Servers ist nicht erreichbar. Spielen geht trotzdem, sag dem Admin Bescheid |
 | Lila-schwarze Blöcke bei Create Radar | Bekannter Fehler im Mod selbst (fehlende Modelle), harmlos |
 
 [Modliste](docs/modlist.md) · Pack-Quelle und Anleitung für Admins: [GitHub](https://github.com/M-0-K/createa-colony-server)

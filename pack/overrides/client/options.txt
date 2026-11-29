@@ -187,3 +187,9 @@ key_key.minecolonies.toggle_goggles:key.keyboard.unknown
 key_key.minecolonies_tweaks.resourcescroll_book:key.keyboard.unknown
 key_justzoom.keybinds.keybind.zoom:key.keyboard.z
 key_gui.xaero_pac_key_open_menu:key.keyboard.comma
+key_key.push_to_talk:key.keyboard.caps.lock
+key_key.voice_chat:key.keyboard.v:ALT
+key_key.voice_chat_group:key.keyboard.g:ALT
+key_key.mute_microphone:key.keyboard.m:ALT
+key_key.disable_voice_chat:key.keyboard.n:ALT
+key_key.hide_icons:key.keyboard.h:ALT

@@ -8,9 +8,11 @@ auth.token = "{{ .Envs.FRP_TOKEN }}"
 # Nur Clients mit TLS annehmen
 transport.tls.force = true
 
-# Clients duerfen nur diesen einen Port oeffnen (nichts anderes auf dem VPS kapern)
+# Clients duerfen nur diese Ports oeffnen (nichts anderes auf dem VPS kapern):
+# Minecraft (TCP) und Simple Voice Chat (UDP)
 allowPorts = [
-  { single = {{ .Envs.FRP_PUBLIC_PORT }} }
+  { single = {{ .Envs.FRP_PUBLIC_PORT }} },
+  { single = {{ .Envs.FRP_VOICE_PORT }} }
 ]
 
 log.to = "console"

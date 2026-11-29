@@ -12,9 +12,11 @@ services:
       FRP_TOKEN: ${FRP_TOKEN:?FRP_TOKEN in .env setzen (gleicher Wert wie auf dem Minecraft-Server)}
       FRP_SERVER_PORT: ${FRP_SERVER_PORT:-7000}
       FRP_PUBLIC_PORT: ${FRP_PUBLIC_PORT:-25565}
+      FRP_VOICE_PORT: ${FRP_VOICE_PORT:-24454}
     ports:
       - "${FRP_SERVER_PORT:-7000}:${FRP_SERVER_PORT:-7000}/tcp"   # Verbindung vom Heim-Server
       - "${FRP_PUBLIC_PORT:-25565}:${FRP_PUBLIC_PORT:-25565}/tcp" # Minecraft-Spieler
+      - "${FRP_VOICE_PORT:-24454}:${FRP_VOICE_PORT:-24454}/udp"   # Simple Voice Chat
     volumes:
       - ./frps.toml:/etc/frp/frps.toml:ro
     read_only: true

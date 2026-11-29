@@ -3476,6 +3476,24 @@
                                       ]
                  },
                  {
+                     "name":  "Simple Voice Chat",
+                     "projectID":  416089,
+                     "fileID":  8601207,
+                     "fileName":  "voicechat-neoforge-1.21.1-2.6.22.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "voicechat"
+                                ],
+                     "modVersions":  {
+                                         "voicechat":  "1.21.1-2.6.22"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Skin Layers 3D",
                      "projectID":  521480,
                      "fileID":  7857567,

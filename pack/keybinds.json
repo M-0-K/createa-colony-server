@@ -15,6 +15,12 @@
     "key.curios.open.desc":                         { "label": "Curios-Inventar",                 "was": "key.keyboard.g",          "key": "key.keyboard.apostrophe",       "why": "G = Feuermodus; Curios auch ueber Knopf im Inventar" },
     "key.tacz.melee.desc":                          { "label": "TaCZ: Nahkampf",                  "was": "key.keyboard.v",          "key": "key.keyboard.x",                "why": "V = Zielfernrohr (war in TaCZ doppelt)" },
     "key.tacz.refit.desc":                          { "label": "TaCZ: Waffe umbauen",             "was": "key.keyboard.z",          "key": "key.keyboard.semicolon",        "why": "Taste = Zoom" },
-    "gui.xaero_pac_key_open_menu":                  { "label": "Open Parties and Claims: Menü",   "was": "key.keyboard.apostrophe", "key": "key.keyboard.comma",            "why": "Ä = Curios-Inventar", "addJson": true }
+    "gui.xaero_pac_key_open_menu":                  { "label": "Open Parties and Claims: Menü",   "was": "key.keyboard.apostrophe", "key": "key.keyboard.comma",            "why": "Ä = Curios-Inventar", "addJson": true },
+    "key.push_to_talk":                             { "label": "Sprachchat: Sprechen (gedrückt halten)", "was": "key.keyboard.unknown", "key": "key.keyboard.caps.lock",     "why": "ab Werk nicht belegt; Feststelltaste ist frei", "addJson": true },
+    "key.voice_chat":                           { "label": "Sprachchat: Menü",               "was": "key.keyboard.v",          "key": "key.keyboard.v:ALT",            "why": "V = Zielfernrohr; Sprachchat-Tasten alle mit Alt", "addJson": true },
+    "key.voice_chat_group":                         { "label": "Sprachchat: Gruppen",             "was": "key.keyboard.g",          "key": "key.keyboard.g:ALT",            "why": "G = Feuermodus", "addJson": true },
+    "key.mute_microphone":                          { "label": "Sprachchat: Mikro stumm",         "was": "key.keyboard.m",          "key": "key.keyboard.m:ALT",            "why": "M = Weltkarte", "addJson": true },
+    "key.disable_voice_chat":                       { "label": "Sprachchat: aus/an",              "was": "key.keyboard.n",          "key": "key.keyboard.n:ALT",            "why": "N = Neuer Wegpunkt", "addJson": true },
+    "key.hide_icons":                               { "label": "Sprachchat: Symbole ausblenden",  "was": "key.keyboard.h",          "key": "key.keyboard.h:ALT",            "why": "H = TaCZ Waffe ansehen", "addJson": true }
   }
 }

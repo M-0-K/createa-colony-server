@@ -116,6 +116,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Sable: Floaters | `sablefloaters-0.0.6.jar` | Client + Server | [1575208](https://www.curseforge.com/projects/1575208) |
 | Searchables | `Searchables-neoforge-1.21.1-1.0.2.jar` | nur Client | [858542](https://www.curseforge.com/projects/858542) |
 | Show My OptiFine Cape | `optifinecapes-1.0.1.jar` | nur Client | [1093672](https://www.curseforge.com/projects/1093672) |
+| Simple Voice Chat | `voicechat-neoforge-1.21.1-2.6.22.jar` | Client + Server | [416089](https://www.curseforge.com/projects/416089) |
 | Skin Layers 3D | `skinlayers3d-neoforge-1.11.1-mc1.21.1.jar` | nur Client | [521480](https://www.curseforge.com/projects/521480) |
 | Sodium | `sodium-neoforge-0.8.12+mc1.21.1.jar` | nur Client | [394468](https://www.curseforge.com/projects/394468) |
 | Sophisticated Backpacks | `sophisticatedbackpacks-1.21.1-3.25.48.1759.jar` | Client + Server | [422301](https://www.curseforge.com/projects/422301) |

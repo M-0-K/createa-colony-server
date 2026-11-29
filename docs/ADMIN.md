@@ -5,23 +5,23 @@ title: Admin-Anleitung
 
 # Admin-Anleitung: Server einrichten und betreiben
 
-Diese Anleitung ist für die Person, die den Minecraft-Server als Docker-Container auf dem Ziel-Server (Ubuntu) einrichtet und betreibt. Der Container läuft unabhängig von anderen Containern auf der Maschine: eigenes Compose-Projekt `createa-colony`, eigenes Netz, nach außen nur Port 25565/TCP.
+Diese Anleitung ist für die Person, die den Minecraft-Server als Docker-Container auf dem Ziel-Server (Ubuntu) einrichtet und betreibt. Der Container läuft unabhängig von anderen Containern auf der Maschine: eigenes Compose-Projekt `createa-colony`, eigenes Netz, nach außen nur Port 25565/TCP (Minecraft) und ab v1.1.0 Port 24454/UDP (Sprachchat, Simple Voice Chat).
 
 **Kurzfassung:** Docker installieren → Repo nach `/opt/createa-colony` klonen → `.env` ausfüllen → Weiterleitung auf dem VPS einrichten (Abschnitt 4) → Cloudflare-A-Record `mc` → VPS → `scripts/deploy.sh` → `docker compose logs -f mc` bis `Done`.
 
 **So kommen die Spieler rein:** Der Heim-Server hat keine öffentliche IPv4 (DS-Lite/CGNAT), deshalb ist keine Portfreigabe möglich. Ein VPS mit öffentlicher IP nimmt die Minecraft-Verbindungen an (Container `frps`). Der Heim-Server baut von innen eine verschlüsselte Verbindung zum VPS auf (Container `frpc`, wie cloudflared beim Tunnel). `mc.mtm-elcetric.uk` zeigt per A-Record (graue Wolke) auf den VPS.
 
 ```
-Spieler ──TCP 25565──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-Server aufgebaut ══ frpc ──▶ Minecraft-Container
+Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000, vom Heim-Server aufgebaut ══ frpc ──▶ Minecraft-Container
 ```
 
 ---
 
-## Aktueller Stand (2026-11-29): in Betrieb, Update auf v1.0.2 offen
+## Aktueller Stand (2026-11-29): in Betrieb, Update auf v1.1.0 offen (Abschnitt 8.1)
 
 | Teil | Stand |
 |---|---|
-| **VPS (Weiterleitung)** | ✅ eingerichtet: Strato-VPS `31.70.105.70`, Ubuntu 26.04. frps läuft als Container `createa-colony-frps` in `/opt/createa-colony-relay` (Abschnitt 4.1). ufw erlaubt `7000/tcp` und `25565/tcp`. Der MQTT-Broker (`vps-broker-mosquitto-1`, Port 8883) läuft unverändert daneben. |
+| **VPS (Weiterleitung)** | ✅ eingerichtet: Strato-VPS `31.70.105.70`, Ubuntu 26.04. frps läuft als Container `createa-colony-frps` in `/opt/createa-colony-relay` (Abschnitt 4.1). ufw erlaubt `7000/tcp` und `25565/tcp`. **Für v1.1.0 fehlt noch `24454/udp` (Sprachchat), siehe Abschnitt 4.5.** Der MQTT-Broker (`vps-broker-mosquitto-1`, Port 8883) läuft unverändert daneben. |
 | **Geheimnis `FRP_TOKEN`** | liegt nur auf dem VPS in `/opt/createa-colony-relay/.env`. Für den Heim-Server auslesen: `ssh root@31.70.105.70 'grep ^FRP_TOKEN= /opt/createa-colony-relay/.env'` und die Zeile in die `.env` des Minecraft-Servers übernehmen. |
 | **Weiterleitung getestet** | ✅ Ein Test-Server (gleiches Pack, v1.0.1) hat sich per frpc zum VPS verbunden und war über `31.70.105.70:25565` von außen erreichbar. |
 | **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt |
@@ -118,12 +118,13 @@ Die Variablen in `.env`:
 
 ### 4.1 VPS vorbereiten (einmalig)
 
-Auf dem VPS laufen evtl. schon andere Dienste (z. B. ein MQTT-Broker). frps braucht nur zwei freie TCP-Ports und stört sonst nichts. Erst nachsehen:
+Auf dem VPS laufen evtl. schon andere Dienste (z. B. ein MQTT-Broker). frps braucht nur zwei freie TCP-Ports und einen UDP-Port und stört sonst nichts. Erst nachsehen:
 
 ```bash
 ssh <benutzer>@<vps>
 docker compose version                      # Docker da? Sonst wie in Abschnitt 1 installieren
 sudo ss -tlnp | grep -E ':(7000|25565)\b'   # muss leer sein, sonst andere Ports in .env wählen
+sudo ss -ulnp | grep -E ':24454\b'          # muss leer sein (Sprachchat)
 sudo ufw status                             # Firewall aktiv?
 ```
 
@@ -146,6 +147,7 @@ Ports in der Firewall öffnen, sowohl auf dem VPS als auch in der Firewall beim 
 ```bash
 sudo ufw allow 7000/tcp      # Heim-Server → VPS (frp, TLS + Token)
 sudo ufw allow 25565/tcp     # Spieler → VPS
+sudo ufw allow 24454/udp     # Sprachchat (Simple Voice Chat) → VPS
 ```
 
 ### 4.2 Heim-Server verbinden
@@ -153,7 +155,8 @@ sudo ufw allow 25565/tcp     # Spieler → VPS
 In der `.env` des Minecraft-Servers `COMPOSE_PROFILES=relay`, `FRP_SERVER=<VPS-IP>` und `FRP_TOKEN` setzen. `scripts/deploy.sh` startet dann den Container `createa-colony-frpc` mit. Prüfen:
 
 ```bash
-docker compose logs relay | tail -3         # "login to server success" und "start proxy success"
+docker compose logs relay | tail -5         # "login to server success", "[minecraft] start proxy success"
+                                            # und "[voicechat] start proxy success"
 ```
 
 ### 4.3 DNS bei Cloudflare
@@ -180,7 +183,33 @@ Hinweis: Über die Weiterleitung sieht der Minecraft-Server bei allen Spielern d
 
 ### 4.4 Alternative: Portfreigabe (nur mit öffentlicher IPv4)
 
-Ohne VPS, wenn der Anschluss eine öffentliche IPv4 hat: `COMPOSE_PROFILES=ddns`, `CLOUDFLARE_API_TOKEN` setzen, im Router TCP 25565 auf den Server freigeben (Fritz!Box: *Internet → Freigaben → Portfreigabe*). Der DDNS-Container hält dann `mc.<domain>` (graue Wolke) auf der aktuellen Heim-IP.
+Ohne VPS, wenn der Anschluss eine öffentliche IPv4 hat: `COMPOSE_PROFILES=ddns`, `CLOUDFLARE_API_TOKEN` setzen, im Router TCP 25565 und UDP 24454 (Sprachchat) auf den Server freigeben (Fritz!Box: *Internet → Freigaben → Portfreigabe*). Der DDNS-Container hält dann `mc.<domain>` (graue Wolke) auf der aktuellen Heim-IP.
+
+### 4.5 Sprachchat freischalten (einmalig, für v1.1.0)
+
+Ab v1.1.0 hat das Pack **Simple Voice Chat**. Sprache läuft per UDP auf Port **24454**, getrennt von Minecraft. Der Client nimmt die Server-Adresse (`mc.mtm-elcetric.uk`) und den Port aus der Server-Config, deshalb muss der VPS genau 24454/UDP weiterreichen. Bestehendes Setup einmal nachziehen:
+
+**Auf dem VPS** (zuerst, sonst lehnt frps den neuen Port ab):
+
+```bash
+cd /opt/createa-colony-relay
+for f in docker-compose.yml frps.toml; do
+  curl -fsSLO "https://raw.githubusercontent.com/M-0-K/createa-colony-server/main/relay/vps/$f"
+done
+sudo ufw allow 24454/udp
+docker compose up -d                        # frps neu starten (Minecraft ist dabei kurz weg)
+```
+
+Gibt es beim Anbieter eine eigene Firewall, dort ebenfalls UDP 24454 freigeben. Die `.env` auf dem VPS braucht keine Änderung (Standard `FRP_VOICE_PORT=24454`).
+
+**Auf dem Heim-Server:** `scripts/deploy.sh` wie bei jedem Update (Abschnitt 8). Danach:
+
+```bash
+docker compose logs relay | grep voicechat  # "[voicechat] start proxy success"
+docker compose logs mc | grep -i voice      # Meldung, dass der Voice-Chat-Server auf Port 24454 gestartet ist
+```
+
+**Im Spiel prüfen:** Taste **V** öffnet das Sprachchat-Menü. Steht dort „Sprachchat nicht verfügbar“ bzw. ein durchgestrichenes Symbol über der Hotbar, kommt UDP nicht durch: VPS-Firewall, `[voicechat]`-Zeile im relay-Log und Server-Log prüfen. Minecraft selbst läuft davon unabhängig weiter.
 
 ## 5. Erster Start
 
@@ -318,6 +347,35 @@ Beim Wechsel der Pack-Version ersetzt der Container die Mods passend zum neuen S
 
 Die Docker-Images (`itzg/minecraft-server:java21` usw.) aktualisiert `deploy.sh` mit `docker compose pull`.
 
+### 8.1 Checkliste: Update auf v1.1.0
+
+v1.1.0 bringt Claims/Chunk-Loader (Open Parties and Claims), Fast Leaf Decay, Sprachchat (Simple Voice Chat), das Statistik-Datenpaket und enthält alle Korrekturen aus v1.0.2. **Neu ist ein zweiter Port (24454/UDP) für den Sprachchat**, deshalb zuerst der VPS, dann der Server-PC.
+
+1. **Spieler vorwarnen:** Der Server ist ca. 5–15 Minuten weg, danach brauchen alle die neue Client-ZIP 1.1.0.
+2. **VPS** (`ssh root@31.70.105.70`), Abschnitt 4.5:
+   ```bash
+   cd /opt/createa-colony-relay
+   for f in docker-compose.yml frps.toml; do
+     curl -fsSLO "https://raw.githubusercontent.com/M-0-K/createa-colony-server/main/relay/vps/$f"
+   done
+   sudo ufw allow 24454/udp
+   docker compose up -d && docker compose logs frps | tail -3
+   ```
+3. **Server-PC** (`/opt/createa-colony`). Falls v1.0.2 noch nicht drauf war und Kampfwiener seit dem Absturz nicht mehr joinen konnte: vorher Abschnitt 7.1 (Carry-On-Daten entfernen). Dann:
+   ```bash
+   cd /opt/createa-colony
+   scripts/deploy.sh                           # sichert die Welt, holt v1.1.0, startet neu
+   docker compose logs -f mc                   # warten bis "Done (...)"
+   ```
+4. **Prüfen:**
+   ```bash
+   docker compose ps                                  # mc "healthy", relay "Up"
+   docker compose logs relay | grep -E 'minecraft|voicechat'   # beide "start proxy success"
+   docker compose logs mc | grep -i voice             # Voice-Chat-Server auf Port 24454 gestartet
+   ```
+   Im Spiel (mit Client 1.1.0) **Alt + V** drücken: Das Menü öffnet sich, das Symbol über der Hotbar ist nicht durchgestrichen.
+5. **Wenn etwas schiefgeht:** `scripts/deploy.sh v1.0.2` stellt die alte Version wieder her (die Welt bleibt). Geht nur der Sprachchat nicht, kann der Server trotzdem laufen: VPS-Firewall und `relay`-Log prüfen (Abschnitt 4.5).
+
 ## 9. Backups
 
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.
@@ -358,7 +416,7 @@ Mit VPS-Weiterleitung muss sonst nichts geändert werden, denn der neue Server v
 | `createa-colony-mc` | `itzg/minecraft-server:java21` | NeoForge-Server. Lädt die Mods aus dem Manifest in `dist/server.zip` von CurseForge. Welt und Configs liegen in `./data`. |
 | `createa-colony-backup` | `itzg/mc-backup` | Backups über RCON (speichert vorher die Welt) |
 | `createa-colony-frpc` | `fatedier/frpc` | Verbindung zum VPS, reicht Spieler-Verbindungen an `mc` weiter (nur mit `COMPOSE_PROFILES=relay`) |
-| `createa-colony-frps` (auf dem VPS) | `fatedier/frps` | Nimmt auf dem VPS Port 25565 an (Ordner `relay/vps`) |
+| `createa-colony-frps` (auf dem VPS) | `fatedier/frps` | Nimmt auf dem VPS Port 25565/TCP und 24454/UDP (Sprachchat) an (Ordner `relay/vps`) |
 | `createa-colony-ddns` | `favonia/cloudflare-ddns` | Nur Variante Portfreigabe: hält `mc.<domain>` auf der aktuellen öffentlichen IP (`COMPOSE_PROFILES=ddns`) |
 
 Welche Mods auf dem Server landen, bestimmt allein das Server-Paket. Client-Mods (Sodium, Iris, Distant Horizons usw.) fehlen dort absichtlich, siehe [`pack/sides.json`](https://github.com/M-0-K/createa-colony-server/blob/main/pack/sides.json).

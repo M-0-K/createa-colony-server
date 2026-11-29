@@ -3,5 +3,6 @@
   {"projectID": 790626, "fileID": 9309399, "name": "ModernFix", "fileName": "modernfix-neoforge-5.27.27+mc1.21.1.jar", "side": "both", "modIds": ["modernfix"], "modVersions": {"modernfix": "5.27.27+mc1.21.1"}},
   {"projectID": 361579, "fileID": 6225208, "name": "spark", "fileName": "spark-1.10.124-neoforge.jar", "side": "both", "modIds": ["spark"], "modVersions": {"spark": "1.10.124"}},
   {"projectID": 636608, "fileID": 9221991, "name": "Open Parties and Claims", "fileName": "open-parties-and-claims-neoforge-1.21.1-0.33.0.jar", "side": "both", "modIds": ["openpartiesandclaims"], "modVersions": {"openpartiesandclaims": "0.33.0"}},
-  {"projectID": 230976, "fileID": 5849090, "name": "Fast Leaf Decay", "fileName": "fastleafdecay-35.jar", "side": "both", "modIds": ["fastleafdecay"], "modVersions": {"fastleafdecay": "35"}}
+  {"projectID": 230976, "fileID": 5849090, "name": "Fast Leaf Decay", "fileName": "fastleafdecay-35.jar", "side": "both", "modIds": ["fastleafdecay"], "modVersions": {"fastleafdecay": "35"}},
+  {"projectID": 416089, "fileID": 8601207, "name": "Simple Voice Chat", "fileName": "voicechat-neoforge-1.21.1-2.6.22.jar", "side": "both", "modIds": ["voicechat"], "modVersions": {"voicechat": "1.21.1-2.6.22"}}
 ]
