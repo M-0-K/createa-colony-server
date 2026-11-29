@@ -364,9 +364,13 @@ v1.1.0 bringt Claims/Chunk-Loader (Open Parties and Claims), Fast Leaf Decay, Sp
 3. **Server-PC** (`/opt/createa-colony`). Falls v1.0.2 noch nicht drauf war und Kampfwiener seit dem Absturz nicht mehr joinen konnte: vorher Abschnitt 7.1 (Carry-On-Daten entfernen). Dann:
    ```bash
    cd /opt/createa-colony
-   scripts/deploy.sh                           # sichert die Welt, holt v1.1.0, startet neu
+   git status                                  # muss sauber sein
+   git fetch --tags origin
+   git checkout refs/tags/v1.1.0               # erst das neue deploy.sh holen ("detached HEAD" ist normal)
+   scripts/deploy.sh v1.1.0                    # sichert die Welt, baut das Pack, startet neu
    docker compose logs -f mc                   # warten bis "Done (...)"
    ```
+   **Warum erst auschecken:** Sonst läuft das alte `deploy.sh` und ersetzt sich mitten im Lauf selbst durch die neue Fassung (Bash liest Skripte stückweise, das kann schiefgehen). Das alte aus v1.0.1 startet den Server nach dem Pack-Wechsel außerdem nicht neu.
 4. **Prüfen:**
    ```bash
    docker compose ps                                  # mc "healthy", relay "Up"
