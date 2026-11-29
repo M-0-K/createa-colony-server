@@ -112,6 +112,8 @@ Die Variablen in `.env`:
 
 **Serverliste (Text und Icon)** stehen nicht in `.env`, sondern im Repo: der Text als `MOTD` in `docker-compose.yml`, das Icon als `assets/server-icon.png` (neu zeichnen mit `python3 scripts/make_icon.py`). Sie kommen mit jedem Update über `scripts/deploy.sh` mit. Eine alte Zeile `MC_MOTD=…` in `.env` wird nicht mehr gelesen und kann raus.
 
+**Regeln** für Spieler: [docs/REGELN.md](REGELN.md). Vorlage für den Discord-Server: [docs/DISCORD.md](DISCORD.md).
+
 ## 4. Netzwerk: Weiterleitung über den VPS
 
 ### 4.1 VPS vorbereiten (einmalig)
