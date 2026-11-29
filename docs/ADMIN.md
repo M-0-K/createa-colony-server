@@ -225,7 +225,6 @@ Spieler sichern Gebiete selbst und halten Chunks geladen. Das geht im Spiel übe
 
 - **Server-Grenzen:** `data/config/openpartiesandclaims-server.toml`. Diese Datei liegt nicht im Pack, es gelten die Standardwerte: `maxPlayerClaims` 500, `maxPlayerClaimForceloads` 10.
 - **Standardwerte für Spieler:** `data/world/serverconfig/openpartiesandclaims-default-player-config.toml`. Das Pack bringt eine Vorlage mit (`defaultconfigs/`, darin `offlineForceload = true`, damit Chunk-Loader auch ohne Spieler online laufen). NeoForge kopiert die Vorlage aber nur, wenn die Datei auf dem Server **noch fehlt**. Spätere Änderungen an der Vorlage kommen also nicht von selbst an. Dann entweder die Datei bei gestopptem Server löschen (wird beim Start neu angelegt), oder im Spiel mit `/opac default-player-config set …` ändern.
-- **Spawn-Dorf schützen** (laut [REGELN.md](REGELN.md) tabu): als OP `/oclaims server-claim-mode` einschalten. Dann im Dorf jeden Chunk mit `/oclaims claim` beanspruchen oder im OPAC-Menü auf der Karte (Modus „Claiming as Server“). Danach mit `/oclaims default-claim-mode` zurückschalten. Server-Claims zählen nicht gegen die Grenzen eines Spielers. Die Befehlsnamen stammen aus dem Mod-Code von OPAC 0.33.0, im Spiel ausprobiert sind sie noch nicht.
 - **Lag durch Forceloads:** Mit spark prüfen (Abschnitt 6, „Lag untersuchen“). Liegt es an geladenen Chunks, `maxPlayerClaimForceloads` in der Server-Config senken und `docker compose restart mc` ausführen.
 
 ## 7. Typische Fehler
