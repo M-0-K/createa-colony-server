@@ -2,6 +2,12 @@
 
 Kleiner Discord für die Spieler von *Create'a Colony*. Einrichten dauert etwa 10 Minuten: Struktur anlegen, Texte unten hineinkopieren, fertig.
 
+> **Eingerichtet am 29.11.2026** genau nach dieser Vorlage. Einladung (läuft nie ab, vergibt keine Rolle): **<https://discord.gg/NSD2YJgmfk>**, steht auch in README und Spieleranleitung.
+>
+> **Eingangsbereich:** Wer neu dazukommt, sieht nur die Kategorie 📌 INFO (Willkommen, Regeln, Ankündigungen, Server-Info, Whitelist) und kann nur in `#whitelist` schreiben. Alles andere sieht man erst mit der Rolle **⚙️ Spieler**.
+>
+> **Ablauf für den Admin:** Name aus `#whitelist` auf dem Server whitelisten (`whitelist add <Name>`), dann der Person in Discord die Rolle *Spieler* geben (Rechtsklick auf den Namen → Rollen → ⚙️ Spieler).
+
 ## 1. Server anlegen
 
 1. In Discord links auf **+ (Server hinzufügen)** → **Eigenen erstellen** → **Für mich und meine Freunde**.
@@ -16,9 +22,11 @@ Kleiner Discord für die Spieler von *Create'a Colony*. Einrichten dauert etwa 1
 | Rolle | Farbe | Einstellungen |
 |---|---|---|
 | 👑 Admin | Gold `#E8B04A` | Berechtigung **Administrator**; „Rollenmitglieder getrennt anzeigen“ an |
-| ⚙️ Spieler | Türkis `#3BA9C9` | keine Sonderrechte; „Rollenmitglieder getrennt anzeigen“ an. Bekommt, wer auf der Whitelist steht |
+| ⚙️ Spieler | Türkis `#3BA9C9` | nur **Kanäle ansehen** an, sonst nichts; „Rollenmitglieder getrennt anzeigen“ an. Bekommt, wer auf der Whitelist steht |
 
 Dir selbst die Rolle *Admin* geben (Rechtsklick auf deinen Namen → Rollen).
+
+**Eingangsbereich:** Bei **@everyone** (*Rollen → Standardberechtigungen*) **Kanäle ansehen** ausschalten, außerdem *@everyone, @here und „Alle Rollen“ erwähnen*, *Ausdrücke erstellen* und *Events erstellen*. Damit sieht ein neues Mitglied zunächst gar nichts; was es sehen darf, gibt die Kategorie 📌 INFO frei (siehe unten). Schreiben, Sprechen usw. bleiben bei @everyone an und greifen, sobald ein Kanal sichtbar ist.
 
 ## 3. Kategorien und Kanäle
 
@@ -31,17 +39,21 @@ Kanalnamen mit Emoji und Trennstrich einfach so hineinkopieren.
 | | `📜│regeln` | Text | ja | Regelwerk (Text B) |
 | | `📢│ankündigungen` | Text | ja | Updates, Neustarts, Wartung |
 | | `🖥️│server-info` | Text | ja | Adresse, Download, Version (Text C) |
+| | `✅│whitelist` | Text | | Minecraft-Namen posten (Text D als erste Nachricht) |
 | 💬 COMMUNITY | `💬│chat` | Text | | Allgemeines |
 | | `📸│screenshots` | Text | | Bauwerke, Kolonien, Luftschiffe |
 | | `🤝│handel` | Text | | Tauschen, Aufträge |
-| 🛠️ SUPPORT | `✅│whitelist` | Text | | Minecraft-Namen posten (Text D als erste Nachricht) |
-| | `❓│hilfe` | Text | | Fragen zu Pack und Server |
+| 🛠️ SUPPORT | `❓│hilfe` | Text | | Fragen zu Pack und Server |
 | | `💥│bugs-und-crashes` | Text | | Abstürze mit Screenshot oder Log melden |
 | 🔊 VOICE | `🎮 Zocken 1` | Sprache | | |
 | | `🎮 Zocken 2` | Sprache | | |
-| | `💤 AFK` | Sprache | | in *Servereinstellungen → Übersicht* als AFK-Kanal setzen |
+| | `💤 AFK` | Sprache | | in *Servereinstellungen → Beteiligung* als Inaktivitätskanal setzen |
 
-**Nur lesen** einstellen: Zahnrad am Kanal → **Berechtigungen** → **@everyone** → *Nachrichten senden* auf ✗. Am schnellsten: das für einen Kanal machen, dann die übrigen Info-Kanäle mit **Kanal klonen** (Rechtsklick) anlegen; die Rechte werden mitkopiert.
+**Rechte der Kategorie 📌 INFO** (Zahnrad an der Kategorie → **Berechtigungen** → *Erweiterte Berechtigungen* → **@everyone**): *Kanäle ansehen* ✓, *Nachrichten senden*, *Nachrichten in Threads senden*, *Öffentliche/Private Threads erstellen* ✗. Kanäle, die danach in der Kategorie angelegt werden, übernehmen das.
+**`#whitelist`** zusätzlich: am Kanal **@everyone** → *Nachrichten senden* ✓ (der Kanal ist dann „nicht synchronisiert“, das ist gewollt).
+Die übrigen Kategorien brauchen keine eigenen Rechte: @everyone sieht sie nicht, ⚙️ Spieler sieht sie.
+
+Prüfen: *Rollen → ⚙️ Spieler → Server mit Rolle betrachten*, oben bei *Rollen auswählen* Spieler abwählen. Dann siehst du den Server wie ein neues Mitglied.
 
 Empfohlen unter *Servereinstellungen → Sicherheitseinrichtung*: Verifizierungsstufe **Niedrig** (bestätigte E-Mail).
 
@@ -59,6 +71,8 @@ Modded Minecraft **1.21.1** mit über **120 Mods**: Create-Maschinen, MineColoni
 1️⃣ Lies die Regeln in #📜│regeln
 2️⃣ Poste deinen Minecraft-Namen in #✅│whitelist
 3️⃣ Modpack installieren und verbinden: alles in #🖥️│server-info
+
+🔒 Bis ein Admin dir die Rolle **⚙️ Spieler** gibt, siehst du nur diesen Eingangsbereich. Danach sind Chat, Hilfe und Sprachkanäle für dich frei.
 
 Viel Spaß beim Bauen! 🏗️
 ```
@@ -108,7 +122,7 @@ Neue Version? Steht in #📢│ankündigungen. Dann die neue ZIP importieren, so
 ```markdown
 # ✅ Whitelist
 Schreib hier deinen **Minecraft-Namen** (Java Edition, genau so geschrieben wie im Spiel).
-Sobald du eingetragen bist, bekommst du die Rolle **⚙️ Spieler** und kannst joinen.
+Sobald ein Admin dich eingetragen hat, bekommst du die Rolle **⚙️ Spieler**: Dann kannst du joinen und siehst alle Kanäle.
 Mit dem Posten bestätigst du, dass du die #📜│regeln gelesen hast.
 ```
 
