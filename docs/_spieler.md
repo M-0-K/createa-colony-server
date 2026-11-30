@@ -49,7 +49,9 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Shader:** Iris ist dabei, mit BSL und Complementary Reimagined. **K** schaltet Shader an und aus, **Shift + K** öffnet die Auswahl. Bei Rucklern als Erstes die Shader ausschalten.
 
-**Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst.
+**Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst. Die Weitsicht-Daten kommen vom Server: Was dort schon generiert ist, siehst du sofort, auch wenn du an einem anderen PC spielst.
+
+**Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC.
 
 ## 6. Chunks geladen halten (Claims)
 
@@ -84,7 +86,8 @@ Wenn der Admin eine neue Version ankündigt:
 
 1. Neue Client-ZIP herunterladen ([Download]({{DOWNLOAD}})) und wie oben **als neues Profil importieren**.
 2. Arbeitsspeicher wieder auf {{RAM_MB}} MB stellen.
-3. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
+3. **Wegpunkte mitnehmen:** Im alten Profil (*⋮ → Open Folder*) den Ordner `xaero` in das neue Profil kopieren, bevor du es zum ersten Mal startest.
+4. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
 
 Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
 

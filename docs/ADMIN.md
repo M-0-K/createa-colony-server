@@ -407,6 +407,34 @@ v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage 
    Im Spiel: `/trigger statistik` zeigt die eigenen Werte. Shift + Rechtsklick auf eine Schublade hebt sie nicht mehr auf.
 4. **Rollback:** `scripts/deploy.sh v1.1.0` (die Welt bleibt).
 
+### 8.3 Checkliste: Update auf v1.2.0
+
+v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
+
+1. **Update** (`/opt/createa-colony`):
+   ```bash
+   cd /opt/createa-colony
+   git status                                  # muss sauber sein
+   git fetch --tags origin
+   git checkout refs/tags/v1.2.0
+   scripts/deploy.sh v1.2.0                    # sichert die Welt, baut das Pack, startet neu
+   docker compose logs -f mc                   # warten bis "Done (...)"
+   ```
+2. **Prüfen:**
+   ```bash
+   docker compose logs mc | grep -i -E 'distant|xmmp' | head   # beide Mods geladen, keine Exceptions
+   ```
+   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte.
+3. **Optional vorgenerieren** (nachts), damit DH mehr hat, woraus es LODs bauen kann:
+   ```bash
+   docker compose exec mc rcon-cli chunky radius 2000
+   docker compose exec mc rcon-cli chunky start
+   docker compose exec mc rcon-cli chunky progress
+   ```
+   Pause mit `chunky pause`, weiter mit `chunky continue`. Welt und Backups wachsen dadurch deutlich. Auf der Karte erscheinen Gebiete trotzdem erst, wenn jemand dort war.
+4. **Zu viel CPU:** `docker compose exec mc rcon-cli spark profiler start --timeout 120` (Abschnitt 6). Ist DH die Ursache, in `pack/overrides/common/config/DistantHorizons.toml` `playerBandwidthLimit` oder `maxSyncOnLoadRequestDistance` senken (neues Release). Notfalls DH in `pack/sides.json` wieder auf `client` stellen.
+5. **Rollback:** `scripts/deploy.sh v1.1.1` (die Welt bleibt; `data/world/xmmp/` und die DH-Datenbank bleiben ungenutzt liegen).
+
 ## 9. Backups
 
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.

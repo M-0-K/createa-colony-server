@@ -4,5 +4,8 @@
   {"projectID": 361579, "fileID": 6225208, "name": "spark", "fileName": "spark-1.10.124-neoforge.jar", "side": "both", "modIds": ["spark"], "modVersions": {"spark": "1.10.124"}},
   {"projectID": 636608, "fileID": 9221991, "name": "Open Parties and Claims", "fileName": "open-parties-and-claims-neoforge-1.21.1-0.33.0.jar", "side": "both", "modIds": ["openpartiesandclaims"], "modVersions": {"openpartiesandclaims": "0.33.0"}},
   {"projectID": 230976, "fileID": 5849090, "name": "Fast Leaf Decay", "fileName": "fastleafdecay-35.jar", "side": "both", "modIds": ["fastleafdecay"], "modVersions": {"fastleafdecay": "35"}},
-  {"projectID": 416089, "fileID": 8601207, "name": "Simple Voice Chat", "fileName": "voicechat-neoforge-1.21.1-2.6.22.jar", "side": "both", "modIds": ["voicechat"], "modVersions": {"voicechat": "1.21.1-2.6.22"}}
+  {"projectID": 416089, "fileID": 8601207, "name": "Simple Voice Chat", "fileName": "voicechat-neoforge-1.21.1-2.6.22.jar", "side": "both", "modIds": ["voicechat"], "modVersions": {"voicechat": "1.21.1-2.6.22"}},
+  {"projectID": 1525919, "fileID": 9347000, "name": "Xaero's Maps: Multiplayer+", "fileName": "xmmp-1.2.4+1.21.1-neoforge.jar", "side": "both", "modIds": ["xmmp"], "modVersions": {"xmmp": "1.2.4"}},
+  {"projectID": 351264, "fileID": 8335665, "name": "Kotlin for Forge", "fileName": "kotlinforforge-5.12.0-all.jar", "side": "both", "modIds": ["kotlinforforge"], "modVersions": {"kotlinforforge": "5.12.0"}},
+  {"projectID": 667299, "fileID": 7437845, "name": "YetAnotherConfigLib (YACL)", "fileName": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar", "side": "both", "modIds": ["yet_another_config_lib_v3"], "modVersions": {"yet_another_config_lib_v3": "3.8.2+1.21.1-neoforge"}}
 ]

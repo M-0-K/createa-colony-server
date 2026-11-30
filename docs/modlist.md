@@ -5,7 +5,7 @@ title: Modliste
 
 # Modliste
 
-Create'a Colony (modified) 1.1.1 - Minecraft 1.21.1, neoforge-21.1.268.
+Create'a Colony (modified) 1.2.0 - Minecraft 1.21.1, neoforge-21.1.268.
 Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 
 | Mod | Datei | Seite | CurseForge |
@@ -69,7 +69,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | CreateColonies | `createcolonies-2.0.4.jar` | Client + Server | [1332665](https://www.curseforge.com/projects/1332665) |
 | Curios API | `curios-neoforge-9.5.1+1.21.1.jar` | Client + Server | [309927](https://www.curseforge.com/projects/309927) |
 | Data Anchor | `Data_Anchor-neoforge-1.21.1-2.0.0.14.jar` | Client + Server | [1203668](https://www.curseforge.com/projects/1203668) |
-| Distant Horizons: A Level of Detail mod | `DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar` | nur Client | [508933](https://www.curseforge.com/projects/508933) |
+| Distant Horizons: A Level of Detail mod | `DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar` | Client + Server | [508933](https://www.curseforge.com/projects/508933) |
 | Distinguished GUI | `Distinguished GUI 1.3.zip` | nur Client | [862776](https://www.curseforge.com/projects/862776) |
 | Domum Ornamentum | `domum-ornamentum-1.0.231-main.jar` | Client + Server | [527361](https://www.curseforge.com/projects/527361) |
 | Drive-By-Wire With Sable | `drivebywire-0.2.8.jar` | Client + Server | [1520378](https://www.curseforge.com/projects/1520378) |
@@ -91,6 +91,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Just Enough Items (JEI) | `jei-1.21.1-neoforge-19.37.0.363.jar` | Client + Server | [238222](https://www.curseforge.com/projects/238222) |
 | Just Zoom | `justzoom_neoforge_2.1.0_MC_1.21.1.jar` | nur Client | [561885](https://www.curseforge.com/projects/561885) |
 | Konkrete | `konkrete_neoforge_1.9.9_MC_1.21.jar` | Client + Server | [410295](https://www.curseforge.com/projects/410295) |
+| Kotlin for Forge | `kotlinforforge-5.12.0-all.jar` | Client + Server | [351264](https://www.curseforge.com/projects/351264) |
 | LambDynamicLights | `lambdynamiclights-4.8.10+1.21.1.jar` | nur Client | [393442](https://www.curseforge.com/projects/393442) |
 | Library Ferret - NeoForge | `libraryferret-neoforge-1.21.1-4.0.0.jar` | Client + Server | [522351](https://www.curseforge.com/projects/522351) |
 | Lithostitched | `lithostitched-1.7.7-neoforge-21.1.jar` | Client + Server | [936015](https://www.curseforge.com/projects/936015) |
@@ -135,5 +136,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Tweaks addon for MineColonies | `MineColonies_Tweaks-1.21.1-3.30.jar` | Client + Server | [975812](https://www.curseforge.com/projects/975812) |
 | Waystones | `waystones-neoforge-1.21.1-21.1.33.jar` | Client + Server | [245755](https://www.curseforge.com/projects/245755) |
 | WorldEdit | `worldedit-mod-7.3.8.jar` | Client + Server | [225608](https://www.curseforge.com/projects/225608) |
+| Xaero's Maps: Multiplayer+ | `xmmp-1.2.4+1.21.1-neoforge.jar` | Client + Server | [1525919](https://www.curseforge.com/projects/1525919) |
 | Xaero's Minimap | `xaerominimap-neoforge-1.21.1-25.3.13.jar` | Client + Server | [263420](https://www.curseforge.com/projects/263420) |
 | Xaero's World Map | `xaeroworldmap-neoforge-1.21.1-1.40.16.jar` | Client + Server | [317780](https://www.curseforge.com/projects/317780) |
+| YetAnotherConfigLib (YACL) | `yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar` | Client + Server | [667299](https://www.curseforge.com/projects/667299) |
