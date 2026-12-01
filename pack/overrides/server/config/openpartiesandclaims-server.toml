@@ -220,7 +220,7 @@
 			#Prefix "anything$" is the same as no prefix but allows interaction with any item held in the hand. Please make sure that no item does anything bad when used at a block with such an exception.
 			#Add the same block/tag multiple times to use multiple prefixes. Supports patterns with special characters *, (, ) and |, where * matches anything, ( ) are used for grouping and | means OR.
 			#For example ["minecraft:lever", "minecraft:*_button", "break$minecraft:*_button", "break$minecraft:(*_|)sand"]
-			forcedBlockProtectionExceptionList = ["minecraft:crafting_table", "#minecraft:doors", "#minecraft:trapdoors", "#minecraft:fence_gates", "#c:fence_gates", "minecraft:lever", "#minecraft:buttons", "#minecraft:beds", "#minecraft:anvil", "minecraft:(stonecutter|grindstone|loom|cartography_table|smithing_table|enchanting_table)"]
+			forcedBlockProtectionExceptionList = ["minecraft:crafting_table", "#minecraft:doors", "#minecraft:trapdoors", "#minecraft:fence_gates", "#c:fence_gates", "minecraft:lever", "#minecraft:buttons", "#minecraft:beds", "#minecraft:anvil", "minecraft:(stonecutter|grindstone|loom|cartography_table|smithing_table|enchanting_table)", "gravestone:gravestone", "break$gravestone:gravestone"]
 			#The type of the list defined in "friendlyChunkProtectedEntityList". ONLY - include only the listed entities. ALL_BUT - include all but the listed entities.
 			#Allowed Values: ONLY, ALL_BUT
 			friendlyChunkProtectedEntityListType = "ALL_BUT"

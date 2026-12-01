@@ -95,7 +95,7 @@ Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler
 
 - **Menü:** Taste **,** (Komma) öffnet Open Parties and Claims. Dort legst du auch eine **Party** an und lädst Mitspieler ein; Party-Mitglieder dürfen in euren Chunks bauen.
 - **Weltkarte** (Xaero's World Map): Rechtsklick auf einen Chunk, dann im Menü *Claim* bzw. *Forceload* wählen.
-- **Für alle frei**, auch in fremden Claims: Türen, Falltüren, Zauntore, Knöpfe, Hebel, Betten, Werkbänke und Netherportale.
+- **Für alle frei**, auch in fremden Claims: Türen, Falltüren, Zauntore, Knöpfe, Hebel, Betten, Werkbänke, Netherportale und Gräber.
 - **Bauen erlauben:** Sollen andere in deinen Claims bauen und abbauen dürfen (z. B. ein Gemeinschaftsgebiet), stell im Menü unter *My Player Config* die Optionen *Allow Blocks By Players* und *Allow Item Use* auf *Every*. Dann sind dort aber auch deine Kisten offen. Mitspieler, mit denen du baust, lädst du besser in deine Party ein.
 - **Befehle** für den Chunk, in dem du stehst: `/oclaims claim`, danach `/oclaims forceload`. Rückgängig mit `/oclaims unforceload` bzw. `/oclaims unclaim`.
 - Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
@@ -118,7 +118,7 @@ Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachch
 
 In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
 
-**Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
+**Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
 
 ### 9. Updates
 

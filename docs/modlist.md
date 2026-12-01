@@ -138,6 +138,6 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Waystones | `waystones-neoforge-1.21.1-21.1.33.jar` | Client + Server | [245755](https://www.curseforge.com/projects/245755) |
 | WorldEdit | `worldedit-mod-7.3.8.jar` | Client + Server | [225608](https://www.curseforge.com/projects/225608) |
 | Xaero's Maps: Multiplayer+ | `xmmp-1.2.4+1.21.1-neoforge.jar` | Client + Server | [1525919](https://www.curseforge.com/projects/1525919) |
-| Xaero's Minimap | `xaerominimap-neoforge-1.21.1-25.3.13.jar` | Client + Server | [263420](https://www.curseforge.com/projects/263420) |
-| Xaero's World Map | `xaeroworldmap-neoforge-1.21.1-1.40.16.jar` | Client + Server | [317780](https://www.curseforge.com/projects/317780) |
+| Xaero's Minimap | `xaerominimap-neoforge-1.21.1-26.6.0.jar` | Client + Server | [263420](https://www.curseforge.com/projects/263420) |
+| Xaero's World Map | `xaeroworldmap-neoforge-1.21.1-1.47.0.jar` | Client + Server | [317780](https://www.curseforge.com/projects/317780) |
 | YetAnotherConfigLib (YACL) | `yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar` | Client + Server | [667299](https://www.curseforge.com/projects/667299) |
