@@ -2460,6 +2460,24 @@
                                       ]
                  },
                  {
+                     "name":  "Glowing Emissive Ores Definitive Edition",
+                     "projectID":  1588510,
+                     "fileID":  9386872,
+                     "fileName":  "GEODE-v1.0.4-RP1.117.0-mc1.18-26.3.jar",
+                     "kind":  "mod",
+                     "side":  "client",
+                     "modIds":  [
+                                    "geo_mod"
+                                ],
+                     "modVersions":  {
+                                         "geo_mod":  "1.0.4"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "GraveStone Mod",
                      "projectID":  238551,
                      "fileID":  8671622,
