@@ -11,6 +11,5 @@
   { "projectID": 250398,  "name": "Controlling",                "side": "client", "reason": "Tastenbelegungs-Menue" },
   { "projectID": 858542,  "name": "Searchables",                "side": "client", "reason": "Bibliothek fuer Controlling" },
   { "projectID": 561885,  "name": "Just Zoom",                  "side": "client", "reason": "Zoom" },
-  { "projectID": 1093672, "name": "Show My OptiFine Cape",      "side": "client", "reason": "Kosmetik" },
-  { "projectID": 508933,  "name": "Distant Horizons",           "side": "client", "reason": "LOD-Rendering; auf dem Server vorerst aus (CPU)" }
+  { "projectID": 1093672, "name": "Show My OptiFine Cape",      "side": "client", "reason": "Kosmetik" }
 ]

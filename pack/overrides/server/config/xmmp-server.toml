@@ -1,0 +1,13 @@
+enableChunkValidation = true
+regionFlushInterval = 30000
+maxDownloadWindow = 256
+downloadRateLimit = 200.0
+downloadBurst = 64.0
+
+[shared]
+syncCaves = false
+uploadWindow = 64
+uploadRateLimit = 200.0
+uploadBurst = 64.0
+regionRequestRateLimit = 10.0
+regionRequestBurst = 20.0

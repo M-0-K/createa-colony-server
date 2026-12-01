@@ -2050,7 +2050,7 @@
                      "fileID":  8389148,
                      "fileName":  "DistantHorizons-3.2.0-b-1.21.1-fabric-neoforge.jar",
                      "kind":  "mod",
-                     "side":  "client",
+                     "side":  "both",
                      "modIds":  [
                                     "distanthorizons"
                                 ],
@@ -2460,6 +2460,24 @@
                                       ]
                  },
                  {
+                     "name":  "GraveStone Mod",
+                     "projectID":  238551,
+                     "fileID":  8671622,
+                     "fileName":  "gravestone-neoforge-1.21.1-1.0.40.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "gravestone"
+                                ],
+                     "modVersions":  {
+                                         "gravestone":  "1.21.1-1.0.40"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Iris Shaders",
                      "projectID":  455508,
                      "fileID":  8242804,
@@ -2652,6 +2670,24 @@
                                               "range":  "[21.0.20-beta,)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "Kotlin for Forge",
+                     "projectID":  351264,
+                     "fileID":  8335665,
+                     "fileName":  "kotlinforforge-5.12.0-all.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "kotlinforforge"
+                                ],
+                     "modVersions":  {
+                                         "kotlinforforge":  "5.12.0"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  },
                  {
                      "name":  "LambDynamicLights",
@@ -4056,10 +4092,28 @@
                                       ]
                  },
                  {
+                     "name":  "Xaero\u0027s Maps: Multiplayer+",
+                     "projectID":  1525919,
+                     "fileID":  9347000,
+                     "fileName":  "xmmp-1.2.4+1.21.1-neoforge.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "xmmp"
+                                ],
+                     "modVersions":  {
+                                         "xmmp":  "1.2.4"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Xaero\u0027s Minimap",
                      "projectID":  263420,
-                     "fileID":  8046966,
-                     "fileName":  "xaerominimap-neoforge-1.21.1-25.3.13.jar",
+                     "fileID":  9067173,
+                     "fileName":  "xaerominimap-neoforge-1.21.1-26.6.0.jar",
                      "kind":  "mod",
                      "side":  "both",
                      "modIds":  [
@@ -4067,15 +4121,15 @@
                                     "xaerominimap"
                                 ],
                      "modVersions":  {
-                                         "xaerolib":  "1.1.15",
-                                         "xaerominimap":  "25.3.13"
+                                         "xaerolib":  "1.7.3",
+                                         "xaerominimap":  "26.6.0"
                                      },
                      "dependencies":  [
                                           {
                                               "modId":  "minecraft",
                                               "type":  "required",
                                               "side":  "BOTH",
-                                              "range":  "[1.21, 1.21.1]"
+                                              "range":  "1.21.1"
                                           },
                                           {
                                               "modId":  "neoforge",
@@ -4088,8 +4142,8 @@
                  {
                      "name":  "Xaero\u0027s World Map",
                      "projectID":  317780,
-                     "fileID":  8042208,
-                     "fileName":  "xaeroworldmap-neoforge-1.21.1-1.40.16.jar",
+                     "fileID":  9067277,
+                     "fileName":  "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
                      "kind":  "mod",
                      "side":  "both",
                      "modIds":  [
@@ -4097,15 +4151,15 @@
                                     "xaeroworldmap"
                                 ],
                      "modVersions":  {
-                                         "xaerolib":  "1.1.15",
-                                         "xaeroworldmap":  "1.40.16"
+                                         "xaerolib":  "1.7.3",
+                                         "xaeroworldmap":  "1.47.0"
                                      },
                      "dependencies":  [
                                           {
                                               "modId":  "minecraft",
                                               "type":  "required",
                                               "side":  "BOTH",
-                                              "range":  "[1.21, 1.21.1]"
+                                              "range":  "[1.21, 1.21.2)"
                                           },
                                           {
                                               "modId":  "neoforge",
@@ -4114,6 +4168,24 @@
                                               "range":  "[21.0.110-beta, 21.2.0)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "YetAnotherConfigLib (YACL)",
+                     "projectID":  667299,
+                     "fileID":  7437845,
+                     "fileName":  "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "yet_another_config_lib_v3"
+                                ],
+                     "modVersions":  {
+                                         "yet_another_config_lib_v3":  "3.8.2+1.21.1-neoforge"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  }
              ]
 }
