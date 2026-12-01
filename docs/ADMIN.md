@@ -409,7 +409,7 @@ v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage 
 
 ### 8.3 Checkliste: Update auf v1.2.0
 
-v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
+v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
 
 1. **Update** (`/opt/createa-colony`):
    ```bash
@@ -423,6 +423,8 @@ v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt 
 2. **Prüfen:**
    ```bash
    docker compose logs mc | grep -i -E 'distant|xmmp' | head   # beide Mods geladen, keine Exceptions
+   grep syncCaves data/config/xmmp-server.toml                 # syncCaves = false
+   ls data/config/xmmp-server.toml.bak 2>/dev/null             # darf es nicht geben (sonst Config verworfen)
    ```
    Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte.
 3. **Optional vorgenerieren** (nachts), damit DH mehr hat, woraus es LODs bauen kann:

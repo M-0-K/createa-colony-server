@@ -51,7 +51,7 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst. Die Weitsicht-Daten kommen vom Server: Was dort schon generiert ist, siehst du sofort, auch wenn du an einem anderen PC spielst.
 
-**Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC.
+**Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC. Höhlen werden nicht geteilt: Unter Tage zeigt die Karte nur, wo du selbst warst.
 
 ## 6. Chunks geladen halten (Claims)
 
