@@ -2460,6 +2460,24 @@
                                       ]
                  },
                  {
+                     "name":  "GraveStone Mod",
+                     "projectID":  238551,
+                     "fileID":  8671622,
+                     "fileName":  "gravestone-neoforge-1.21.1-1.0.40.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "gravestone"
+                                ],
+                     "modVersions":  {
+                                         "gravestone":  "1.21.1-1.0.40"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Iris Shaders",
                      "projectID":  455508,
                      "fileID":  8242804,

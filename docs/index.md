@@ -82,6 +82,8 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC. Höhlen werden nicht geteilt: Unter Tage zeigt die Karte nur, wo du selbst warst.
 
+**Schlafen:** Es reicht, wenn **ein** Spieler schläft, dann ist die Nacht für alle vorbei.
+
 ## 6. Chunks geladen halten (Claims)
 
 Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
@@ -108,6 +110,8 @@ Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachch
 ## 8. Spielzeit und Tode
 
 In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
+
+**Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
 
 ## 9. Updates
 

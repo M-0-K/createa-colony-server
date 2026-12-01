@@ -271,6 +271,20 @@ Das Server-Paket bringt das Datenpaket `world/datapacks/createa-statistik` mit (
 - Die Anzeige wird nur beim allerersten Laden gesetzt. Danach kannst du sie dauerhaft ändern, z. B. Seitenleiste aus: `docker compose exec mc rcon-cli scoreboard objectives setdisplay sidebar`. Wieder an: `… setdisplay sidebar cs_tode`.
 - Abschalten: `docker compose exec mc rcon-cli datapack disable "file/createa-statistik"`.
 
+### 6.3 Spielregeln (Datenpaket, ab v1.2.0)
+
+Die Gamerules des Servers stehen im Datenpaket `world/datapacks/createa-regeln` (Quelle: `pack/overrides/server/world/datapacks/createa-regeln/data/createa/function/regeln.mcfunction`). Es setzt sie **bei jedem Start und bei `/reload`**, damit der Stand im Repo gilt.
+
+- `playersSleepingPercentage 0`: Ein schlafender Spieler reicht für die Nacht. Die Schlafsäcke und Hängematten von Comforts folgen derselben Regel.
+- Eine Regel nur per `/gamerule` zu ändern hält bis zum nächsten Neustart. Dauerhaft: in `regeln.mcfunction` ändern und ein neues Release bauen.
+
+### 6.4 Gräber (GraveStone Mod, ab v1.2.0)
+
+Beim Tod legt die Mod einen Grabstein mit dem Inventar an und gibt dem Spieler einen Totenschein (Koordinaten, Liste der Sachen). Carry On kann Gräber nicht aufheben (`gravestone:*` in `forbiddenTiles`).
+
+- **Sachen verloren** (z. B. Grab zerstört, kein Platz für ein Grab): Jeder Tod wird mit einer ID gespeichert. Als OP mit Shift + Rechtsklick auf den Totenschein bekommst du den fertigen Befehl, sonst steht die ID im Log (`docker compose logs mc | grep 'death ID'`). Dann `docker compose exec mc rcon-cli restore <Spieler> <ID> add`.
+- **Einstellungen:** `data/world/serverconfig/gravestone-server.toml` (legt die Mod beim ersten Start an, liegt nicht im Pack). Standard: Jeder darf jedes Grab abbauen (`only_owners_can_break = false`).
+
 ## 7. Typische Fehler
 
 | Meldung im Log | Ursache und Lösung |
@@ -409,7 +423,7 @@ v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage 
 
 ### 8.3 Checkliste: Update auf v1.2.0
 
-v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
+v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. Außerdem neu: **GraveStone Mod** (Abschnitt 6.4) und das Datenpaket **createa-regeln**, das `playersSleepingPercentage 0` setzt (Abschnitt 6.3). **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
 
 1. **Update** (`/opt/createa-colony`):
    ```bash
@@ -425,8 +439,10 @@ v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt 
    docker compose logs mc | grep -i -E 'distant|xmmp' | head   # beide Mods geladen, keine Exceptions
    grep syncCaves data/config/xmmp-server.toml                 # syncCaves = false
    ls data/config/xmmp-server.toml.bak 2>/dev/null             # darf es nicht geben (sonst Config verworfen)
+   docker compose exec mc rcon-cli gamerule playersSleepingPercentage   # 0
+   grep -c 'gravestone:\*' data/config/carryon-common.toml     # 1
    ```
-   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte.
+   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte. Mit zwei Spielern online schläft einer: Es wird Tag. Sterben: Ein Grab steht da, und Abbauen gibt alles zurück.
 3. **Optional vorgenerieren** (nachts), damit DH mehr hat, woraus es LODs bauen kann:
    ```bash
    docker compose exec mc rcon-cli chunky radius 2000
