@@ -85,8 +85,6 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Distant Horizons (Weitsicht):** Ist im Pack, aber **ab Werk ausgeschaltet**, weil es auf schwächeren PCs ruckelt. Einschalten: *Optionen* → Knopf **„DH“** neben dem FOV-Regler → **„Enable Rendering“** an. Die Einstellung bleibt gespeichert. Die Zahl der Rechen-Threads wählt DH jetzt passend zu deinem PC selbst. Die Weitsicht-Daten kommen vom Server: Was dort schon generiert ist, siehst du sofort, auch wenn du an einem anderen PC spielst.
 
-**Leuchtende Erze:** Erze leuchten leicht, damit du sie in dunklen Höhlen besser siehst: alle Vanilla-Erze, Zink (Create) sowie Blei, Nickel und Lithium (TFMG). Uran aus *Create: Going Nuclear* leuchtet nicht. Helligkeit einstellen oder einzelne Erze abschalten: *Mods → Glowing Emissive Ores → Config*.
-
 **Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC. Höhlen werden nicht geteilt: Unter Tage zeigt die Karte nur, wo du selbst warst.
 
 **Schlafen:** Es reicht, wenn **ein** Spieler schläft, dann ist die Nacht für alle vorbei.

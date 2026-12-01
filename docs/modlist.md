@@ -85,7 +85,6 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Fresh Animations | `FreshAnimations_v1.11.2_1.20.zip` | nur Client | [453763](https://www.curseforge.com/projects/453763) |
 | Fusion (Connected Textures) | `fusion-1.2.12-neoforge-mc1.21.1.jar` | Client + Server | [854949](https://www.curseforge.com/projects/854949) |
 | GeckoLib | `geckolib-neoforge-1.21.1-4.8.4.jar` | Client + Server | [388172](https://www.curseforge.com/projects/388172) |
-| Glowing Emissive Ores Definitive Edition | `GEODE-v1.0.4-RP1.117.0-mc1.18-26.3.jar` | nur Client | [1588510](https://www.curseforge.com/projects/1588510) |
 | GraveStone Mod | `gravestone-neoforge-1.21.1-1.0.40.jar` | Client + Server | [238551](https://www.curseforge.com/projects/238551) |
 | Iris Shaders | `iris-neoforge-1.8.14-beta.1+mc1.21.1.jar` | nur Client | [455508](https://www.curseforge.com/projects/455508) |
 | Jade | `Jade-1.21.1-NeoForge-15.10.5.jar` | Client + Server | [324717](https://www.curseforge.com/projects/324717) |
