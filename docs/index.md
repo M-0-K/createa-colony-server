@@ -86,10 +86,12 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 ## 6. Chunks geladen halten (Claims)
 
-Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
+Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen, setzen oder aus Kisten nehmen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
 
 - **Menü:** Taste **,** (Komma) öffnet Open Parties and Claims. Dort legst du auch eine **Party** an und lädst Mitspieler ein; Party-Mitglieder dürfen in euren Chunks bauen.
 - **Weltkarte** (Xaero's World Map): Rechtsklick auf einen Chunk, dann im Menü *Claim* bzw. *Forceload* wählen.
+- **Für alle frei**, auch in fremden Claims: Türen, Falltüren, Zauntore, Knöpfe, Hebel, Betten, Werkbänke und Netherportale.
+- **Bauen erlauben:** Sollen andere in deinen Claims bauen und abbauen dürfen (z. B. ein Gemeinschaftsgebiet), stell im Menü unter *My Player Config* die Optionen *Allow Blocks By Players* und *Allow Item Use* auf *Every*. Dann sind dort aber auch deine Kisten offen. Mitspieler, mit denen du baust, lädst du besser in deine Party ein.
 - **Befehle** für den Chunk, in dem du stehst: `/oclaims claim`, danach `/oclaims forceload`. Rückgängig mit `/oclaims unforceload` bzw. `/oclaims unclaim`.
 - Jeder Spieler darf **10 Chunks** geladen halten (beanspruchen bis zu 500). Sie bleiben auch geladen, **wenn du offline bist**.
 - Bitte nur laden, was wirklich laufen muss: Jeder geladene Chunk kostet den Server Leistung.

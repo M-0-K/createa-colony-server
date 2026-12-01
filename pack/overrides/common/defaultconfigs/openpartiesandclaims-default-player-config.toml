@@ -237,7 +237,7 @@
 				#(P) Party - players in the same party as you.
 				#(A) Allies - players in parties that are allied by yours.
 				#(E) Every - all players.
-				netherPortalsPlayers = "N"
+				netherPortalsPlayers = "E"
 				#When a player group is chosen, claimed chunk protection makes an exception for nether portal usage by mobs. Even after the exception is turned on, a recently stopped entity is still on a short cooldown. You must let it finish without constantly retrying to push it through the portal, which restarts the cooldown.
 				#The built-in player groups are:
 				#
@@ -245,7 +245,7 @@
 				#(P) Party - entities owned by players in the same party as you.
 				#(A) Allies - entities owned by players in parties that are allied by yours.
 				#(E) Every - all entities, even if not owned by anyone.
-				netherPortalsMobs = "N"
+				netherPortalsMobs = "E"
 				#When a player group is chosen, claimed chunk protection makes an exception for nether portal usage by non-living entities. Even after the exception is turned on, a recently stopped entity is still on a short cooldown. You must let it finish without constantly retrying to push it through the portal, which restarts the cooldown.
 				#The built-in player groups are:
 				#
@@ -253,7 +253,7 @@
 				#(P) Party - entities owned by players in the same party as you.
 				#(A) Allies - entities owned by players in parties that are allied by yours.
 				#(E) Every - all entities, even if not owned by anyone.
-				netherPortalsOther = "N"
+				netherPortalsOther = "E"
 				#When a player group is chosen, claimed chunk protection makes an exception for right-click held item use. On Fabric, allowed item use means being able to place blocks on blocks that you can interact with, e.g. exception blocks, even if block protection is enabled! Right-click item use can also break blocks, if that is the item's right-click mechanic. Some item use in a chunk might also be prevented by neighbor item use protection in neighbor chunks.
 				#The built-in player groups are:
 				#

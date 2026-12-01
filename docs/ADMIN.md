@@ -258,8 +258,9 @@ Spieler sichern Gebiete selbst und halten Chunks geladen. Das geht im Spiel übe
 | `/oparties` | Partys (Gruppen) verwalten |
 | `/opac` | Admin- und Config-Befehle (nicht `/openpac-…`) |
 
-- **Server-Grenzen:** `data/config/openpartiesandclaims-server.toml`. Diese Datei liegt nicht im Pack, es gelten die Standardwerte: `maxPlayerClaims` 500, `maxPlayerClaimForceloads` 10.
-- **Standardwerte für Spieler:** `data/world/serverconfig/openpartiesandclaims-default-player-config.toml`. Das Pack bringt eine Vorlage mit (`defaultconfigs/`, darin `offlineForceload = true`, damit Chunk-Loader auch ohne Spieler online laufen). NeoForge kopiert die Vorlage aber nur, wenn die Datei auf dem Server **noch fehlt**. Spätere Änderungen an der Vorlage kommen also nicht von selbst an. Dann entweder die Datei bei gestopptem Server löschen (wird beim Start neu angelegt), oder im Spiel mit `/opac default-player-config set …` ändern.
+- **Was Claims schützen (ab v1.2.0):** Kisten, Fässer, Öfen, Trichter usw. und Abbauen/Setzen sind für Fremde gesperrt. **Für alle frei** sind Türen, Falltüren, Zauntore, Hebel, Knöpfe, Betten, Werkbänke und Netherportale. Party-Mitglieder dürfen alles. Abbauen/Setzen kann jeder Besitzer für seine Claims selbst freigeben (*My Player Config* → *Allow Blocks By Players* und *Allow Item Use*). Dann sind dort aber auch seine Kisten offen.
+- **Server-Config:** `data/world/serverconfig/openpartiesandclaims-server.toml`. Quelle ist `pack/overrides/server/world/serverconfig/` (nur die geänderten Werte: frei benutzbare Blöcke, was Spieler selbst einstellen dürfen). Die Datei wird bei jedem Update überschrieben, der Server ergänzt die übrigen Werte mit den Standards (`maxPlayerClaims` 500, `maxPlayerClaimForceloads` 10). Ändern also im Repo, nicht auf dem Server.
+- **Standardwerte für Spieler:** `data/world/serverconfig/openpartiesandclaims-default-player-config.toml`, ebenfalls aus `pack/overrides/server/world/serverconfig/` und bei jedem Update überschrieben (darin u. a. `offlineForceload = true`, damit Chunk-Loader auch ohne Spieler online laufen, und Netherportale für alle). Optionen, die Spieler selbst einstellen dürfen, wirken nur bei neuen Spielern: Wer schon gespielt hat, hat eine eigene Kopie in `data/world/data/openpartiesandclaims/player-configs/`. Was alle betreffen soll, gehört deshalb in die Server-Config (wie Türen und Portale).
 - **Lag durch Forceloads:** Mit spark prüfen (Abschnitt 6, „Lag untersuchen“). Liegt es an geladenen Chunks, `maxPlayerClaimForceloads` in der Server-Config senken und `docker compose restart mc` ausführen.
 
 ### 6.2 Spielzeit und Tode (Datenpaket, ab v1.1.0)
@@ -271,14 +272,7 @@ Das Server-Paket bringt das Datenpaket `world/datapacks/createa-statistik` mit (
 - Die Anzeige wird nur beim allerersten Laden gesetzt. Danach kannst du sie dauerhaft ändern, z. B. Seitenleiste aus: `docker compose exec mc rcon-cli scoreboard objectives setdisplay sidebar`. Wieder an: `… setdisplay sidebar cs_tode`.
 - Abschalten: `docker compose exec mc rcon-cli datapack disable "file/createa-statistik"`.
 
-### 6.3 Spielregeln (Datenpaket, ab v1.2.0)
-
-Die Gamerules des Servers stehen im Datenpaket `world/datapacks/createa-regeln` (Quelle: `pack/overrides/server/world/datapacks/createa-regeln/data/createa/function/regeln.mcfunction`). Es setzt sie **bei jedem Start und bei `/reload`**, damit der Stand im Repo gilt.
-
-- `playersSleepingPercentage 0`: Ein schlafender Spieler reicht für die Nacht. Die Schlafsäcke und Hängematten von Comforts folgen derselben Regel.
-- Eine Regel nur per `/gamerule` zu ändern hält bis zum nächsten Neustart. Dauerhaft: in `regeln.mcfunction` ändern und ein neues Release bauen.
-
-### 6.4 Gräber (GraveStone Mod, ab v1.2.0)
+### 6.3 Gräber (GraveStone Mod, ab v1.2.0)
 
 Beim Tod legt die Mod einen Grabstein mit dem Inventar an und gibt dem Spieler einen Totenschein (Koordinaten, Liste der Sachen). Carry On kann Gräber nicht aufheben (`gravestone:*` in `forbiddenTiles`).
 
@@ -423,7 +417,7 @@ v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage 
 
 ### 8.3 Checkliste: Update auf v1.2.0
 
-v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. Außerdem neu: **GraveStone Mod** (Abschnitt 6.4) und das Datenpaket **createa-regeln**, das `playersSleepingPercentage 0` setzt (Abschnitt 6.3). **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
+v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. Außerdem neu: **GraveStone Mod** (Abschnitt 6.3), und **Claims sind offener**: Türen, Netherportale, Betten und Werkbänke sind für alle frei, Kisten bleiben geschützt (Abschnitt 6.1). Dafür bringt das Pack die OPAC-Server-Config und die Standard-Spielerconfig jetzt mit (`pack/overrides/server/world/serverconfig/`), sie überschreiben die Dateien auf dem Server. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
 
 1. **Update** (`/opt/createa-colony`):
    ```bash
@@ -439,10 +433,10 @@ v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt 
    docker compose logs mc | grep -i -E 'distant|xmmp' | head   # beide Mods geladen, keine Exceptions
    grep syncCaves data/config/xmmp-server.toml                 # syncCaves = false
    ls data/config/xmmp-server.toml.bak 2>/dev/null             # darf es nicht geben (sonst Config verworfen)
-   docker compose exec mc rcon-cli gamerule playersSleepingPercentage   # 0
+   grep -c minecraft:doors data/world/serverconfig/openpartiesandclaims-server.toml   # 1
    grep -c 'gravestone:\*' data/config/carryon-common.toml     # 1
    ```
-   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte. Mit zwei Spielern online schläft einer: Es wird Tag. Sterben: Ein Grab steht da, und Abbauen gibt alles zurück.
+   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte. Im Claim eines anderen Spielers (nicht in seiner Party): Tür und Netherportal gehen, Kiste und Abbauen nicht. Sterben: Ein Grab steht da, und Abbauen gibt alles zurück.
 3. **Optional vorgenerieren** (nachts), damit DH mehr hat, woraus es LODs bauen kann:
    ```bash
    docker compose exec mc rcon-cli chunky radius 2000
@@ -451,7 +445,7 @@ v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt 
    ```
    Pause mit `chunky pause`, weiter mit `chunky continue`. Welt und Backups wachsen dadurch deutlich. Auf der Karte erscheinen Gebiete trotzdem erst, wenn jemand dort war.
 4. **Zu viel CPU:** `docker compose exec mc rcon-cli spark profiler start --timeout 120` (Abschnitt 6). Ist DH die Ursache, in `pack/overrides/common/config/DistantHorizons.toml` `playerBandwidthLimit` oder `maxSyncOnLoadRequestDistance` senken (neues Release). Notfalls DH in `pack/sides.json` wieder auf `client` stellen.
-5. **Rollback:** `scripts/deploy.sh v1.1.1` (die Welt bleibt; `data/world/xmmp/` und die DH-Datenbank bleiben ungenutzt liegen).
+5. **Rollback:** `scripts/deploy.sh v1.1.1` (die Welt bleibt; `data/world/xmmp/` und die DH-Datenbank bleiben ungenutzt liegen). Die OPAC-Dateien in `data/world/serverconfig/` behalten den Stand von 1.2.0, Türen und Portale bleiben also frei.
 
 ## 9. Backups
 
