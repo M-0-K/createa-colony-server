@@ -17,14 +17,14 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-11-29): in Betrieb mit v1.1.0, Update auf v1.1.1 offen (Abschnitt 8.2)
+## Aktueller Stand (2026-12-01): in Betrieb mit v1.1.x, Update auf v1.2.0 offen (Abschnitt 8.3)
 
 | Teil | Stand |
 |---|---|
 | **VPS (Weiterleitung)** | ✅ eingerichtet: Strato-VPS `31.70.105.70`, Ubuntu 26.04. frps läuft als Container `createa-colony-frps` in `/opt/createa-colony-relay` (Abschnitt 4.1). ufw erlaubt `7000/tcp`, `25565/tcp` und `24454/udp` (Sprachchat). Relay-Dateien für v1.1.0 eingespielt (2026-11-29, alte Fassung in `alt-v1.0/`): **Für v1.1.0 ist der VPS fertig, Schritt 2 in Abschnitt 8.1 entfällt.** Der MQTT-Broker (`vps-broker-mosquitto-1`, Port 8883) läuft unverändert daneben. |
 | **Geheimnis `FRP_TOKEN`** | liegt nur auf dem VPS in `/opt/createa-colony-relay/.env`. Für den Heim-Server auslesen: `ssh root@31.70.105.70 'grep ^FRP_TOKEN= /opt/createa-colony-relay/.env'` und die Zeile in die `.env` des Minecraft-Servers übernehmen. |
 | **Weiterleitung getestet** | ✅ Ein Test-Server (gleiches Pack, v1.0.1) hat sich per frpc zum VPS verbunden und war über `31.70.105.70:25565` von außen erreichbar. |
-| **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt |
+| **Client-Pack** | ✅ getestet: Release-ZIP in CurseForge importiert und auf dem Test-Server gespielt. v1.2.0 am 2026-12-01 lokal getestet (Docker-Server mit Update von v1.1.1, Client 1.2.0: Claims, Grab, Karte vom Server, DH-Verbindung). |
 | **DNS `mc.mtm-elcetric.uk`** | ✅ A-Record `mc` → `31.70.105.70` (graue Wolke) |
 | **Minecraft-Server** | ✅ läuft auf dem Server-PC, per frpc mit dem VPS verbunden. Von außen erreichbar über `mc.mtm-elcetric.uk` und `31.70.105.70` (geprüft 2026-11-28). Whitelist/OPs auf dem Server-PC pflegen (Abschnitt 6), nicht auf dem VPS. |
 | **Absturz 2026-11-29 00:02** | ⚠️ Kampfwiener hat einen Spawner mit Carry On aufgehoben (Shift + Rechtsklick), der Server ist abgestürzt (`CarryOnCommon.potionLevel`, Fehler in Carry On 2.2.4.4). Der Spawner steckt in Kampfwieners Spielerdatei, deshalb crasht der Server erneut, sobald er joint. **Lösung: Abschnitt 7.1 einmal durchgehen.** Pack v1.0.2 sperrt Spawner für Carry On. |
@@ -419,6 +419,8 @@ v1.1.1 ist ein reines Korrektur-Update: Carry On kann keine Schubladen (Storage 
 
 v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt auch auf dem Server**, mit `distantGeneratorMode = PRE_EXISTING_ONLY`: Der Server baut LODs nur aus Chunks, die schon generiert sind, und erzeugt keine neuen. Die DH-Daten liegen in `data/world/`, sind also in den Backups. **Xaero's Maps: Multiplayer+** (braucht *Kotlin for Forge* und *YACL*) speichert erkundete Kartenteile in `data/world/xmmp/` und verteilt sie beim Joinen; Wegpunkte bleiben lokal bei den Spielern. Höhlen werden bewusst nicht synchronisiert (`syncCaves = false` in `pack/overrides/server/config/xmmp-server.toml`), sonst schaltet die Mod die Höhlen-Ebenen der Weltkarte ab. Außerdem neu: **GraveStone Mod** (Abschnitt 6.3), und **Claims sind offener**: Türen, Netherportale, Betten und Werkbänke sind für alle frei, Kisten bleiben geschützt (Abschnitt 6.1). Dafür bringt das Pack die OPAC-Server-Config (`pack/overrides/server/config/`) und die Standard-Spielerconfig (`pack/overrides/server/world/serverconfig/`) jetzt mit, sie überschreiben die Dateien auf dem Server. *Xaero's Minimap* und *World Map* sind aktualisiert (26.6.0 / 1.47.0), mit den alten Versionen konnte Multiplayer+ keine Karte herunterladen. **Neue Mods**: Alle Spieler müssen die Client-ZIP 1.2.0 neu importieren. VPS und Ports bleiben, wie sie sind.
 
+v1.2.0 enthält alles aus v1.1.1. Läuft der Server noch mit v1.1.0, Abschnitt 8.2 überspringen und nur dessen Schritt 1 vorher erledigen (getragener Block in einer Spielerdatei, alte `playerdata`-Sicherung wegräumen).
+
 1. **Update** (`/opt/createa-colony`):
    ```bash
    cd /opt/createa-colony
@@ -433,10 +435,12 @@ v1.2.0 holt Weitsicht und Karte auf den Server. **Distant Horizons läuft jetzt 
    docker compose logs mc | grep -i -E 'distant|xmmp' | head   # beide Mods geladen, keine Exceptions
    grep syncCaves data/config/xmmp-server.toml                 # syncCaves = false
    ls data/config/xmmp-server.toml.bak 2>/dev/null             # darf es nicht geben (sonst Config verworfen)
-   grep -c minecraft:doors data/config/openpartiesandclaims-server.toml               # 1
+   grep -c 'break\$gravestone' data/config/openpartiesandclaims-server.toml   # 1 (Türen, Portale, Gräber frei)
+   ls data/config/openpartiesandclaims-server-*.bak 2>/dev/null   # neue .bak = Config wurde korrigiert, melden
+   ls data/mods | grep -i xaero                                # worldmap 1.47.0, minimap 26.6.0, xmmp 1.2.4
    grep -c 'gravestone:\*' data/config/carryon-common.toml     # 1
    ```
-   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte. Im Claim eines anderen Spielers (nicht in seiner Party): Tür und Netherportal gehen, Kiste und Abbauen nicht. Sterben: Ein Grab steht da, und Abbauen gibt alles zurück.
+   Im Spiel (mit Client 1.2.0, DH-Rendering an): Im F3-Bildschirm steht bei Distant Horizons nicht mehr „Server Does Not Support DH“. Ein Stück laufen, dann an einem zweiten PC joinen: Der Weg ist auf der Karte. Im Claim eines anderen Spielers (nicht in seiner Party): Tür und Netherportal gehen, Kiste und Abbauen nicht. Sterben: Ein Grab steht da, und Abbauen gibt alles zurück, auch im Claim eines anderen.
 3. **Optional vorgenerieren** (nachts), damit DH mehr hat, woraus es LODs bauen kann:
    ```bash
    docker compose exec mc rcon-cli chunky radius 2000
