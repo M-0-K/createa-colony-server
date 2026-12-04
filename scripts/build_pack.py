@@ -15,9 +15,14 @@ Nur Standardbibliothek, laeuft mit Python >= 3.8 (Ubuntu, GitHub Actions, Window
 from __future__ import annotations
 
 import argparse
+import hashlib
+import io
 import json
 import shutil
+import struct
+import subprocess
 import sys
+import tarfile
 import zipfile
 from pathlib import Path
 
@@ -201,6 +206,92 @@ def modlist_html(mods: list[dict]) -> str:
     return f"<ul>\n{rows}\n</ul>\n"
 
 
+# ---- Hilfsdateien fuer Profil-Update.ps1 (im Client-ZIP) ----
+REF_NAME = "Profil-Update-Referenz.json"
+NOT_PACK = {"options.txt", "Profil-Update.ps1", "Profil-Update.cmd"}   # nicht als Pack-Configs vergleichen
+
+
+def short_hash(data: bytes) -> str:
+    """Pruefsumme ohne CR (CRLF/LF egal), gleiche Rechnung wie Hash-Datei in Profil-Update.ps1."""
+    return hashlib.sha256(data.replace(b"\r", b"")).hexdigest()[:16]
+
+
+def options_map(data: bytes) -> dict[str, str]:
+    out = {}
+    for line in data.decode("utf-8").splitlines():
+        k, sep, v = line.partition(":")
+        if sep and k:
+            out[k] = v
+    return out
+
+
+def client_state(files: dict[str, bytes]) -> dict:
+    """files: Pfad im Profil -> Inhalt (common + client)."""
+    return {"dateien": {k: short_hash(v) for k, v in sorted(files.items()) if k not in NOT_PACK},
+            "optionen": options_map(files["options.txt"]) if "options.txt" in files else {}}
+
+
+def client_files_worktree() -> dict[str, bytes]:
+    files = {}
+    for side in ("common", "client"):
+        base = PACK / "overrides" / side
+        for f in sorted(base.rglob("*")) if base.exists() else []:
+            if f.is_file():
+                files[f.relative_to(base).as_posix()] = f.read_bytes()
+    return files
+
+
+def client_files_tag(tag: str) -> tuple[str, dict[str, bytes]] | None:
+    """(Pack-Version, Dateien) eines Release-Tags aus Git, None wenn Git/Tag fehlt."""
+    try:
+        raw = subprocess.run(["git", "-C", str(ROOT), "archive", "--format=tar", tag, "pack/pack.json", "pack/overrides"],
+                             capture_output=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    files, version = {}, None
+    with tarfile.open(fileobj=io.BytesIO(raw)) as t:
+        for m in t.getmembers():
+            if not m.isfile():
+                continue
+            data = t.extractfile(m).read()
+            parts = m.name.split("/")
+            if m.name == "pack/pack.json":
+                version = json.loads(data.decode("utf-8"))["version"]
+            elif len(parts) > 3 and parts[2] in ("common", "client"):
+                files["/".join(parts[3:])] = data
+    return (version, files) if version else None
+
+
+def reference(pack: dict) -> dict:
+    """Pruefsummen der Pack-Configs und Tasten jeder Version. Damit erkennt Profil-Update.ps1,
+    was der Spieler selbst geaendert hat (weicht vom Pack seiner alten Version ab)."""
+    versions = {}
+    try:
+        tags = subprocess.run(["git", "-C", str(ROOT), "tag", "-l", "v*"], capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        tags = []
+    for tag in tags:
+        got = client_files_tag(tag)
+        if got:
+            versions[got[0]] = client_state(got[1])
+    if not tags:
+        print("  WARNUNG: keine Release-Tags (git fetch --tags?) - Profil-Update kennt nur die aktuelle Version")
+    versions[pack["version"]] = client_state(client_files_worktree())
+    return {"pack": pack["name"], "server": pack.get("serverAddress", ""), "versionen": versions}
+
+
+def nbt_string(s: str) -> bytes:
+    b = s.encode("utf-8")
+    return struct.pack(">H", len(b)) + b
+
+
+def servers_dat(pack: dict) -> bytes:
+    """Serverliste (unkomprimiertes NBT) mit dem Pack-Server als einzigem Eintrag."""
+    entry = (b"\x08" + nbt_string("ip") + nbt_string(pack["serverAddress"])
+             + b"\x08" + nbt_string("name") + nbt_string(pack["name"]) + b"\x00")
+    return b"\x0a" + nbt_string("") + b"\x09" + nbt_string("servers") + b"\x0a" + struct.pack(">i", 1) + entry + b"\x00"
+
+
 def build(pack: dict, data: dict) -> list[Path]:
     DIST.mkdir(exist_ok=True)
     out = []
@@ -217,6 +308,10 @@ def build(pack: dict, data: dict) -> list[Path]:
                 for f in sorted(base.rglob("*")):
                     if f.is_file():
                         z.write(f, "overrides/" + f.relative_to(base).as_posix())
+            if target == "client":
+                z.writestr("overrides/" + REF_NAME, json.dumps(reference(pack), ensure_ascii=False, separators=(",", ":")))
+                if pack.get("serverAddress"):
+                    z.writestr("overrides/servers.dat", servers_dat(pack))
         out.append(path)
         print(f"  {path.relative_to(ROOT)}  ({len(group)} Eintraege, {path.stat().st_size // 1024} KB)")
     # feste Namen: server.zip fuer docker-compose, <slug>-client.zip fuer den Download-Link "releases/latest/download/..."

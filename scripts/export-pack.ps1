@@ -9,6 +9,7 @@
     pack/overrides/common/defaultconfigs  Vorlagen fuer Welt-Configs (world/serverconfig)
     pack/overrides/client/config   Client-Configs (*-client.*)
     pack/overrides/client/options.txt  nur mit -Keybinds: Tastenbelegung (key_*-Zeilen) aus der Instanz
+  Profil-Update.cmd/.ps1 in pack/overrides/client bleiben unberuehrt (von Hand gepflegt).
 
   Angewendet werden pack/remove.json (Mods raus), pack/add.json (Mods dazu) und
   pack/sides.json (Mods nur fuer Client oder nur fuer Server). Deaktivierte Mods

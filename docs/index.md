@@ -10,11 +10,11 @@ title: Mitspielen
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.2.0 |
+| **Pack-Version** | 1.2.1 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.2.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.2.1)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ## 1. Was du brauchst
 
@@ -41,7 +41,7 @@ Lade oben die **Client-ZIP** herunter. **Nicht entpacken.** Die ZIP enthält kei
 
 ## 4. Auf den Server
 
-**Mehrspieler → Server hinzufügen** → Adresse **`mc.mtm-elcetric.uk`** → Fertig → Beitreten.
+**Mehrspieler** → der Server **Create'a Colony (modified)** ist schon eingetragen → Beitreten. Fehlt er (z. B. in Prism): **Server hinzufügen** → Adresse **`mc.mtm-elcetric.uk`** → Fertig.
 
 Beim ersten Betreten lädt die Welt eine Weile, das ist bei so vielen Mods normal.
 
@@ -119,12 +119,17 @@ In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die S
 
 Wenn der Admin eine neue Version ankündigt:
 
-1. Neue Client-ZIP herunterladen ([Download](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)) und wie oben **als neues Profil importieren**.
-2. Arbeitsspeicher wieder auf 8192 MB stellen.
-3. **Wegpunkte mitnehmen:** Im alten Profil (*⋮ → Open Folder*) den Ordner `xaero` in das neue Profil kopieren, bevor du es zum ersten Mal startest.
-4. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
+1. Neue Client-ZIP herunterladen ([Download](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)) und wie oben **als neues Profil importieren**. Warten, bis alle Mods geladen sind, aber **noch nicht starten**.
+2. **Deine Daten mitnehmen:** Beim neuen Profil *⋮ → Open Folder* und dort **`Profil-Update.cmd`** doppelklicken. Das Skript sucht dein zuletzt gespieltes Profil mit diesem Pack und kopiert ins neue:
+   - Einzelspieler-Welten, Wegpunkte und Karten (Xaero), Weitsicht-Daten, MineColonies-Baupläne, Create-Schematics, Screenshots, Serverliste
+   - **deine Einstellungen:** alles, was du gegenüber dem Pack verändert hast, z. B. Minimap und Weltkarte, Shader-Auswahl und -Optionen, Grafik (Sodium), Distant Horizons, Ton, Tasten, Sprachchat-Mikrofon, eigene Ressourcen- und Shaderpacks
+   - selbst hinzugefügte Mods (fragt vorher)
 
-Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
+   Was du nicht geändert hast, bekommt den neuen Stand des Packs. Hat das Pack eine Einstellung geändert, die du **auch** geändert hast, fragt das Skript nach (beide Fassungen liegen danach in `Profil-Update-Konflikte`). Am Ende siehst du, was noch von Hand zu tun ist. Das alte Profil verändert das Skript nicht. Das Skript gibt es ab Pack 1.2.1. Von Hand: im alten Profil die Ordner `saves`, `xaero`, `blueprints`, `schematics` und `screenshots` ins neue kopieren.
+3. Arbeitsspeicher wieder auf 8192 MB stellen.
+4. Neues Profil starten und prüfen, ob alles da ist. Dann das **alte Profil löschen**. Deine Welt auf dem Server ist davon nicht betroffen.
+
+Server und Client müssen **dieselben Mods** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“). Meist heißt das: dieselbe Version. Wenn eine ältere weiter passt, steht das in der Release-Notiz.
 
 ## 10. Wenn etwas nicht geht
 

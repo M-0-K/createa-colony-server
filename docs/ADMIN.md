@@ -451,6 +451,12 @@ v1.2.0 enthält alles aus v1.1.1. Läuft der Server noch mit v1.1.0, Abschnitt 8
 4. **Zu viel CPU:** `docker compose exec mc rcon-cli spark profiler start --timeout 120` (Abschnitt 6). Ist DH die Ursache, in `pack/overrides/common/config/DistantHorizons.toml` `playerBandwidthLimit` oder `maxSyncOnLoadRequestDistance` senken (neues Release). Notfalls DH in `pack/sides.json` wieder auf `client` stellen.
 5. **Rollback:** `scripts/deploy.sh v1.1.1` (die Welt bleibt; `data/world/xmmp/` und die DH-Datenbank bleiben ungenutzt liegen). Die OPAC-Dateien in `data/config/` und `data/world/serverconfig/` behalten den Stand von 1.2.0, Türen und Portale bleiben also frei.
 
+### 8.4 Checkliste: Update auf v1.2.1
+
+v1.2.1 ändert nur den Client: Im Client-Pack liegt `Profil-Update.cmd` (übernimmt Welten, Karten und Einstellungen aus dem alten CurseForge-Profil, siehe Spieler-Anleitung Abschnitt 9) sowie `Profil-Update-Referenz.json` und `servers.dat`. Die Referenz erzeugt `build_pack.py` aus den Release-Tags: Prüfsummen der Pack-Configs und die Tastenbelegung jeder Version. Daran erkennt das Skript, was ein Spieler selbst geändert hat. Ohne Tags (flacher Clone) kennt sie nur die aktuelle Version, deshalb holen die Workflows mit `fetch-depth: 0`. Lokal vor dem Bauen: `git fetch --tags`. `servers.dat` trägt `serverAddress` aus `pack.json` als Server ein. **Mods und Server-Configs sind unverändert**, das Server-Paket unterscheidet sich nur in der Versionsnummer. Server 1.2.0 und Client 1.2.1 passen zusammen, ein Server-Update ist nicht nötig.
+
+Wer den Server trotzdem auf den Stand bringen will: wie in Abschnitt 8.3, Schritt 1, mit `v1.2.1`. Der Server startet dabei einmal neu. **Rollback:** `scripts/deploy.sh v1.2.0`.
+
 ## 9. Backups
 
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.
