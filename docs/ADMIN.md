@@ -453,7 +453,7 @@ v1.2.0 enthält alles aus v1.1.1. Läuft der Server noch mit v1.1.0, Abschnitt 8
 
 ### 8.4 Checkliste: Update auf v1.2.1
 
-v1.2.1 ändert nur den Client: Im Client-Pack liegt `Profil-Update.cmd` (übernimmt Welten, Karten und Einstellungen aus dem alten CurseForge-Profil, siehe Spieler-Anleitung Abschnitt 9) und `options.pack.txt` (Tastenbelegung des Packs als Vergleichsstand fürs nächste Update). **Mods und Server-Configs sind unverändert**, das Server-Paket unterscheidet sich nur in der Versionsnummer. Server 1.2.0 und Client 1.2.1 passen zusammen, ein Server-Update ist nicht nötig.
+v1.2.1 ändert nur den Client: Im Client-Pack liegt `Profil-Update.cmd` (übernimmt Welten, Karten und Einstellungen aus dem alten CurseForge-Profil, siehe Spieler-Anleitung Abschnitt 9) sowie `Profil-Update-Referenz.json` und `servers.dat`. Die Referenz erzeugt `build_pack.py` aus den Release-Tags: Prüfsummen der Pack-Configs und die Tastenbelegung jeder Version. Daran erkennt das Skript, was ein Spieler selbst geändert hat. Ohne Tags (flacher Clone) kennt sie nur die aktuelle Version, deshalb holen die Workflows mit `fetch-depth: 0`. Lokal vor dem Bauen: `git fetch --tags`. `servers.dat` trägt `serverAddress` aus `pack.json` als Server ein. **Mods und Server-Configs sind unverändert**, das Server-Paket unterscheidet sich nur in der Versionsnummer. Server 1.2.0 und Client 1.2.1 passen zusammen, ein Server-Update ist nicht nötig.
 
 Wer den Server trotzdem auf den Stand bringen will: wie in Abschnitt 8.3, Schritt 1, mit `v1.2.1`. Der Server startet dabei einmal neu. **Rollback:** `scripts/deploy.sh v1.2.0`.
 

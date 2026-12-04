@@ -6,9 +6,14 @@ Start per Doppelklick auf "Profil-Update.cmd" (im neuen Profil: Profil -> ... ->
 
 Sucht unter den anderen CurseForge-Profilen das zuletzt gespielte mit demselben Pack
 und kopiert die eigenen Daten ins neue Profil: Welten, Karten und Wegpunkte, Baupläne,
-Screenshots, Serverliste, eigene Einstellungen, selbst hinzugefügte Mods, Ressourcen- und Shaderpacks.
-Was das Pack selbst mitbringt (Mods, Pack-Configs), bleibt im neuen Stand.
+Screenshots, Serverliste, Einstellungen, selbst hinzugefügte Mods, Ressourcen- und Shaderpacks.
 Das alte Profil wird nicht verändert und nicht gelöscht.
+
+Einstellungen (config/, options.txt): Profil-Update-Referenz.json enthält für jede Pack-Version
+Prüfsummen der Pack-Configs und die Tastenbelegung. Je Datei bzw. Taste:
+  du hast nichts geändert         -> neuer Stand des Packs
+  nur du hast geändert            -> deine Fassung
+  du und das Pack haben geändert  -> Rückfrage (Vorgabe: Pack), beide Fassungen in Profil-Update-Konflikte
 
   -Quelle <Ordner>   altes Profil selbst angeben statt automatisch suchen
   -Ja                alle Rückfragen mit der Vorgabe beantworten (für Tests)
@@ -24,6 +29,8 @@ $Ziel = $PSScriptRoot
 $PackName = "Create'a Colony (modified)"
 $Utf8 = New-Object System.Text.UTF8Encoding $false
 $Fehler = New-Object System.Collections.Generic.List[string]
+$Latin1 = [Text.Encoding]::GetEncoding(28591)   # Bytes 1:1 als Text
+$Sha = [Security.Cryptography.SHA256]::Create()
 
 function Say([string]$Text, [string]$Farbe = 'Gray') { Write-Host $Text -ForegroundColor $Farbe }
 function Titel([string]$Text) { Write-Host ''; Write-Host $Text -ForegroundColor Cyan }
@@ -107,9 +114,78 @@ function Lies-Optionen([string]$Datei) {
 
 function Normiere([string]$p) { return $p.Replace('\', '/').ToLowerInvariant() }
 
+# Prüfsumme ohne CR (CRLF/LF egal), gleiche Rechnung wie short_hash in scripts/build_pack.py
+function Hash-Datei([string]$Pfad) {
+  $t = $Latin1.GetString([IO.File]::ReadAllBytes($Pfad)).Replace("`r", '')
+  $h = $Sha.ComputeHash($Latin1.GetBytes($t))
+  return -join ($h[0..7] | ForEach-Object { $_.ToString('x2') })
+}
+
+function Als-Tabelle($Obj) {
+  $h = [ordered]@{}
+  if ($Obj) { foreach ($p in $Obj.PSObject.Properties) { $h[$p.Name] = [string]$p.Value } }
+  return $h
+}
+
+function Ref-Stand([string]$Version) {
+  if (-not $Ref -or -not $Ref.versionen) { return $null }
+  $p = $Ref.versionen.PSObject.Properties[$Version]
+  if ($p) { return $p.Value } else { return $null }
+}
+
+function Lies-Int([byte[]]$B, [int]$Pos) { return ([int]$B[$Pos] -shl 24) -bor ([int]$B[$Pos + 1] -shl 16) -bor ([int]$B[$Pos + 2] -shl 8) -bor [int]$B[$Pos + 3] }
+function Schreib-Int([int]$N) { return [byte[]]@((($N -shr 24) -band 255), (($N -shr 16) -band 255), (($N -shr 8) -band 255), ($N -band 255)) }
+
+# servers.dat ist unkomprimiertes NBT: Compound "" { List "servers" of Compound { ip, name, ... } }
+function Server-Liste {
+  $src = Join-Path $AltPfad 'servers.dat'
+  $dst = Join-Path $Ziel 'servers.dat'
+  if (-not (Test-Path -LiteralPath $src)) { return }
+  $adresse = if ($Ref -and $Ref.server) { [string]$Ref.server } else { '' }
+  $alt = [IO.File]::ReadAllBytes($src)
+  if (-not $adresse -or $Latin1.GetString($alt).Contains($adresse)) {
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    Say ("  ok      {0,-30} {1}" -f 'servers.dat', 'Serverliste') 'Green'
+    return
+  }
+  # Unser Server fehlt in deiner Liste: Eintrag aus der Liste des Packs vorn einfügen
+  $kopf = [byte[]](@(0x0A, 0, 0, 0x09, 0, 7) + @($Latin1.GetBytes('servers')))
+  $ok = $false
+  if (Test-Path -LiteralPath $dst) {
+    $pack = [IO.File]::ReadAllBytes($dst)
+    $passt = ($alt.Length -ge 19) -and ($pack.Length -ge 19)
+    for ($i = 0; $passt -and $i -lt $kopf.Length; $i++) { $passt = ($alt[$i] -eq $kopf[$i]) -and ($pack[$i] -eq $kopf[$i]) }
+    if ($passt -and $pack[13] -eq 0x0A) {
+      $nAlt = Lies-Int $alt 14
+      $nPack = Lies-Int $pack 14
+      if ($alt[13] -eq 0x0A -or $nAlt -eq 0) {
+        $neuDat = New-Object System.Collections.Generic.List[byte]
+        $neuDat.AddRange($kopf); $neuDat.Add(0x0A); $neuDat.AddRange([byte[]](Schreib-Int ($nAlt + $nPack)))
+        $neuDat.AddRange([byte[]]$pack[18..($pack.Length - 2)])
+        $neuDat.AddRange([byte[]]$alt[18..($alt.Length - 1)])
+        [IO.File]::WriteAllBytes($dst, $neuDat.ToArray())
+        $ok = $true
+        Say ("  ok      {0,-30} {1}" -f 'servers.dat', "Serverliste, $adresse ergänzt") 'Green'
+      }
+    }
+  }
+  if (-not $ok) {
+    Copy-Item -LiteralPath $src -Destination $dst -Force
+    Say ("  ok      {0,-30} {1}" -f 'servers.dat', "Serverliste. Darin fehlt $adresse, bitte im Spiel hinzufügen.") 'Yellow'
+  }
+}
+
 # ---------------------------------------------------------------------------------------------
 
 try { Start-Transcript -Path (Join-Path $Ziel 'Profil-Update.log') -Force | Out-Null } catch {}
+
+trap {
+  Write-Host ''
+  Write-Host "FEHLER: $_" -ForegroundColor Red
+  Write-Host 'Abgebrochen. Das alte Profil ist unverändert, bitte NICHT löschen.' -ForegroundColor Red
+  Write-Host 'Schick das Protokoll Profil-Update.log (im neuen Profil) an den Admin.' -ForegroundColor Red
+  Ende 3
+}
 
 Say '================================================================' 'Cyan'
 Say "  Profil-Update: $PackName" 'Cyan'
@@ -128,6 +204,12 @@ $neuVersion = if ($neu.manifest) { [string]$neu.manifest.version } else { '?' }
 Say ''
 Say "Neues Profil: $($neu.name)  (Pack-Version $neuVersion)"
 Say "              $Ziel"
+
+$Ref = $null
+$refDatei = Join-Path $Ziel 'Profil-Update-Referenz.json'
+if (Test-Path -LiteralPath $refDatei) {
+  try { $Ref = [IO.File]::ReadAllText($refDatei, [Text.Encoding]::UTF8) | ConvertFrom-Json } catch { $Ref = $null }
+}
 
 $jars = @(Get-ChildItem -LiteralPath (Join-Path $Ziel 'mods') -Filter *.jar -File -ErrorAction SilentlyContinue)
 if ($jars.Count -eq 0) {
@@ -228,22 +310,91 @@ foreach ($d in Get-ChildItem -LiteralPath $AltPfad -Directory -Filter 'XaeroWayp
 }
 Kopiere-Ordner 'resourcepacks' 'eigene Ressourcenpakete' -NurFehlende
 Kopiere-Ordner 'shaderpacks' 'eigene Shader und Shader-Einstellungen' -NurFehlende
-Kopiere-Datei 'servers.dat' 'Serverliste'
+Server-Liste
 Kopiere-Datei 'ponders_watched.json' 'gesehene Create-Ponder'
 
-# --- eigene Einstellungen in config/ ----------------------------------------------------------
-# Kopiert nur Dateien, die keines der beiden Packs mitbringt (die schreibt die Mod selbst, z. B.
-# Sprachchat-Mikrofon, Sodium-Grafik, Iris-Shaderwahl). Pack-Configs bleiben im neuen Stand.
-Titel 'Eigene Einstellungen (config)'
-$packDateien = New-Object 'System.Collections.Generic.HashSet[string]'
-$listeDa = ($altP.PSObject.Properties.Name -contains 'modpackOverrides') -and ($neu.PSObject.Properties.Name -contains 'modpackOverrides') -and $neu.modpackOverrides
-if (-not $listeDa) {
-  Say '  übersprungen: CurseForge hat nicht gespeichert, welche Configs vom Pack stammen.' 'Yellow'
-} else {
-  foreach ($x in @($altP.modpackOverrides) + @($neu.modpackOverrides)) { if ($x) { [void]$packDateien.Add((Normiere $x)) } }
-  $cfgAlt = Join-Path $AltPfad 'config'
-  $nCfg = 0
+# --- Einstellungen in config/ ------------------------------------------------------------------
+Titel 'Einstellungen (config)'
+$standAlt = Ref-Stand $altVersion
+$standNeu = Ref-Stand $neuVersion
+$cfgAlt = Join-Path $AltPfad 'config'
+if ($standAlt -and $standNeu) {
+  $hAlt = Als-Tabelle $standAlt.dateien
+  $hNeu = Als-Tabelle $standNeu.dateien
+  $eigene = 0
+  $deine = @()
+  $konfliktCfg = @()
   if (Test-Path -LiteralPath $cfgAlt) {
+    foreach ($f in Get-ChildItem -LiteralPath $cfgAlt -Recurse -File -Force -ErrorAction SilentlyContinue) {
+      $rel = ('config' + $f.FullName.Substring($cfgAlt.Length)).Replace('\', '/')
+      $dst = Join-Path $Ziel $rel
+      $daNeu = Test-Path -LiteralPath $dst
+      $imNeu = $hNeu.Contains($rel)
+      $imAlt = $hAlt.Contains($rel)
+      if (-not $imNeu -and -not $imAlt) {
+        # keine Pack-Datei: schreibt die Mod selbst (z. B. Sprachchat-Mikrofon)
+        if (-not $daNeu) {
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+          Copy-Item -LiteralPath $f.FullName -Destination $dst
+          $eigene++
+        }
+        continue
+      }
+      $meine = Hash-Datei $f.FullName
+      if (-not $imNeu) {
+        # Pack bringt die Datei nicht mehr mit: nur übernehmen, wenn du sie geändert hast
+        if (-not $daNeu -and $meine -ne $hAlt[$rel]) {
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+          Copy-Item -LiteralPath $f.FullName -Destination $dst
+          $deine += $rel
+        }
+        continue
+      }
+      $packNeuH = if ($daNeu) { Hash-Datei $dst } else { $hNeu[$rel] }
+      if ($meine -eq $packNeuH) { continue }                      # schon gleich
+      if ($imAlt -and $meine -eq $hAlt[$rel]) { continue }        # du hast nichts geändert: neuer Pack-Stand
+      if ($imAlt -and $hAlt[$rel] -eq $packNeuH) {                # nur du hast geändert
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dst) | Out-Null
+        Copy-Item -LiteralPath $f.FullName -Destination $dst -Force
+        $deine += $rel
+        continue
+      }
+      $konfliktCfg += $rel                                         # du und das Pack haben geändert
+    }
+  }
+  Say ("  ok      {0} von dir geänderte Pack-Einstellungen übernommen" -f $deine.Count) 'Green'
+  foreach ($r in $deine) { Say "            $r" }
+  Say ("  ok      {0} weitere Config-Dateien der Mods übernommen" -f $eigene) 'Green'
+  if ($konfliktCfg.Count -gt 0) {
+    $kOrdner = Join-Path $Ziel 'Profil-Update-Konflikte'
+    Say ''
+    Say ("  Diese {0} Dateien hast du geändert, und das Pack bringt eine neue Fassung mit:" -f $konfliktCfg.Count) 'Yellow'
+    foreach ($r in $konfliktCfg) {
+      Say "    $r"
+      foreach ($paar in @(@('deine', (Join-Path $AltPfad $r)), @('pack', (Join-Path $Ziel $r)))) {
+        if (Test-Path -LiteralPath $paar[1]) {
+          $sich = Join-Path (Join-Path $kOrdner $paar[0]) $r
+          New-Item -ItemType Directory -Force -Path (Split-Path -Parent $sich) | Out-Null
+          Copy-Item -LiteralPath $paar[1] -Destination $sich -Force
+        }
+      }
+    }
+    Say '  Beide Fassungen liegen in Profil-Update-Konflikte (deine / pack).'
+    Say '  Neue Fassung des Packs: deine Änderung in diesen Dateien im Spiel noch einmal einstellen.'
+    if (Frage '  Stattdessen deine Fassung verwenden? (Neuerungen des Packs darin fehlen dann)' $false) {
+      foreach ($r in $konfliktCfg) { Copy-Item -LiteralPath (Join-Path $AltPfad $r) -Destination (Join-Path $Ziel $r) -Force }
+      Say '  Deine Fassung übernommen.'
+    } else {
+      Say '  Fassung des Packs bleibt.'
+    }
+  }
+} else {
+  # ohne Referenz (Pack älter als 1.2.1 im neuen Profil): nur Dateien, die keines der Packs mitbringt
+  Say '  Ohne Profil-Update-Referenz.json: nur Configs, die nicht vom Pack stammen.' 'Yellow'
+  $packDateien = New-Object 'System.Collections.Generic.HashSet[string]'
+  foreach ($x in @($altP.modpackOverrides) + @($neu.modpackOverrides)) { if ($x) { [void]$packDateien.Add((Normiere $x)) } }
+  $nCfg = 0
+  if ($packDateien.Count -gt 0 -and (Test-Path -LiteralPath $cfgAlt)) {
     foreach ($f in Get-ChildItem -LiteralPath $cfgAlt -Recurse -File -Force -ErrorAction SilentlyContinue) {
       $rel = 'config' + $f.FullName.Substring($cfgAlt.Length)
       if ($packDateien.Contains((Normiere $rel))) { continue }
@@ -254,26 +405,20 @@ if (-not $listeDa) {
       $nCfg++
     }
   }
-  Say ("  ok      {0} eigene Config-Dateien übernommen, Pack-Configs bleiben neu" -f $nCfg) 'Green'
+  Say ("  ok      {0} eigene Config-Dateien übernommen" -f $nCfg) 'Green'
 }
 
-# --- options.txt: deine Einstellungen, neue Vorgaben vom Pack ---------------------------------
-# options.pack.txt ist die unveränderte options.txt aus dem Pack (liegt ab 1.2.1 in jedem Profil).
-# Vergleich je Eintrag: altes Pack / deine Datei / neues Pack. Hast du nichts geändert, gilt das
-# neue Pack. Hast du geändert, bleibt deins. Nur wenn beide dieselbe Taste geändert haben, wird gefragt.
+# --- options.txt: Grafik, Ton, Tasten ---------------------------------------------------------
+# Wie bei config, aber je Eintrag: Vergleich altes Pack / deine Datei / neues Pack.
 Titel 'Grafik, Ton und Tastenbelegung (options.txt)'
 $optAltDatei = Join-Path $AltPfad 'options.txt'
 $optNeuDatei = Join-Path $Ziel 'options.txt'
-$refNeuDatei = Join-Path $Ziel 'options.pack.txt'
 if (-not (Test-Path -LiteralPath $optAltDatei)) {
   Say '  übersprungen: Im alten Profil gibt es keine options.txt.' 'Yellow'
 } else {
-  if (-not (Test-Path -LiteralPath $refNeuDatei) -and (Test-Path -LiteralPath $optNeuDatei)) {
-    Copy-Item -LiteralPath $optNeuDatei -Destination $refNeuDatei   # Referenz fürs nächste Update
-  }
   $optAlt = Lies-Optionen $optAltDatei
-  $packNeu = Lies-Optionen $refNeuDatei
-  $refAlt = Lies-Optionen (Join-Path $AltPfad 'options.pack.txt')
+  $packNeu = if ($standNeu) { Als-Tabelle $standNeu.optionen } else { Lies-Optionen $optNeuDatei }
+  $refAlt = if ($standAlt) { Als-Tabelle $standAlt.optionen } else { [ordered]@{} }
   $mitRef = $refAlt.Count -gt 0
   $ergebnis = [ordered]@{}
   foreach ($k in $optAlt.Keys) { $ergebnis[$k] = $optAlt[$k] }
@@ -302,15 +447,12 @@ if (-not (Test-Path -LiteralPath $optAltDatei)) {
       Say ("  Bei {0} Einträgen haben du und das Pack dieselbe Einstellung geändert:" -f $konflikt.Count) 'Yellow'
     } else {
       Say ("  Bei {0} Tasten weicht deine Belegung von der des Packs ab:" -f $konflikt.Count) 'Yellow'
+      Say '  (Ohne Referenz des alten Packs ist nicht erkennbar, was du selbst geändert hast.)'
     }
     foreach ($k in ($konflikt | Select-Object -First 20)) {
       Say ("    {0,-50} deine: {1,-28} Pack: {2}" -f ($k -replace '^key_', ''), $optAlt[$k], $packNeu[$k])
     }
     if ($konflikt.Count -gt 20) { Say ("    ... und {0} weitere" -f ($konflikt.Count - 20)) }
-    if (-not $mitRef) {
-      Say '  Das alte Profil ist älter als 1.2.1, deshalb ist nicht erkennbar, was davon du selbst'
-      Say '  geändert hast und was neue Vorgaben des Packs sind (siehe Release-Notiz).'
-    }
     if (Frage '  Hier die Belegung des Packs übernehmen?' $false) {
       foreach ($k in $konflikt) { $ergebnis[$k] = $packNeu[$k] }
       Say '  Pack-Belegung übernommen.'
@@ -395,8 +537,9 @@ Write-Host '     Sind Wegpunkte, Karte, Welten und Einstellungen da?' -Foregroun
 Write-Host "  2. Dann in CurseForge das ALTE Profil löschen: `"$($altP.name)`"" -ForegroundColor Yellow
 Write-Host "     (Version $altVersion, $altGroesse) -> ... -> Delete." -ForegroundColor Yellow
 Write-Host ''
-Write-Host '  Mit dem alten Profil kommst du nicht mehr auf den Server (falsche' -ForegroundColor Yellow
-Write-Host '  Version), und zwei gleich benannte Profile verwechselt man leicht.' -ForegroundColor Yellow
+Write-Host '  Das alte Profil brauchst du danach nicht mehr. Zwei gleich benannte' -ForegroundColor Yellow
+Write-Host '  Profile verwechselt man leicht, und nach dem nächsten Server-Update' -ForegroundColor Yellow
+Write-Host '  kommst du mit dem alten nicht mehr auf den Server.' -ForegroundColor Yellow
 Write-Host ''
 Say 'Fertig. Protokoll: Profil-Update.log im neuen Profil.' 'Green'
 Ende 0
