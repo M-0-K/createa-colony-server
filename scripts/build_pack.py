@@ -217,6 +217,11 @@ def build(pack: dict, data: dict) -> list[Path]:
                 for f in sorted(base.rglob("*")):
                     if f.is_file():
                         z.write(f, "overrides/" + f.relative_to(base).as_posix())
+            opts = PACK / "overrides" / "client" / "options.txt"
+            if target == "client" and opts.exists():
+                # unveraenderte Kopie: Profil-Update.ps1 erkennt daran beim naechsten Update,
+                # welche Tasten der Spieler selbst geaendert hat und welche das Pack
+                z.write(opts, "overrides/options.pack.txt")
         out.append(path)
         print(f"  {path.relative_to(ROOT)}  ({len(group)} Eintraege, {path.stat().st_size // 1024} KB)")
     # feste Namen: server.zip fuer docker-compose, <slug>-client.zip fuer den Download-Link "releases/latest/download/..."
