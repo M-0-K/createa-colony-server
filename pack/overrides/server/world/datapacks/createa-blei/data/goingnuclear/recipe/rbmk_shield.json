@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "CCC",
+    "CLC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:gray_concrete"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    }
+  },
+  "result": {
+    "id": "goingnuclear:rbmk_shield",
+    "count": 8
+  }
+}

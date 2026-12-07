@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "L#L",
+    "LUL",
+    "LLL"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "U": {
+      "item": "goingnuclear:raw_uranium"
+    }
+  },
+  "result": {
+    "id": "goingnuclear:fallout_armor_trim_smithing_template",
+    "count": 1
+  }
+}

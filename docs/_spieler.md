@@ -34,7 +34,7 @@ Lade oben die **Client-ZIP** herunter. **Nicht entpacken.** Die ZIP enthält kei
 
 ## 4. Auf den Server
 
-**Mehrspieler → Server hinzufügen** → Adresse **`{{SERVER}}`** → Fertig → Beitreten.
+**Mehrspieler** → der Server **{{NAME}}** ist schon eingetragen → Beitreten. Fehlt er (z. B. in Prism): **Server hinzufügen** → Adresse **`{{SERVER}}`** → Fertig.
 
 Beim ersten Betreten lädt die Welt eine Weile, das ist bei so vielen Mods normal.
 
@@ -82,20 +82,51 @@ Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachch
 
 ## 8. Spielzeit und Tode
 
-In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
+In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs, gelaufene Kilometer und dein Sozialkonto. Gezählt wird seit Pack 1.1.0.
 
-**Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
+**Alle Befehle auf einen Blick:** `/trigger hilfe` zeigt die Befehle und wichtigen Tasten im Chat. Die Befehle darin kannst du anklicken.
+
+### Sozialstunden (ab 1.3.0)
+
+Pro 15 Stunden Spielzeit ist 1 Stunde Sozialdienst im Spawn-Dorf fällig (Regel 5).
+
+1. Geh ins Spawn-Dorf und gib `/trigger dienst` ein. Oben erscheint eine grüne Bossbar mit den Minuten der laufenden Stunde.
+2. Arbeite fürs Dorf: Wege, Laternen, Felder, öffentliche Truhen, Mobs abwehren …
+3. Fertig? Noch einmal `/trigger dienst` eingeben. Wer das Dorf verlässt oder ausloggt, wird automatisch ausgestempelt.
+
+Wenn du dich 2 Minuten nicht umschaust, wird die Bossbar gelb und die Uhr pausiert. Nach jeder vollen Stunde gibt es eine Meldung für alle. In der Tab-Liste steht ★ in Gold, wer mehr als 1 Stunde im Plus ist, und ⚠ in Rot, wer 2 Stunden oder mehr im Rückstand ist.
+
+**Überstunden gegen XP:** Bist du im Plus, tauschst du das Guthaben in Erfahrungslevel, **3 Minuten = 1 Level**. `/trigger xp` gibt 1 Level, `/trigger xp set 10` gibt 10 Level. Wie viele gehen, zeigt `/trigger statistik`.
+
+### TMM-Team (ab 1.3.0)
+
+Ist dein Minecraft-Name mit deinem HSMW-GitLab verknüpft, bist du gebannt, solange dir ein überfälliges Issue zugewiesen ist (Regel 6). Issue erledigen oder neuen Termin eintragen lassen, nach spätestens 15 Minuten kommst du wieder rein.
+
+### Blei (ab 1.3.0)
+
+Blei aus *Create: Going Nuclear* und aus *The Factory Must Grow* ist jetzt dasselbe. Alle Rezepte nehmen beide, Öfen und Mühlen geben TFMG-Blei aus. Altes Going-Nuclear-Blei wandelst du in der **Steinsäge** 1:1 um.
+
+### Grab
+
+Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
+
+**Kopf als Trophäe:** Wirst du von einem Spieler getötet, fällt zusätzlich dein **Kopf** an der Todesstelle. Den kann der Sieger aufheben und aufstellen. Deine Sachen bleiben im Grab.
 
 ## 9. Updates
 
 Wenn der Admin eine neue Version ankündigt:
 
-1. Neue Client-ZIP herunterladen ([Download]({{DOWNLOAD}})) und wie oben **als neues Profil importieren**.
-2. Arbeitsspeicher wieder auf {{RAM_MB}} MB stellen.
-3. **Wegpunkte mitnehmen:** Im alten Profil (*⋮ → Open Folder*) den Ordner `xaero` in das neue Profil kopieren, bevor du es zum ersten Mal startest.
-4. Altes Profil löschen. Deine Welt liegt auf dem Server, da geht nichts verloren.
+1. Neue Client-ZIP herunterladen ([Download]({{DOWNLOAD}})) und wie oben **als neues Profil importieren**. Warten, bis alle Mods geladen sind, aber **noch nicht starten**.
+2. **Deine Daten mitnehmen:** Beim neuen Profil *⋮ → Open Folder* und dort **`Profil-Update.cmd`** doppelklicken. Das Skript sucht dein zuletzt gespieltes Profil mit diesem Pack und kopiert ins neue:
+   - Einzelspieler-Welten, Wegpunkte und Karten (Xaero), Weitsicht-Daten, MineColonies-Baupläne, Create-Schematics, Screenshots, Serverliste
+   - **deine Einstellungen:** alles, was du gegenüber dem Pack verändert hast, z. B. Minimap und Weltkarte, Shader-Auswahl und -Optionen, Grafik (Sodium), Distant Horizons, Ton, Tasten, Sprachchat-Mikrofon, eigene Ressourcen- und Shaderpacks
+   - selbst hinzugefügte Mods (fragt vorher)
 
-Server und Client müssen **dieselbe Version** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“).
+   Was du nicht geändert hast, bekommt den neuen Stand des Packs. Hat das Pack eine Einstellung geändert, die du **auch** geändert hast, fragt das Skript nach (beide Fassungen liegen danach in `Profil-Update-Konflikte`). Am Ende siehst du, was noch von Hand zu tun ist. Das alte Profil verändert das Skript nicht. Das Skript gibt es ab Pack 1.2.1. Von Hand: im alten Profil die Ordner `saves`, `xaero`, `blueprints`, `schematics` und `screenshots` ins neue kopieren.
+3. Arbeitsspeicher wieder auf {{RAM_MB}} MB stellen.
+4. Neues Profil starten und prüfen, ob alles da ist. Dann das **alte Profil löschen**. Deine Welt auf dem Server ist davon nicht betroffen.
+
+Server und Client müssen **dieselben Mods** haben, sonst lehnt der Server die Verbindung ab („Mod rejections“, „Incompatible mod set“). Meist heißt das: dieselbe Version. Wenn eine ältere weiter passt, steht das in der Release-Notiz.
 
 ## 10. Wenn etwas nicht geht
 

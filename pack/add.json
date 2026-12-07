@@ -8,5 +8,7 @@
   {"projectID": 1525919, "fileID": 9347000, "name": "Xaero's Maps: Multiplayer+", "fileName": "xmmp-1.2.4+1.21.1-neoforge.jar", "side": "both", "modIds": ["xmmp"], "modVersions": {"xmmp": "1.2.4"}},
   {"projectID": 351264, "fileID": 8335665, "name": "Kotlin for Forge", "fileName": "kotlinforforge-5.12.0-all.jar", "side": "both", "modIds": ["kotlinforforge"], "modVersions": {"kotlinforforge": "5.12.0"}},
   {"projectID": 667299, "fileID": 7437845, "name": "YetAnotherConfigLib (YACL)", "fileName": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar", "side": "both", "modIds": ["yet_another_config_lib_v3"], "modVersions": {"yet_another_config_lib_v3": "3.8.2+1.21.1-neoforge"}},
-  {"projectID": 238551, "fileID": 8671622, "name": "GraveStone Mod", "fileName": "gravestone-neoforge-1.21.1-1.0.40.jar", "side": "both", "modIds": ["gravestone"], "modVersions": {"gravestone": "1.21.1-1.0.40"}}
+  {"projectID": 238551, "fileID": 8671622, "name": "GraveStone Mod", "fileName": "gravestone-neoforge-1.21.1-1.0.40.jar", "side": "both", "modIds": ["gravestone"], "modVersions": {"gravestone": "1.21.1-1.0.40"}},
+  {"projectID": 360438, "fileID": 8330365, "name": "Lithium (Fabric/NeoForge)", "fileName": "lithium-neoforge-0.15.4+mc1.21.1.jar", "side": "server", "modIds": ["lithium"], "modVersions": {"lithium": "0.15.4+mc1.21.1"}},
+  {"projectID": 550579, "fileID": 8312220, "name": "ServerCore", "fileName": "servercore-neoforge-1.5.19+1.21.1.jar", "side": "server", "modIds": ["servercore"], "modVersions": {"servercore": "1.5.19+1.21.1"}}
 ]

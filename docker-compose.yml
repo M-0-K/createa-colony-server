@@ -37,6 +37,9 @@ services:
       VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-10}
       SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-8}
       SPAWN_PROTECTION: "0"
+      # Chunks asynchron speichern: kein Haenger des Server-Threads beim Schreiben neuer Chunks
+      # (Standard bei Paper). Bei einem harten Absturz helfen die Backups.
+      SYNC_CHUNK_WRITES: "false"
       # Fluggeraete (Create Aeronautics, Jetpacks) sonst "Flying is not enabled"-Kick
       ALLOW_FLIGHT: "TRUE"
       # Grosse Modpacks brauchen beim Weltladen laenger als 60 s pro Tick - Watchdog aus
@@ -77,6 +80,35 @@ services:
     volumes:
       - ./data:/data:ro
       - ./backups:/backups
+    restart: unless-stopped
+
+  # TMM-Waechter: bannt verknuepfte Spieler, solange sie ein ueberfaelliges Issue in der
+  # GitLab-Gruppe tmm-racedeveloping haben, und entbannt sie danach wieder (nur eigene Banns).
+  # Aktivieren: "tmm" in COMPOSE_PROFILES, Token und Verknuepfung siehe docs/ADMIN.md
+  tmm-waechter:
+    image: python:3.13-alpine
+    container_name: createa-colony-tmm-waechter
+    profiles: ["tmm"]
+    command: ["python", "-u", "/app/waechter.py"]
+    depends_on:
+      - mc
+    environment:
+      RCON_HOST: mc
+      RCON_PASSWORD: ${RCON_PASSWORD}
+      TMM_GITLAB_URL: ${TMM_GITLAB_URL:-https://git.hs-mittweida.de}
+      TMM_GITLAB_TOKEN: ${TMM_GITLAB_TOKEN:-}
+      TMM_GITLAB_GRUPPE: ${TMM_GITLAB_GRUPPE:-tmm-racedeveloping}
+      TMM_IGNORIER_LABELS: ${TMM_IGNORIER_LABELS:-}
+      TMM_INTERVALL: ${TMM_INTERVALL:-900}
+      TMM_MODUS: ${TMM_MODUS:-bannen}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - ./tmm-waechter:/app:ro
+      # verknuepfung.txt (von Hand) und gebannt.json (vom Waechter)
+      - ./tmm:/tmm
+    # laeuft als root im Container: bei rootless Docker ist das der Besitzer von ./tmm
+    read_only: true
+    security_opt: [no-new-privileges:true]
     restart: unless-stopped
 
   # Ohne oeffentliche IP (DS-Lite/CGNAT): Verbindung zum frp-Server auf einem VPS aufbauen,

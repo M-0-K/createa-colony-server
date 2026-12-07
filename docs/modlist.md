@@ -5,7 +5,7 @@ title: Modliste
 
 # Modliste
 
-Create'a Colony (modified) 1.2.0 - Minecraft 1.21.1, neoforge-21.1.268.
+Create'a Colony (modified) 1.3.0 - Minecraft 1.21.1, neoforge-21.1.268.
 Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 
 | Mod | Datei | Seite | CurseForge |
@@ -95,6 +95,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Kotlin for Forge | `kotlinforforge-5.12.0-all.jar` | Client + Server | [351264](https://www.curseforge.com/projects/351264) |
 | LambDynamicLights | `lambdynamiclights-4.8.10+1.21.1.jar` | nur Client | [393442](https://www.curseforge.com/projects/393442) |
 | Library Ferret - NeoForge | `libraryferret-neoforge-1.21.1-4.0.0.jar` | Client + Server | [522351](https://www.curseforge.com/projects/522351) |
+| Lithium (Fabric/NeoForge) | `lithium-neoforge-0.15.4+mc1.21.1.jar` | nur Server | [360438](https://www.curseforge.com/projects/360438) |
 | Lithostitched | `lithostitched-1.7.7-neoforge-21.1.jar` | Client + Server | [936015](https://www.curseforge.com/projects/936015) |
 | Magnum Torch | `MagnumTorch-v21.1.1-1.21.1-NeoForge.jar` | Client + Server | [593981](https://www.curseforge.com/projects/593981) |
 | MezzConfig | `mezz_config-1.21.1-neoforge-0.7.1-standalone.jar` | Client + Server | [1689768](https://www.curseforge.com/projects/1689768) |
@@ -117,6 +118,7 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Sable Dynamic Lights (Create: Dynamic Lights fork) | `sable-dynamic-lights-1.21.1-1.0.0.jar` | nur Client | [1584370](https://www.curseforge.com/projects/1584370) |
 | Sable: Floaters | `sablefloaters-0.0.6.jar` | Client + Server | [1575208](https://www.curseforge.com/projects/1575208) |
 | Searchables | `Searchables-neoforge-1.21.1-1.0.2.jar` | nur Client | [858542](https://www.curseforge.com/projects/858542) |
+| ServerCore | `servercore-neoforge-1.5.19+1.21.1.jar` | nur Server | [550579](https://www.curseforge.com/projects/550579) |
 | Show My OptiFine Cape | `optifinecapes-1.0.1.jar` | nur Client | [1093672](https://www.curseforge.com/projects/1093672) |
 | Simple Voice Chat | `voicechat-neoforge-1.21.1-2.6.22.jar` | Client + Server | [416089](https://www.curseforge.com/projects/416089) |
 | Skin Layers 3D | `skinlayers3d-neoforge-1.11.1-mc1.21.1.jar` | nur Client | [521480](https://www.curseforge.com/projects/521480) |
@@ -138,6 +140,6 @@ Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 | Waystones | `waystones-neoforge-1.21.1-21.1.33.jar` | Client + Server | [245755](https://www.curseforge.com/projects/245755) |
 | WorldEdit | `worldedit-mod-7.3.8.jar` | Client + Server | [225608](https://www.curseforge.com/projects/225608) |
 | Xaero's Maps: Multiplayer+ | `xmmp-1.2.4+1.21.1-neoforge.jar` | Client + Server | [1525919](https://www.curseforge.com/projects/1525919) |
-| Xaero's Minimap | `xaerominimap-neoforge-1.21.1-26.6.0.jar` | Client + Server | [263420](https://www.curseforge.com/projects/263420) |
-| Xaero's World Map | `xaeroworldmap-neoforge-1.21.1-1.47.0.jar` | Client + Server | [317780](https://www.curseforge.com/projects/317780) |
+| Xaero's Minimap | `xaerominimap-neoforge-1.21.1-25.3.13.jar` | Client + Server | [263420](https://www.curseforge.com/projects/263420) |
+| Xaero's World Map | `xaeroworldmap-neoforge-1.21.1-1.40.16.jar` | Client + Server | [317780](https://www.curseforge.com/projects/317780) |
 | YetAnotherConfigLib (YACL) | `yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar` | Client + Server | [667299](https://www.curseforge.com/projects/667299) |

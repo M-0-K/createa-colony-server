@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"So viele Überstunden hast du nicht. ","color":"red"},{"text":"Möglich sind höchstens ","color":"gray"},{"text":"$(max) Level","color":"green","bold":true},{"text":": ","color":"gray"},{"text":"/trigger xp set $(max)","color":"yellow","clickEvent":{"action":"suggest_command","value":"/trigger xp set $(max)"}}]

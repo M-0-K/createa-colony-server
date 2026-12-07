@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "goingnuclear:lead_ingot"
+  },
+  "result": {
+    "id": "tfmg:lead_ingot",
+    "count": 1
+  }
+}

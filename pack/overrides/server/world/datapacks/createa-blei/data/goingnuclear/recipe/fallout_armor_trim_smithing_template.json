@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "#S#",
+    "#C#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "tag": "c:storage_blocks/lead"
+    },
+    "S": {
+      "item": "goingnuclear:fallout_armor_trim_smithing_template"
+    }
+  },
+  "result": {
+    "id": "goingnuclear:fallout_armor_trim_smithing_template",
+    "count": 2
+  }
+}

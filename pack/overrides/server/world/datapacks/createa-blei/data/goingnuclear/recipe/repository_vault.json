@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DLD",
+    "BIB",
+    "DLD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "L": {
+      "tag": "c:storage_blocks/lead"
+    },
+    "B": {
+      "item": "goingnuclear:bentonite"
+    },
+    "I": {
+      "item": "minecraft:iron_door"
+    }
+  },
+  "result": {
+    "id": "goingnuclear:repository_vault",
+    "count": 1
+  }
+}

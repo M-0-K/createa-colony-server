@@ -4,6 +4,8 @@
 /backups/
 /downloads/
 /dist/
+# TMM-Waechter: Verknuepfung GitLab <-> MC-Namen und Bann-Zustand (nur auf dem Server)
+/tmm/
 __pycache__/
 *.pyc
 

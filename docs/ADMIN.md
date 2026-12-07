@@ -17,7 +17,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-12-01): in Betrieb mit v1.1.x, Update auf v1.2.0 offen (Abschnitt 8.3)
+## Aktueller Stand (2026-12-07): v1.3.0 erschienen, Update auf dem Server offen (Abschnitt 8.5)
 
 | Teil | Stand |
 |---|---|
@@ -243,7 +243,8 @@ Danach: `docker compose ps` zeigt `healthy`. Aus dem LAN mit `<Server-IP>` verbi
 | Neustart | `docker compose restart mc` |
 | Stoppen / Starten | `docker compose stop` / `docker compose up -d` |
 | Lag untersuchen | `docker compose exec mc rcon-cli spark profiler start --timeout 120`, nach 2 Minuten erscheint ein Link mit dem Ergebnis |
-| Welt vorab generieren (weniger Lag beim Erkunden) | `docker compose exec mc rcon-cli chunky radius 3000` und `chunky start` (läuft im Hintergrund, Status: `chunky progress`) |
+| Welt vorab generieren (weniger Lag beim Erkunden) | siehe Abschnitt 6.7 |
+| Leistung jetzt (TPS, ms pro Tick, was ServerCore gerade gedrosselt hat) | `docker compose exec mc rcon-cli spark tps` und `… servercore status` |
 | Ressourcen | `docker stats createa-colony-mc` |
 
 Whitelist und OPs aus `.env` werden bei jedem Start gesetzt. Was du per Befehl hinzufügst, bleibt ebenfalls erhalten.
@@ -278,6 +279,94 @@ Beim Tod legt die Mod einen Grabstein mit dem Inventar an und gibt dem Spieler e
 
 - **Sachen verloren** (z. B. Grab zerstört, kein Platz für ein Grab): Jeder Tod wird mit einer ID gespeichert. Als OP mit Shift + Rechtsklick auf den Totenschein bekommst du den fertigen Befehl, sonst steht die ID im Log (`docker compose logs mc | grep 'death ID'`). Dann `docker compose exec mc rcon-cli restore <Spieler> <ID> add`.
 - **Einstellungen:** `data/config/gravestone-server.toml` (legt die Mod beim ersten Start an, liegt nicht im Pack). Standard: Jeder darf jedes Grab abbauen (`only_owners_can_break = false`).
+
+### 6.4 Sozialstunden (Datenpaket, ab v1.3.0)
+
+Regel 5: pro 15 h Spielzeit 1 h Sozialdienst im Spawn-Dorf. Das steckt im selben Datenpaket (`createa:sozial/…`), für Spieler gibt es `/trigger dienst` (Stempeluhr) und `/trigger statistik` (Konto).
+
+- **Rechnung:** fällig = (Spielzeit seit Einführung − Zeit im Dienst) ÷ 15. Konto = geleistet (Dienst + Gutschriften) − fällig. Wer vor 1.3.0 gespielt hat, startet mit 0. Alles intern in Ticks: **72000 = 1 h**, 1200 = 1 min.
+- **Gezählt** wird nur, wer eingestempelt ist, im Dorfbereich (Oberwelt) steht und sich in den letzten 2 Minuten umgeschaut hat. Ausloggen, Dorf verlassen oder Dimension wechseln stempelt aus.
+- **Tab-Liste:** Team `ehrenbuerger` (★ gold) ab +1 h, Team `rueckstand` (⚠ rot) ab −2 h. Spieler im Rückstand werden beim Einloggen und stündlich erinnert. **Ab −5 h entscheidest du** (Regel 5), das Datenpaket bannt nicht selbst.
+
+**Dorfbereich festlegen.** Ab Werk ist ein Platzhalter gesetzt: ±80 Blöcke um den Spawn (X −730 bis −570, Z −1469 bis −1309). Zum Ausmessen an zwei gegenüberliegende Ecken des Dorfs stellen, mit F3 X und Z ablesen und dann:
+
+```bash
+docker compose exec mc rcon-cli 'function createa:sozial/bereich_setzen {x1:-730,z1:-1469,x2:-570,z2:-1309}'
+docker compose exec mc rcon-cli data get storage createa:sozial bereich   # prüfen
+```
+
+Die Ecken dürfen in beliebiger Reihenfolge stehen, die Höhe zählt nicht. Der Bereich ist in der Welt gespeichert und bleibt bei Updates erhalten.
+
+**Befehle für Admins**
+
+| Was | Befehl (im Spiel mit `/`, sonst über `rcon-cli`) |
+|---|---|
+| Konto aller Spieler, die online sind (im Spiel) | `function createa:sozial/liste` |
+| Konto eines Spielers in Minuten | `scoreboard players get NAME cs_konto` |
+| Alle Konten in der Seitenleiste, auch offline (Minuten) | `scoreboard objectives setdisplay sidebar cs_konto` (zurück: `… setdisplay sidebar cs_tode`) |
+| 1 h gutschreiben (z. B. großes Dorfprojekt) | `scoreboard players add NAME cs_sozial 72000` |
+| 30 min abziehen (z. B. AFK-Trick) | `scoreboard players remove NAME cs_sozial 36000` |
+| Gegen XP getauscht (Ticks, 3600 = 1 Level) | `scoreboard players get NAME cs_soz_xp` |
+| Konto auf null setzen | `scoreboard players operation NAME cs_soz_basis = NAME cs_zeit` und `scoreboard players set NAME cs_sozial 0`, `… cs_soz_dienst 0`, `… cs_soz_xp 0` |
+
+`cs_konto` wird nur aktualisiert, während der Spieler online ist (alle 10 Sekunden). Gutschriften wirken auch für Spieler, die offline sind; die Meldung „hat eine Sozialstunde geleistet“ kommt dann beim nächsten Einloggen.
+
+**Überstunden gegen XP:** `/trigger xp` (1 Level) bzw. `/trigger xp set N`. 3 min Guthaben = 1 Level, nur Guthaben über null. Die getauschte Zeit steht in `cs_soz_xp` und wird vom Konto abgezogen, „geleistet“ (`cs_sozial`) bleibt.
+
+**Weitere Befehle im selben Datenpaket:** `/trigger hilfe` zeigt allen Spielern die Befehle und Tasten (klickbar), ein Hinweis darauf kommt beim Einloggen. Wer von einem Spieler getötet wird, lässt seinen **Kopf** an der Todesstelle fallen (Zähler `cs_pvp_tod`, Loot-Tabelle `createa:kopf`); die übrigen Sachen bleiben im Grab.
+
+### 6.5 Ein Blei für alle (Datenpaket `createa-blei`, ab v1.3.0)
+
+*Create: The Factory Must Grow* und *Create: Going Nuclear* bringen beide Blei mit. Das Datenpaket macht TFMG-Blei zum einzigen: Die Going-Nuclear-Rezepte nehmen jedes Blei (`c:ingots/lead` usw.) und geben TFMG-Blei aus, Going-Nuclear-Bleierz droppt TFMG-Rohblei und entsteht **in neuen Chunks** nicht mehr. Altbestände wandeln Spieler in der Steinsäge 1:1 um. Das Paket wird mit `scripts/make_blei.py` aus den Mod-Jars erzeugt: **Nach einem Update von TFMG oder Going Nuclear neu erzeugen** und committen (Aufruf steht im Skript).
+
+### 6.6 TMM-Wächter: Bann bei überfälligen Issues (ab v1.3.0)
+
+Regel 6: Wer im TMM-Team ist und verknüpft wurde, ist gebannt, solange ihm in GitLab ein Issue der Gruppe `tmm-racedeveloping` zugewiesen ist, dessen Fälligkeitsdatum vor heute liegt. Das erledigt der Container `createa-colony-tmm-waechter` (`tmm-waechter/waechter.py`) alle 15 Minuten per RCON. Er hebt nur Banns auf, die er selbst gesetzt hat (`tmm/gebannt.json`). Banns von dir bleiben unberührt, auch wenn das Issue erledigt ist.
+
+**Einrichten (einmalig):**
+
+1. In GitLab (`git.hs-mittweida.de`) ein Token mit dem Recht **`read_api`** anlegen, das die Gruppe `tmm-racedeveloping` lesen darf (Personal Access Token eines Mitglieds oder Group Access Token mit Rolle *Reporter*).
+2. In `/opt/createa-colony/.env`: `TMM_GITLAB_TOKEN=…` eintragen und `tmm` zu den Profilen hinzufügen, z. B. `COMPOSE_PROFILES=relay,tmm`. Zum Ausprobieren erst `TMM_MODUS=protokoll` (bannt nicht, schreibt nur ins Log).
+3. Verknüpfung anlegen, eine Zeile pro Person, `gitlab-benutzername = MC-Name`:
+   ```bash
+   mkdir -p tmm && cp tmm-waechter/verknuepfung.beispiel.txt tmm/verknuepfung.txt && nano tmm/verknuepfung.txt
+   ```
+   Den GitLab-Benutzernamen zeigt das Profil (`@name`). Wer nicht in der Datei steht, wird nie gebannt. Die Datei bleibt nur auf dem Server, das Repo ist öffentlich.
+4. Starten und prüfen:
+   ```bash
+   docker compose up -d tmm-waechter
+   docker compose logs -f tmm-waechter   # "N ueberfaellige Issues, M Verknuepfungen, ... betroffen: ..."
+   ```
+   Stimmt das Log, `TMM_MODUS=bannen` setzen und `docker compose up -d tmm-waechter`.
+
+**Im Betrieb:** Die Verknüpfung liest der Wächter bei jedem Lauf neu, ein Neustart ist nicht nötig. Jemanden vorzeitig entbannen geht nicht dauerhaft: Ist das Issue noch überfällig, bannt der nächste Lauf wieder. Dafür das Fälligkeitsdatum in der Spec verschieben oder das Issue schließen lassen. Issues mit bestimmten Labels ausnehmen: `TMM_IGNORIER_LABELS=Backlog,on hold` in `.env`. Abschalten: `tmm` aus `COMPOSE_PROFILES` nehmen und `docker compose stop tmm-waechter`. Von ihm gesetzte Banns hebst du dann mit `rcon-cli pardon NAME` selbst auf (Liste in `tmm/gebannt.json`).
+
+**Fehler im Log:** `HTTPError 401` = Token falsch oder abgelaufen. `404` = Gruppe falsch oder Token darf sie nicht sehen. `URLError` = der Server-PC erreicht `git.hs-mittweida.de` nicht. Bei Fehlern ändert der Wächter nichts an den Banns.
+
+### 6.7 Performance: Lag beim Erkunden (ab v1.3.0)
+
+**Woher der Lag kommt.** Gemessen am 2026-12-04 mit 5 Spielern: Der Server-Thread lief bei ~98 % eines Kerns, die Oberwelt brauchte 40 bis 66 ms pro Tick (erlaubt sind 50). Ohne Spieler: ~3 % CPU. Teuer ist vor allem **neues Gelände**. Ein Testlauf mit v1.3.0 (16 Kerne) erzeugt im Dschungel rund 19 Chunks pro Sekunde und braucht dafür schon fast den ganzen Tick. Wer mit Elytra oder Luftschiff in unbekanntes Gebiet fliegt, verlangt bei Sichtweite 10 schnell 30 bis 40 neue Chunks pro Sekunde, und mehrere Spieler in verschiedenen Richtungen addieren sich. Dschungel ist besonders teuer: riesige Bäume (Tectonic, Oh The Trees You'll Grow), Minen mit Spinnen-Spawnern und Loren voller Kisten, viele Tiere. Beim Fällen werfen die Blätter (Fast Leaf Decay) Hunderte Setzlinge auf einmal ab.
+
+**Was v1.3.0 dagegen tut (nur auf dem Server):**
+
+- **Lithium** beschleunigt die Spiellogik (Kollisionen, KI, Chunk-Zugriffe). Mit Sable kollidierende Teile schaltet Lithium beim Start selbst ab („Force-disabling mixin … added by mods [sable]“ im Log ist normal).
+- **ServerCore** (`pack/overrides/server/config/servercore/`): Liegt der Tick im Schnitt über 45 ms, senkt es nacheinander die Tick-Distanz für Chunks (8→5), die Mob-Obergrenze (100→60 %), die Simulationsweite (8→5) und zuletzt die Sichtweite (10→6). Geht die Last zurück, stellt es alles wieder hoch. Dazu: höchstens 32 Tiere einer Art im Umkreis von 64 Blöcken lassen sich züchten, Spawner zählen zur Mob-Obergrenze, Items und XP-Kugeln fallen in größerem Umkreis zusammen, Dorfbewohner in 1×1-Zellen ticken seltener. Die *Activation Range* von ServerCore bleibt **aus**, sie würde Create-Contraptions, Luftschiffe und Kolonisten ausbremsen. Was gerade gedrosselt ist: `rcon-cli servercore status`.
+- **Chunks asynchron speichern** (`SYNC_CHUNK_WRITES: "false"` in `docker-compose.yml`): Das Schreiben neuer Chunks hält den Server-Thread nicht mehr an.
+- **Distant Horizons** auf dem Server gebremst: Echtzeit-Updates nur noch 96 statt 256 Chunks um jeden Spieler, Weitsicht-Daten bis 512 statt 4096 Chunks, weniger Anfragen pro Sekunde.
+
+**Was am meisten bringt: die Welt vorab generieren.** Dann muss beim Spielen kaum noch Gelände entstehen, und Distant Horizons hat mehr Daten für die Weitsicht. Am besten nachts:
+
+```bash
+docker compose exec mc rcon-cli chunky world minecraft:overworld
+docker compose exec mc rcon-cli chunky center -650 -1389     # Spawn
+docker compose exec mc rcon-cli chunky radius 4000           # 8000 x 8000 Blöcke, ca. 250 000 Chunks
+docker compose exec mc rcon-cli chunky start
+docker compose exec mc rcon-cli chunky progress              # Stand und Restzeit
+```
+
+Pausieren mit `chunky pause`, weiter mit `chunky continue` (auch nach einem Neustart). Chunky nimmt sich nur die freie Zeit im Tick, spielen geht nebenbei, ist aber zäher. Rechne mit mehreren Stunden und einigen GB mehr in `data/world` und in den Backups. Danach lohnt eine **Weltgrenze** knapp innerhalb des generierten Bereichs, damit niemand mehr neues Gelände erzeugt: `rcon-cli worldborder center -650 -1389` und `rcon-cli worldborder set 7800`. Die Grenze ist eine Spielregel-Entscheidung (Wildnis ab 1000 Blöcken bleibt), deshalb ist sie nicht voreingestellt.
+
+**Wenn es trotzdem laggt:** während des Lags `rcon-cli spark profiler start --timeout 120` und den Link aus dem Ergebnis an Moritz schicken. Darin steht, welche Mod und welcher Ort die Zeit braucht. Typische Funde: eine Farm mit sehr vielen Tieren (`/mobcaps`, ServerCore), eine riesige Create-Anlage in einem Chunk-Loader, viele Kolonien. Weitere Stellschrauben, alle in `pack/overrides/server/config/servercore/config.yml`: `target-mspt` niedriger (drosselt früher), `min`-Werte der dynamischen Einstellungen. Die Werte `VIEW_DISTANCE`/`SIMULATION_DISTANCE` in `.env` sind die Obergrenzen.
 
 ## 7. Typische Fehler
 
@@ -451,6 +540,41 @@ v1.2.0 enthält alles aus v1.1.1. Läuft der Server noch mit v1.1.0, Abschnitt 8
 4. **Zu viel CPU:** `docker compose exec mc rcon-cli spark profiler start --timeout 120` (Abschnitt 6). Ist DH die Ursache, in `pack/overrides/common/config/DistantHorizons.toml` `playerBandwidthLimit` oder `maxSyncOnLoadRequestDistance` senken (neues Release). Notfalls DH in `pack/sides.json` wieder auf `client` stellen.
 5. **Rollback:** `scripts/deploy.sh v1.1.1` (die Welt bleibt; `data/world/xmmp/` und die DH-Datenbank bleiben ungenutzt liegen). Die OPAC-Dateien in `data/config/` und `data/world/serverconfig/` behalten den Stand von 1.2.0, Türen und Portale bleiben also frei.
 
+### 8.4 Checkliste: Update auf v1.2.1
+
+v1.2.1 ändert nur den Client: Im Client-Pack liegt `Profil-Update.cmd` (übernimmt Welten, Karten und Einstellungen aus dem alten CurseForge-Profil, siehe Spieler-Anleitung Abschnitt 9) sowie `Profil-Update-Referenz.json` und `servers.dat`. Die Referenz erzeugt `build_pack.py` aus den Release-Tags: Prüfsummen der Pack-Configs und die Tastenbelegung jeder Version. Daran erkennt das Skript, was ein Spieler selbst geändert hat. Ohne Tags (flacher Clone) kennt sie nur die aktuelle Version, deshalb holen die Workflows mit `fetch-depth: 0`. Lokal vor dem Bauen: `git fetch --tags`. `servers.dat` trägt `serverAddress` aus `pack.json` als Server ein. **Mods und Server-Configs sind unverändert**, das Server-Paket unterscheidet sich nur in der Versionsnummer. Server 1.2.0 und Client 1.2.1 passen zusammen, ein Server-Update ist nicht nötig.
+
+Wer den Server trotzdem auf den Stand bringen will: wie in Abschnitt 8.3, Schritt 1, mit `v1.2.1`. Der Server startet dabei einmal neu. **Rollback:** `scripts/deploy.sh v1.2.0`.
+
+### 8.5 Checkliste: Update auf v1.3.0
+
+v1.3.0 bringt die Sozialstunden mit Stempeluhr und XP-Tausch (Abschnitt 6.4), `/trigger hilfe`, den Spielerkopf bei PvP-Tod, ein einheitliches Blei (Abschnitt 6.5), den TMM-Wächter (Abschnitt 6.6, optional) und Performance-Änderungen (Abschnitt 6.7: Lithium und ServerCore nur auf dem Server, asynchrones Speichern, Distant Horizons gebremst). Dazu das Profil-Update-Skript aus v1.2.1. **Die Mods der Spieler sind unverändert**, Client 1.2.x kann weiter verbinden. VPS und Ports bleiben, wie sie sind.
+
+1. **Update** (`/opt/createa-colony`):
+   ```bash
+   cd /opt/createa-colony
+   git status                                  # muss sauber sein
+   git fetch --tags origin
+   git checkout refs/tags/v1.3.0
+   scripts/deploy.sh v1.3.0                    # sichert die Welt, baut das Pack, startet neu
+   docker compose logs -f mc                   # warten bis "Done (...)"
+   ```
+   `docker-compose.yml` hat sich geändert (`SYNC_CHUNK_WRITES`, neuer Dienst `tmm-waechter`), `deploy.sh` übernimmt das.
+2. **Prüfen:**
+   ```bash
+   docker compose exec mc rcon-cli datapack list enabled        # file/createa-statistik und file/createa-blei
+   docker compose exec mc rcon-cli function createa:sozial/laden    # "Running function ..." statt "Unknown function"
+   docker compose exec mc rcon-cli servercore status            # ServerCore läuft
+   docker compose logs mc | grep -c "Lithium"                   # > 0
+   grep sync-chunk-writes data/server.properties                # sync-chunk-writes=false
+   ```
+   Kommt bei `function` „Unknown function“, hat das Update die Datenpakete in der bestehenden Welt nicht ersetzt. Dann `pack/overrides/server/world/datapacks/createa-statistik` und `createa-blei` nach `data/world/datapacks/` kopieren und `docker compose exec mc rcon-cli reload`.
+3. **Dorfbereich ausmessen** und setzen (Abschnitt 6.4). Bis dahin gilt der Platzhalter ±80 Blöcke um den Spawn.
+4. **Im Spiel:** `/trigger hilfe` zeigt die Übersicht. Im Dorf `/trigger dienst`: Die grüne Bossbar erscheint, nochmal `/trigger dienst` stempelt aus. Test für den XP-Tausch: `rcon-cli scoreboard players add NAME cs_sozial 36000` (30 min), dann `/trigger xp set 10`.
+5. **Vorgenerieren** über Nacht (Abschnitt 6.7).
+6. **TMM-Wächter** nur, wenn Token und Verknüpfung da sind (Abschnitt 6.6). Ohne `tmm` in `COMPOSE_PROFILES` startet er nicht.
+7. **Rollback:** `scripts/deploy.sh v1.2.1` (die Welt bleibt). Die Datenpakete bleiben dann in der Welt liegen. Blei-Umleitung abschalten: `rcon-cli datapack disable "file/createa-blei"`.
+
 ## 9. Backups
 
 - Automatisch alle `BACKUP_INTERVAL` (Standard 6 h) nach `/opt/createa-colony/backups/` als `.tgz`, `BACKUP_KEEP_DAYS` Tage lang. Wenn niemand online ist, pausiert der Backup-Container.
@@ -498,6 +622,7 @@ Mit VPS-Weiterleitung muss sonst nichts geändert werden, denn der neue Server v
 | `createa-colony-backup` | `itzg/mc-backup` | Backups über RCON (speichert vorher die Welt) |
 | `createa-colony-frpc` | `fatedier/frpc` | Verbindung zum VPS, reicht Spieler-Verbindungen an `mc` weiter (nur mit `COMPOSE_PROFILES=relay`) |
 | `createa-colony-frps` (auf dem VPS) | `fatedier/frps` | Nimmt auf dem VPS Port 25565/TCP und 24454/UDP (Sprachchat) an (Ordner `relay/vps`) |
+| `createa-colony-tmm-waechter` | `python:3.13-alpine` | Bannt verknüpfte TMM-Mitglieder mit überfälligen GitLab-Issues und entbannt sie danach (nur mit Profil `tmm`, Abschnitt 6.6) |
 | `createa-colony-ddns` | `favonia/cloudflare-ddns` | Nur Variante Portfreigabe: hält `mc.<domain>` auf der aktuellen öffentlichen IP (`COMPOSE_PROFILES=ddns`) |
 
 Welche Mods auf dem Server landen, bestimmt allein das Server-Paket. Client-Mods (Sodium, Iris, Distant Horizons usw.) fehlen dort absichtlich, siehe [`pack/sides.json`](https://github.com/M-0-K/createa-colony-server/blob/main/pack/sides.json).
