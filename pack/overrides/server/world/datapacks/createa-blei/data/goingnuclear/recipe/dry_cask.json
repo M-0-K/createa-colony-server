@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LCL",
+    "LCL",
+    "LCL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:ingots/lead"
+    },
+    "C": {
+      "tag": "c:storage_blocks/lead"
+    }
+  },
+  "result": {
+    "id": "goingnuclear:dry_cask",
+    "count": 1
+  }
+}

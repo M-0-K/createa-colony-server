@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "goingnuclear:deepslate_lead_ore"
+  },
+  "result": {
+    "id": "tfmg:deepslate_lead_ore",
+    "count": 1
+  }
+}
