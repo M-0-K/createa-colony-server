@@ -82,7 +82,17 @@ Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachch
 
 ## 8. Spielzeit und Tode
 
-In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs und gelaufene Kilometer. Gezählt wird seit Pack 1.1.0.
+In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs, gelaufene Kilometer und dein Sozialkonto. Gezählt wird seit Pack 1.1.0.
+
+### Sozialstunden (ab 1.3.0)
+
+Pro 15 Stunden Spielzeit ist 1 Stunde Sozialdienst im Spawn-Dorf fällig (Regel 5).
+
+1. Geh ins Spawn-Dorf und gib `/trigger dienst` ein. Oben erscheint eine grüne Bossbar mit den Minuten der laufenden Stunde.
+2. Arbeite fürs Dorf: Wege, Laternen, Felder, öffentliche Truhen, Mobs abwehren …
+3. Fertig? Noch einmal `/trigger dienst` eingeben. Wer das Dorf verlässt oder ausloggt, wird automatisch ausgestempelt.
+
+Wenn du dich 2 Minuten nicht umschaust, wird die Bossbar gelb und die Uhr pausiert. Nach jeder vollen Stunde gibt es eine Meldung für alle. In der Tab-Liste steht ★ in Gold, wer mehr als 1 Stunde im Plus ist, und ⚠ in Rot, wer 2 Stunden oder mehr im Rückstand ist.
 
 **Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
 

@@ -279,6 +279,36 @@ Beim Tod legt die Mod einen Grabstein mit dem Inventar an und gibt dem Spieler e
 - **Sachen verloren** (z. B. Grab zerstört, kein Platz für ein Grab): Jeder Tod wird mit einer ID gespeichert. Als OP mit Shift + Rechtsklick auf den Totenschein bekommst du den fertigen Befehl, sonst steht die ID im Log (`docker compose logs mc | grep 'death ID'`). Dann `docker compose exec mc rcon-cli restore <Spieler> <ID> add`.
 - **Einstellungen:** `data/config/gravestone-server.toml` (legt die Mod beim ersten Start an, liegt nicht im Pack). Standard: Jeder darf jedes Grab abbauen (`only_owners_can_break = false`).
 
+### 6.4 Sozialstunden (Datenpaket, ab v1.3.0)
+
+Regel 5: pro 15 h Spielzeit 1 h Sozialdienst im Spawn-Dorf. Das steckt im selben Datenpaket (`createa:sozial/…`), für Spieler gibt es `/trigger dienst` (Stempeluhr) und `/trigger statistik` (Konto).
+
+- **Rechnung:** fällig = (Spielzeit seit Einführung − Zeit im Dienst) ÷ 15. Konto = geleistet (Dienst + Gutschriften) − fällig. Wer vor 1.3.0 gespielt hat, startet mit 0. Alles intern in Ticks: **72000 = 1 h**, 1200 = 1 min.
+- **Gezählt** wird nur, wer eingestempelt ist, im Dorfbereich (Oberwelt) steht und sich in den letzten 2 Minuten umgeschaut hat. Ausloggen, Dorf verlassen oder Dimension wechseln stempelt aus.
+- **Tab-Liste:** Team `ehrenbuerger` (★ gold) ab +1 h, Team `rueckstand` (⚠ rot) ab −2 h. Spieler im Rückstand werden beim Einloggen und stündlich erinnert. **Ab −5 h entscheidest du** (Regel 5), das Datenpaket bannt nicht selbst.
+
+**Dorfbereich festlegen.** Ab Werk ist ein Platzhalter gesetzt: ±80 Blöcke um den Spawn (X −730 bis −570, Z −1469 bis −1309). Zum Ausmessen an zwei gegenüberliegende Ecken des Dorfs stellen, mit F3 X und Z ablesen und dann:
+
+```bash
+docker compose exec mc rcon-cli 'function createa:sozial/bereich_setzen {x1:-730,z1:-1469,x2:-570,z2:-1309}'
+docker compose exec mc rcon-cli data get storage createa:sozial bereich   # prüfen
+```
+
+Die Ecken dürfen in beliebiger Reihenfolge stehen, die Höhe zählt nicht. Der Bereich ist in der Welt gespeichert und bleibt bei Updates erhalten.
+
+**Befehle für Admins**
+
+| Was | Befehl (im Spiel mit `/`, sonst über `rcon-cli`) |
+|---|---|
+| Konto aller Spieler, die online sind (im Spiel) | `function createa:sozial/liste` |
+| Konto eines Spielers in Minuten | `scoreboard players get NAME cs_konto` |
+| Alle Konten in der Seitenleiste, auch offline (Minuten) | `scoreboard objectives setdisplay sidebar cs_konto` (zurück: `… setdisplay sidebar cs_tode`) |
+| 1 h gutschreiben (z. B. großes Dorfprojekt) | `scoreboard players add NAME cs_sozial 72000` |
+| 30 min abziehen (z. B. AFK-Trick) | `scoreboard players remove NAME cs_sozial 36000` |
+| Konto auf null setzen | `scoreboard players operation NAME cs_soz_basis = NAME cs_zeit` und `scoreboard players set NAME cs_sozial 0` und `scoreboard players set NAME cs_soz_dienst 0` |
+
+`cs_konto` wird nur aktualisiert, während der Spieler online ist (alle 10 Sekunden). Gutschriften wirken auch für Spieler, die offline sind; die Meldung „hat eine Sozialstunde geleistet“ kommt dann beim nächsten Einloggen.
+
 ## 7. Typische Fehler
 
 | Meldung im Log | Ursache und Lösung |

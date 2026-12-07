@@ -1,0 +1,1 @@
+$tellraw @a[tag=cs_frager] ["",{"selector":"@s"},{"text":": ","color":"gray"},{"text":"$(vz)$(h) h $(m) min","color":"$(farbe)","bold":true},{"text":"  (geleistet $(gh) h $(gm) min, fällig $(fh) h $(fm) min)","color":"gray"}]

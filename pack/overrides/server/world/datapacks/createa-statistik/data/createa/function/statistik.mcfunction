@@ -14,4 +14,6 @@ tellraw @s [{"text":"Spielzeit: ","color":"gray"},{"score":{"name":"@s","objecti
 tellraw @s [{"text":"Tode: ","color":"gray"},{"score":{"name":"@s","objective":"cs_tode"},"color":"red"}]
 tellraw @s [{"text":"Mobs besiegt: ","color":"gray"},{"score":{"name":"@s","objective":"cs_mobs"},"color":"green"}]
 tellraw @s [{"text":"Zu Fuss: ","color":"gray"},{"score":{"name":"@s","objective":"cs_km"},"color":"aqua"},{"text":" km","color":"aqua"}]
-tellraw @s [{"text":"(gezaehlt seit Pack 1.1.0)","color":"dark_gray","italic":true}]
+function createa:sozial/konto
+function createa:sozial/statistik with storage createa:konto
+tellraw @s [{"text":"(gezaehlt seit Pack 1.1.0, Sozialdienst seit 1.3.0)","color":"dark_gray","italic":true}]

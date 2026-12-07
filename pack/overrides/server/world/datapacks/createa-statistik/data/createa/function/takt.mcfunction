@@ -2,4 +2,5 @@
 execute as @a run function createa:zeit_anzeige
 scoreboard players add @a cs_tode 0
 scoreboard players enable @a statistik
+execute as @a run function createa:sozial/takt_spieler
 schedule function createa:takt 10s replace

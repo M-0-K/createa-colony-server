@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"⏱ Sozialkonto: ","color":"gold"},{"text":"$(vz)$(h) h $(m) min","color":"$(farbe)","bold":true},{"text":". Pro 15 h Spielzeit ist 1 h Sozialdienst im Spawn-Dorf fällig. Im Dorf einstempeln mit ","color":"gray"},{"text":"/trigger dienst","color":"yellow","clickEvent":{"action":"suggest_command","value":"/trigger dienst"}}]
