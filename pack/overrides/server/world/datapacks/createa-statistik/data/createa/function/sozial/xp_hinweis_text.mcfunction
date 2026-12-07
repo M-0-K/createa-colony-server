@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"Überstunden: ","color":"gray"},{"text":"$(max) Level","color":"green"},{"text":" (3 min = 1 Level) tauschen mit ","color":"gray"},{"text":"/trigger xp set $(max)","color":"yellow","clickEvent":{"action":"suggest_command","value":"/trigger xp set $(max)"}}]

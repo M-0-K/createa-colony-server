@@ -17,8 +17,12 @@ scoreboard objectives add cs_dh dummy
 scoreboard objectives add cs_dm dummy
 scoreboard objectives add cs_beitritt minecraft.custom:minecraft.leave_game
 scoreboard objectives add dienst trigger {"text":"Sozialdienst"}
+scoreboard objectives add cs_soz_xp dummy {"text":"Sozialdienst gegen XP getauscht (Ticks)"}
+scoreboard objectives add cs_xp_n dummy
+scoreboard objectives add xp trigger {"text":"Überstunden gegen XP"}
 scoreboard players set #15 cs_tmp 15
 scoreboard players set #60 cs_tmp 60
+scoreboard players set #3600 cs_tmp 3600
 scoreboard players set #-1 cs_tmp -1
 # Teams fuer die Tab-Liste
 team add ehrenbuerger {"text":"Ehrenbürger"}

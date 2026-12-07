@@ -16,4 +16,5 @@ tellraw @s [{"text":"Mobs besiegt: ","color":"gray"},{"score":{"name":"@s","obje
 tellraw @s [{"text":"Zu Fuss: ","color":"gray"},{"score":{"name":"@s","objective":"cs_km"},"color":"aqua"},{"text":" km","color":"aqua"}]
 function createa:sozial/konto
 function createa:sozial/statistik with storage createa:konto
+execute if score @s cs_soz_konto matches 3600.. run function createa:sozial/xp_hinweis
 tellraw @s [{"text":"(gezaehlt seit Pack 1.1.0, Sozialdienst seit 1.3.0)","color":"dark_gray","italic":true}]

@@ -1,0 +1,1 @@
+$tellraw @s ["",{"text":"Keine Überstunden zum Tauschen. ","color":"red"},{"text":"Pro 3 min Guthaben auf dem Sozialkonto gibt es 1 Level. Dein Konto: ","color":"gray"},{"text":"$(vz)$(h) h $(m) min","color":"$(farbe)","bold":true}]

@@ -8,3 +8,4 @@ scoreboard players operation @s cs_id = #naechste_id cs_tmp
 scoreboard players operation @s cs_soz_h = @s cs_sozial
 scoreboard players operation @s cs_soz_h /= #72000 cs_tmp
 scoreboard players enable @s dienst
+scoreboard players enable @s xp
