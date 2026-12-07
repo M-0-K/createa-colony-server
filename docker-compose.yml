@@ -37,6 +37,9 @@ services:
       VIEW_DISTANCE: ${MC_VIEW_DISTANCE:-10}
       SIMULATION_DISTANCE: ${MC_SIMULATION_DISTANCE:-8}
       SPAWN_PROTECTION: "0"
+      # Chunks asynchron speichern: kein Haenger des Server-Threads beim Schreiben neuer Chunks
+      # (Standard bei Paper). Bei einem harten Absturz helfen die Backups.
+      SYNC_CHUNK_WRITES: "false"
       # Fluggeraete (Create Aeronautics, Jetpacks) sonst "Flying is not enabled"-Kick
       ALLOW_FLIGHT: "TRUE"
       # Grosse Modpacks brauchen beim Weltladen laenger als 60 s pro Tick - Watchdog aus

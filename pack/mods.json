@@ -2070,7 +2070,8 @@
                                               "side":  "BOTH",
                                               "range":  "[*,)"
                                           }
-                                      ]
+                                      ],
+                     "clientOnlyHint":  true
                  },
                  {
                      "name":  "Distinguished GUI",
@@ -2760,6 +2761,24 @@
                                               "range":  "[21.1,)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "Lithium (Fabric/NeoForge)",
+                     "projectID":  360438,
+                     "fileID":  8330365,
+                     "fileName":  "lithium-neoforge-0.15.4+mc1.21.1.jar",
+                     "kind":  "mod",
+                     "side":  "server",
+                     "modIds":  [
+                                    "lithium"
+                                ],
+                     "modVersions":  {
+                                         "lithium":  "0.15.4+mc1.21.1"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  },
                  {
                      "name":  "Lithostitched",
@@ -3484,6 +3503,24 @@
                                       ]
                  },
                  {
+                     "name":  "ServerCore",
+                     "projectID":  550579,
+                     "fileID":  8312220,
+                     "fileName":  "servercore-neoforge-1.5.19+1.21.1.jar",
+                     "kind":  "mod",
+                     "side":  "server",
+                     "modIds":  [
+                                    "servercore"
+                                ],
+                     "modVersions":  {
+                                         "servercore":  "1.5.19+1.21.1"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Show My OptiFine Cape",
                      "projectID":  1093672,
                      "fileID":  5680646,
@@ -4112,8 +4149,8 @@
                  {
                      "name":  "Xaero\u0027s Minimap",
                      "projectID":  263420,
-                     "fileID":  9067173,
-                     "fileName":  "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+                     "fileID":  8046966,
+                     "fileName":  "xaerominimap-neoforge-1.21.1-25.3.13.jar",
                      "kind":  "mod",
                      "side":  "both",
                      "modIds":  [
@@ -4121,15 +4158,15 @@
                                     "xaerominimap"
                                 ],
                      "modVersions":  {
-                                         "xaerolib":  "1.7.3",
-                                         "xaerominimap":  "26.6.0"
+                                         "xaerolib":  "1.1.15",
+                                         "xaerominimap":  "25.3.13"
                                      },
                      "dependencies":  [
                                           {
                                               "modId":  "minecraft",
                                               "type":  "required",
                                               "side":  "BOTH",
-                                              "range":  "1.21.1"
+                                              "range":  "[1.21, 1.21.1]"
                                           },
                                           {
                                               "modId":  "neoforge",
@@ -4142,8 +4179,8 @@
                  {
                      "name":  "Xaero\u0027s World Map",
                      "projectID":  317780,
-                     "fileID":  9067277,
-                     "fileName":  "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+                     "fileID":  8042208,
+                     "fileName":  "xaeroworldmap-neoforge-1.21.1-1.40.16.jar",
                      "kind":  "mod",
                      "side":  "both",
                      "modIds":  [
@@ -4151,15 +4188,15 @@
                                     "xaeroworldmap"
                                 ],
                      "modVersions":  {
-                                         "xaerolib":  "1.7.3",
-                                         "xaeroworldmap":  "1.47.0"
+                                         "xaerolib":  "1.1.15",
+                                         "xaeroworldmap":  "1.40.16"
                                      },
                      "dependencies":  [
                                           {
                                               "modId":  "minecraft",
                                               "type":  "required",
                                               "side":  "BOTH",
-                                              "range":  "[1.21, 1.21.2)"
+                                              "range":  "[1.21, 1.21.1]"
                                           },
                                           {
                                               "modId":  "neoforge",
