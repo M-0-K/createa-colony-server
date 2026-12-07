@@ -25,6 +25,8 @@ Die Schutzzone reicht damit von **X -1650 bis 350** und **Z -2389 bis -389**. Au
 
 Gemessen wird nur waagrecht (X und Z), die Höhe zählt nicht. Die Grenze ist erreicht, sobald X **oder** Z mehr als 1000 vom Spawn abweicht.
 
+Wer von einem Spieler getötet wird, lässt seinen **Kopf** als Trophäe fallen. Die übrigen Sachen landen wie immer im Grab.
+
 ## 4. Lass den Server leben
 
 Absichtlich Lag oder Abstürze verursachen (Lag-Maschinen, bekannte Crash-Bugs ausnutzen) ist verboten. Findest du so einen Bug, melde ihn dem Admin.

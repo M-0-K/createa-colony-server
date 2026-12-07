@@ -94,6 +94,7 @@ Was erkennbar jemandem gehört, bleibt in Ruhe, auch in der Wildnis: Häuser, Z�
 Spawn: **X -650 / Z -1389** → Schutzzone **X -1650 bis 350, Z -2389 bis -389**
 🛡️ **Unter 1000 Blöcken** Abstand: Schutzzone. Fair spielen, kein PvP, keine Fallen, nichts kaputt machen, was dir nicht gehört.
 ☠️ **Ab 1000 Blöcken** (X oder Z): Wildnis. Tu und lass, was du willst: PvP, Fallen, Krieg, Chaos. **Einzige Ausnahme: Regel 2.**
+💀 Wer von einem Spieler getötet wird, lässt seinen **Kopf** fallen (Trophäe). Die Sachen bleiben im Grab.
 
 ## 4️⃣ Lass den Server leben
 Kein absichtlicher Lag, keine Crash-Bugs ausnutzen. Gefundene Bugs bitte in #💥│bugs-und-crashes melden.
@@ -110,6 +111,8 @@ Im Dorf `/trigger dienst` = einstempeln (Bossbar zeigt den Fortschritt). Dorf ve
 
 ## ⚖️ Strafe
 **Bann.** Ohne Verwarnung, für 1️⃣–4️⃣ gleich, für 5️⃣ nach Stufen, für 6️⃣ bis das Issue erledigt ist. Unwissenheit schützt nicht. Der Admin entscheidet; Screenshots helfen bei Meldungen.
+
+❓ Alle Befehle im Spiel: `/trigger hilfe` · Ausführlich: https://m-0-k.github.io/createa-colony-server/REGELN.html
 ```
 
 ### Text C: `🖥️│server-info`
@@ -122,6 +125,7 @@ Im Dorf `/trigger dienst` = einstempeln (Bossbar zeigt den Fortschritt). Dorf ve
 
 ⬇️ **Modpack (Client-ZIP):** https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip
 📖 **Anleitung (Installation, Tasten, Probleme):** https://m-0-k.github.io/createa-colony-server/
+❓ **Im Spiel:** `/trigger hilfe` zeigt alle Befehle (Statistik, Sozialdienst, XP-Tausch, Claims)
 
 Die ZIP **nicht entpacken**, sondern in der CurseForge-App über *Create Custom Profile → Import* einlesen.
 Neue Version? Steht in #📢│ankündigungen. Dann die neue ZIP importieren, sonst lässt dich der Server nicht rein.
