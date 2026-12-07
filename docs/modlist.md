@@ -5,7 +5,7 @@ title: Modliste
 
 # Modliste
 
-Create'a Colony (modified) 1.2.1 - Minecraft 1.21.1, neoforge-21.1.268.
+Create'a Colony (modified) 1.3.0 - Minecraft 1.21.1, neoforge-21.1.268.
 Erzeugt von `scripts/build_pack.py --modlist`, nicht von Hand aendern.
 
 | Mod | Datei | Seite | CurseForge |

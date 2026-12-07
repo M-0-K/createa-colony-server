@@ -97,7 +97,7 @@ def verknuepfung():
 # --- RCON (Minecraft-Protokoll, ohne Fremdpakete) -----------------------------------------
 class Rcon:
     def __init__(self):
-        self.s = socket.create_connection((RCON_HOST, RCON_PORT), timeout=15)
+        self.s = socket.create_connection((RCON_HOST, RCON_PORT), timeout=60)
         if self._senden(3, RCON_PASSWORD)[0] == -1:
             raise RuntimeError("RCON: Passwort falsch")
 
