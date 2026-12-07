@@ -103,9 +103,13 @@ Kein absichtlicher Lag, keine Crash-Bugs ausnutzen. Gefundene Bugs bitte in #�
 Im Dorf `/trigger dienst` = einstempeln (Bossbar zeigt den Fortschritt). Dorf verlassen = ausgestempelt, AFK = Uhr pausiert. Konto: `/trigger statistik`.
 ★ **Ab 1 h im Plus:** Ehrenbürger in Gold in der Tab-Liste
 ⚠️ **Ab 2 h im Minus:** rot in der Tab-Liste · **ab 5 h im Minus:** Admin entscheidet, bis hin zum Bann
+✦ **Überstunden gegen XP:** 3 min Guthaben = 1 Level, `/trigger xp` (1 Level) oder `/trigger xp set 10`
+
+## 6️⃣ TMM-Aufgaben gehen vor
+🏎️ Wer im TMM-Team ist und seinen MC-Namen mit GitLab verknüpft hat: **Überfälliges Issue = Bann**, bis es erledigt ist. Der Server prüft alle 15 min und hebt den Bann danach von selbst auf.
 
 ## ⚖️ Strafe
-**Bann.** Ohne Verwarnung, für 1️⃣–4️⃣ gleich, für 5️⃣ nach Stufen. Unwissenheit schützt nicht. Der Admin entscheidet; Screenshots helfen bei Meldungen.
+**Bann.** Ohne Verwarnung, für 1️⃣–4️⃣ gleich, für 5️⃣ nach Stufen, für 6️⃣ bis das Issue erledigt ist. Unwissenheit schützt nicht. Der Admin entscheidet; Screenshots helfen bei Meldungen.
 ```
 
 ### Text C: `🖥️│server-info`

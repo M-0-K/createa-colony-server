@@ -94,7 +94,19 @@ Pro 15 Stunden Spielzeit ist 1 Stunde Sozialdienst im Spawn-Dorf fällig (Regel 
 
 Wenn du dich 2 Minuten nicht umschaust, wird die Bossbar gelb und die Uhr pausiert. Nach jeder vollen Stunde gibt es eine Meldung für alle. In der Tab-Liste steht ★ in Gold, wer mehr als 1 Stunde im Plus ist, und ⚠ in Rot, wer 2 Stunden oder mehr im Rückstand ist.
 
-**Grab:** Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
+**Überstunden gegen XP:** Bist du im Plus, tauschst du das Guthaben in Erfahrungslevel, **3 Minuten = 1 Level**. `/trigger xp` gibt 1 Level, `/trigger xp set 10` gibt 10 Level. Wie viele gehen, zeigt `/trigger statistik`.
+
+### TMM-Team (ab 1.3.0)
+
+Ist dein Minecraft-Name mit deinem HSMW-GitLab verknüpft, bist du gebannt, solange dir ein überfälliges Issue zugewiesen ist (Regel 6). Issue erledigen oder neuen Termin eintragen lassen, nach spätestens 15 Minuten kommst du wieder rein.
+
+### Blei (ab 1.3.0)
+
+Blei aus *Create: Going Nuclear* und aus *The Factory Must Grow* ist jetzt dasselbe. Alle Rezepte nehmen beide, Öfen und Mühlen geben TFMG-Blei aus. Altes Going-Nuclear-Blei wandelst du in der **Steinsäge** 1:1 um.
+
+### Grab
+
+Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
 
 ## 9. Updates
 
