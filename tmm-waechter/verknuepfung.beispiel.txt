@@ -1,0 +1,6 @@
+# TMM-Waechter: welcher GitLab-Benutzer (git.hs-mittweida.de) spielt unter welchem Minecraft-Namen?
+# Kopieren nach /opt/createa-colony/tmm/verknuepfung.txt (bleibt nur auf dem Server, steht in .gitignore).
+# Eine Zeile pro Person:  gitlab-benutzername = MC-Name     (Gross/Klein egal, # leitet einen Kommentar ein)
+# Wer hier nicht steht, wird vom Waechter nie gebannt.
+#
+# mmustermann = Kampfwiener
