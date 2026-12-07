@@ -305,9 +305,42 @@ Die Ecken dürfen in beliebiger Reihenfolge stehen, die Höhe zählt nicht. Der 
 | Alle Konten in der Seitenleiste, auch offline (Minuten) | `scoreboard objectives setdisplay sidebar cs_konto` (zurück: `… setdisplay sidebar cs_tode`) |
 | 1 h gutschreiben (z. B. großes Dorfprojekt) | `scoreboard players add NAME cs_sozial 72000` |
 | 30 min abziehen (z. B. AFK-Trick) | `scoreboard players remove NAME cs_sozial 36000` |
-| Konto auf null setzen | `scoreboard players operation NAME cs_soz_basis = NAME cs_zeit` und `scoreboard players set NAME cs_sozial 0` und `scoreboard players set NAME cs_soz_dienst 0` |
+| Gegen XP getauscht (Ticks, 3600 = 1 Level) | `scoreboard players get NAME cs_soz_xp` |
+| Konto auf null setzen | `scoreboard players operation NAME cs_soz_basis = NAME cs_zeit` und `scoreboard players set NAME cs_sozial 0`, `… cs_soz_dienst 0`, `… cs_soz_xp 0` |
 
 `cs_konto` wird nur aktualisiert, während der Spieler online ist (alle 10 Sekunden). Gutschriften wirken auch für Spieler, die offline sind; die Meldung „hat eine Sozialstunde geleistet“ kommt dann beim nächsten Einloggen.
+
+**Überstunden gegen XP:** `/trigger xp` (1 Level) bzw. `/trigger xp set N`. 3 min Guthaben = 1 Level, nur Guthaben über null. Die getauschte Zeit steht in `cs_soz_xp` und wird vom Konto abgezogen, „geleistet“ (`cs_sozial`) bleibt.
+
+**Weitere Befehle im selben Datenpaket:** `/trigger hilfe` zeigt allen Spielern die Befehle und Tasten (klickbar), ein Hinweis darauf kommt beim Einloggen. Wer von einem Spieler getötet wird, lässt seinen **Kopf** an der Todesstelle fallen (Zähler `cs_pvp_tod`, Loot-Tabelle `createa:kopf`); die übrigen Sachen bleiben im Grab.
+
+### 6.5 Ein Blei für alle (Datenpaket `createa-blei`, ab v1.3.0)
+
+*Create: The Factory Must Grow* und *Create: Going Nuclear* bringen beide Blei mit. Das Datenpaket macht TFMG-Blei zum einzigen: Die Going-Nuclear-Rezepte nehmen jedes Blei (`c:ingots/lead` usw.) und geben TFMG-Blei aus, Going-Nuclear-Bleierz droppt TFMG-Rohblei und entsteht **in neuen Chunks** nicht mehr. Altbestände wandeln Spieler in der Steinsäge 1:1 um. Das Paket wird mit `scripts/make_blei.py` aus den Mod-Jars erzeugt: **Nach einem Update von TFMG oder Going Nuclear neu erzeugen** und committen (Aufruf steht im Skript).
+
+### 6.6 TMM-Wächter: Bann bei überfälligen Issues (ab v1.3.0)
+
+Regel 6: Wer im TMM-Team ist und verknüpft wurde, ist gebannt, solange ihm in GitLab ein Issue der Gruppe `tmm-racedeveloping` zugewiesen ist, dessen Fälligkeitsdatum vor heute liegt. Das erledigt der Container `createa-colony-tmm-waechter` (`tmm-waechter/waechter.py`) alle 15 Minuten per RCON. Er hebt nur Banns auf, die er selbst gesetzt hat (`tmm/gebannt.json`). Banns von dir bleiben unberührt, auch wenn das Issue erledigt ist.
+
+**Einrichten (einmalig):**
+
+1. In GitLab (`git.hs-mittweida.de`) ein Token mit dem Recht **`read_api`** anlegen, das die Gruppe `tmm-racedeveloping` lesen darf (Personal Access Token eines Mitglieds oder Group Access Token mit Rolle *Reporter*).
+2. In `/opt/createa-colony/.env`: `TMM_GITLAB_TOKEN=…` eintragen und `tmm` zu den Profilen hinzufügen, z. B. `COMPOSE_PROFILES=relay,tmm`. Zum Ausprobieren erst `TMM_MODUS=protokoll` (bannt nicht, schreibt nur ins Log).
+3. Verknüpfung anlegen, eine Zeile pro Person, `gitlab-benutzername = MC-Name`:
+   ```bash
+   mkdir -p tmm && cp tmm-waechter/verknuepfung.beispiel.txt tmm/verknuepfung.txt && nano tmm/verknuepfung.txt
+   ```
+   Den GitLab-Benutzernamen zeigt das Profil (`@name`). Wer nicht in der Datei steht, wird nie gebannt. Die Datei bleibt nur auf dem Server, das Repo ist öffentlich.
+4. Starten und prüfen:
+   ```bash
+   docker compose up -d tmm-waechter
+   docker compose logs -f tmm-waechter   # "N ueberfaellige Issues, M Verknuepfungen, ... betroffen: ..."
+   ```
+   Stimmt das Log, `TMM_MODUS=bannen` setzen und `docker compose up -d tmm-waechter`.
+
+**Im Betrieb:** Die Verknüpfung liest der Wächter bei jedem Lauf neu, ein Neustart ist nicht nötig. Jemanden vorzeitig entbannen geht nicht dauerhaft: Ist das Issue noch überfällig, bannt der nächste Lauf wieder. Dafür das Fälligkeitsdatum in der Spec verschieben oder das Issue schließen lassen. Issues mit bestimmten Labels ausnehmen: `TMM_IGNORIER_LABELS=Backlog,on hold` in `.env`. Abschalten: `tmm` aus `COMPOSE_PROFILES` nehmen und `docker compose stop tmm-waechter`. Von ihm gesetzte Banns hebst du dann mit `rcon-cli pardon NAME` selbst auf (Liste in `tmm/gebannt.json`).
+
+**Fehler im Log:** `HTTPError 401` = Token falsch oder abgelaufen. `404` = Gruppe falsch oder Token darf sie nicht sehen. `URLError` = der Server-PC erreicht `git.hs-mittweida.de` nicht. Bei Fehlern ändert der Wächter nichts an den Banns.
 
 ## 7. Typische Fehler
 
@@ -534,6 +567,7 @@ Mit VPS-Weiterleitung muss sonst nichts geändert werden, denn der neue Server v
 | `createa-colony-backup` | `itzg/mc-backup` | Backups über RCON (speichert vorher die Welt) |
 | `createa-colony-frpc` | `fatedier/frpc` | Verbindung zum VPS, reicht Spieler-Verbindungen an `mc` weiter (nur mit `COMPOSE_PROFILES=relay`) |
 | `createa-colony-frps` (auf dem VPS) | `fatedier/frps` | Nimmt auf dem VPS Port 25565/TCP und 24454/UDP (Sprachchat) an (Ordner `relay/vps`) |
+| `createa-colony-tmm-waechter` | `python:3.13-alpine` | Bannt verknüpfte TMM-Mitglieder mit überfälligen GitLab-Issues und entbannt sie danach (nur mit Profil `tmm`, Abschnitt 6.6) |
 | `createa-colony-ddns` | `favonia/cloudflare-ddns` | Nur Variante Portfreigabe: hält `mc.<domain>` auf der aktuellen öffentlichen IP (`COMPOSE_PROFILES=ddns`) |
 
 Welche Mods auf dem Server landen, bestimmt allein das Server-Paket. Client-Mods (Sodium, Iris, Distant Horizons usw.) fehlen dort absichtlich, siehe [`pack/sides.json`](https://github.com/M-0-K/createa-colony-server/blob/main/pack/sides.json).

@@ -84,6 +84,8 @@ Discord bleibt natürlich trotzdem möglich. Wer dort ist, schaltet den Sprachch
 
 In der **Tab-Liste** (Taste Tab gedrückt halten) steht hinter jedem Namen die Spielzeit, rechts in der **Seitenleiste** stehen die Tode. Mit `/trigger statistik` siehst du im Chat deine eigenen Werte: Spielzeit, Tode, besiegte Mobs, gelaufene Kilometer und dein Sozialkonto. Gezählt wird seit Pack 1.1.0.
 
+**Alle Befehle auf einen Blick:** `/trigger hilfe` zeigt die Befehle und wichtigen Tasten im Chat. Die Befehle darin kannst du anklicken.
+
 ### Sozialstunden (ab 1.3.0)
 
 Pro 15 Stunden Spielzeit ist 1 Stunde Sozialdienst im Spawn-Dorf fällig (Regel 5).
@@ -107,6 +109,8 @@ Blei aus *Create: Going Nuclear* und aus *The Factory Must Grow* ist jetzt dasse
 ### Grab
 
 Wenn du stirbst, landen deine Sachen in einem **Grabstein** an der Stelle, an der du gestorben bist, statt verstreut auf dem Boden zu liegen. Abbauen, und alles kommt an seinen alten Platz im Inventar zurück, auch im Claim eines anderen Spielers. Sachen aus Curios-Slots (z. B. ein Rucksack auf dem Rücken) landen im normalen Inventar, die legst du danach wieder an. Dazu bekommst du einen **Totenschein** mit den Koordinaten. Achtung: Auch andere Spieler können dein Grab abbauen.
+
+**Kopf als Trophäe:** Wirst du von einem Spieler getötet, fällt zusätzlich dein **Kopf** an der Todesstelle. Den kann der Sieger aufheben und aufstellen. Deine Sachen bleiben im Grab.
 
 ## 9. Updates
 
