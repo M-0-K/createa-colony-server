@@ -54,6 +54,7 @@ Der Admin kann besondere Arbeiten fürs Dorf auch von Hand gutschreiben. Wer die
 Für Mitglieder von Technikum Mittweida Motorsport, deren Minecraft-Name mit ihrem HSMW-GitLab-Konto verknüpft ist: **Solange dir in GitLab (Gruppe tmm-racedeveloping) ein Issue zugewiesen ist, dessen Fälligkeitsdatum überschritten ist, bist du gebannt.**
 
 - Der Server prüft das alle 15 Minuten. Die Bann-Meldung nennt das Issue und den Link.
+- Deine offenen Issues zeigt dir der Server eine Minute nach dem Einloggen und dann jede Stunde im Chat, überfällige rot.
 - **Der Bann endet von selbst**, spätestens 15 Minuten nachdem das letzte überfällige Issue geschlossen ist oder einen neuen Termin hat.
 - Wer nicht verknüpft ist, ist von dieser Regel nicht betroffen. Verknüpfen lässt der Admin.
 

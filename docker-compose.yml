@@ -100,6 +100,7 @@ services:
       TMM_GITLAB_GRUPPE: ${TMM_GITLAB_GRUPPE:-tmm-racedeveloping}
       TMM_IGNORIER_LABELS: ${TMM_IGNORIER_LABELS:-}
       TMM_INTERVALL: ${TMM_INTERVALL:-900}
+      TMM_ERINNERUNG: ${TMM_ERINNERUNG:-3600}
       TMM_MODUS: ${TMM_MODUS:-bannen}
       TZ: ${TZ:-Europe/Berlin}
     volumes:

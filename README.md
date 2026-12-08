@@ -134,7 +134,7 @@ Wenn du dich 2 Minuten nicht umschaust, wird die Bossbar gelb und die Uhr pausie
 
 ### TMM-Team (ab 1.3.0)
 
-Ist dein Minecraft-Name mit deinem HSMW-GitLab verknüpft, bist du gebannt, solange dir ein überfälliges Issue zugewiesen ist (Regel 6). Issue erledigen oder neuen Termin eintragen lassen, nach spätestens 15 Minuten kommst du wieder rein.
+Ist dein Minecraft-Name mit deinem HSMW-GitLab verknüpft, bist du gebannt, solange dir ein überfälliges Issue zugewiesen ist (Regel 6). Issue erledigen oder neuen Termin eintragen lassen, nach spätestens 15 Minuten kommst du wieder rein. Damit es nicht so weit kommt, zeigt dir der Server deine offenen Issues: eine Minute nach dem Einloggen und dann jede Stunde im Chat, überfällige rot. Ein Klick auf die Nummer öffnet das Issue in GitLab.
 
 ### Blei (ab 1.3.0)
 

@@ -323,6 +323,8 @@ Die Ecken dürfen in beliebiger Reihenfolge stehen, die Höhe zählt nicht. Der 
 
 Regel 6: Wer im TMM-Team ist und verknüpft wurde, ist gebannt, solange ihm in GitLab ein Issue der Gruppe `tmm-racedeveloping` zugewiesen ist, dessen Fälligkeitsdatum vor heute liegt. Das erledigt der Container `createa-colony-tmm-waechter` (`tmm-waechter/waechter.py`) alle 15 Minuten per RCON. Er hebt nur Banns auf, die er selbst gesetzt hat (`tmm/gebannt.json`). Banns von dir bleiben unberührt, auch wenn das Issue erledigt ist.
 
+**Issue-Liste im Chat (ab v1.3.1):** Wer verknüpft und online ist, bekommt etwa eine Minute nach dem Einloggen und danach jede Stunde seine offenen Issues der Gruppe in den Chat: höchstens 8, überfällige rot zuerst, jedes anklickbar (öffnet GitLab), dazu „fällig TT.MM.“ (gelb ab 3 Tagen vorher). Wer keine offenen Issues hat, bekommt nichts. Abstand über `TMM_ERINNERUNG` in `.env` (Sekunden, `0` = aus). Die Liste kommt auch mit `TMM_MODUS=protokoll`.
+
 **Einrichten (einmalig):**
 
 1. In GitLab (`git.hs-mittweida.de`) ein Token mit dem Recht **`read_api`** anlegen, das die Gruppe `tmm-racedeveloping` lesen darf (Personal Access Token eines Mitglieds oder Group Access Token mit Rolle *Reporter*).
@@ -335,7 +337,7 @@ Regel 6: Wer im TMM-Team ist und verknüpft wurde, ist gebannt, solange ihm in G
 4. Starten und prüfen:
    ```bash
    docker compose up -d tmm-waechter
-   docker compose logs -f tmm-waechter   # "N ueberfaellige Issues, M Verknuepfungen, ... betroffen: ..."
+   docker compose logs -f tmm-waechter   # "N offene Issues bei M Verknuepfungen, K Spieler ueberfaellig: ..."
    ```
    Stimmt das Log, `TMM_MODUS=bannen` setzen und `docker compose up -d tmm-waechter`.
 

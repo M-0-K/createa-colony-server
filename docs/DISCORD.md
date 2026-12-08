@@ -107,7 +107,7 @@ Im Dorf `/trigger dienst` = einstempeln (Bossbar zeigt den Fortschritt). Dorf ve
 ✦ **Überstunden gegen XP:** 3 min Guthaben = 1 Level, `/trigger xp` (1 Level) oder `/trigger xp set 10`
 
 ## 6️⃣ TMM-Aufgaben gehen vor
-🏎️ Wer im TMM-Team ist und seinen MC-Namen mit GitLab verknüpft hat: **Überfälliges Issue = Bann**, bis es erledigt ist. Der Server prüft alle 15 min und hebt den Bann danach von selbst auf.
+🏎️ Wer im TMM-Team ist und seinen MC-Namen mit GitLab verknüpft hat: **Überfälliges Issue = Bann**, bis es erledigt ist. Der Server prüft alle 15 min und hebt den Bann danach von selbst auf. Deine offenen Issues zeigt er dir beim Einloggen und dann stündlich im Chat.
 
 ## ⚖️ Strafe
 **Bann.** Ohne Verwarnung, für 1️⃣–4️⃣ gleich, für 5️⃣ nach Stufen, für 6️⃣ bis das Issue erledigt ist. Unwissenheit schützt nicht. Der Admin entscheidet; Screenshots helfen bei Meldungen.
