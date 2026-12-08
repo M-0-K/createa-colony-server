@@ -162,15 +162,24 @@ def zustand_speichern(z):
 
 
 # --- Ein Lauf -----------------------------------------------------------------------------
+GRUND_MAX = 256  # Minecraft nimmt beim ban hoechstens 256 Zeichen Grund ("Chat message was too long")
+
+
 def grund(liste):
+    """Bann-Grund, hoechstens GRUND_MAX Zeichen; gekuerzt wird zuerst der Titel."""
     i = liste[0]
-    faellig = dt.date.fromisoformat(i["due_date"]).strftime("%d.%m.%Y")
-    ref = i.get("references", {}).get("full") or f"#{i['iid']}"
-    titel = i["title"] if len(i["title"]) <= 60 else i["title"][:57] + "..."
-    text = f"TMM-Issue überfällig: {ref} {titel} (fällig {faellig})"
-    if len(liste) > 1:
-        text += f" und {len(liste) - 1} weitere"
-    return text + ". Der Bann endet automatisch, sobald alles erledigt ist. " + i["web_url"]
+    faellig = dt.date.fromisoformat(i["due_date"]).strftime("%d.%m.")
+    # nur Projekt und Nummer, der volle Gruppenpfad steht im Link
+    ref = (i.get("references", {}).get("full") or f"#{i['iid']}").rsplit("/", 1)[-1]
+    weitere = f" +{len(liste) - 1} weitere" if len(liste) > 1 else ""
+    vorne = f"TMM-Issue überfällig: {ref} "
+    hinten = f" (fällig {faellig}){weitere}. Bann endet automatisch, wenn erledigt."
+    link = " " + i["web_url"]
+    if len(vorne) + len(hinten) + len(link) + 10 > GRUND_MAX:
+        link = ""  # extrem langer Link: lieber ohne
+    platz = GRUND_MAX - len(vorne) - len(hinten) - len(link)
+    titel = i["title"] if len(i["title"]) <= platz else i["title"][:max(platz - 3, 0)].rstrip() + "..."
+    return (vorne + titel + hinten + link)[:GRUND_MAX]
 
 
 def lauf():
@@ -208,8 +217,12 @@ def lauf():
             if MODUS != "bannen":
                 log(f"[protokoll] wuerde bannen: {mc} ({', '.join(refs)})")
                 continue
-            antwort = rcon.befehl(f"ban {mc} {grund(liste)}")
-            log(f"bannen {mc} ({', '.join(refs)}): {antwort.strip()}")
+            antwort = rcon.befehl(f"ban {mc} {grund(liste)}").strip()
+            if not antwort.startswith("Banned"):
+                # nicht als gebannt merken, naechster Lauf versucht es erneut
+                log(f"FEHLER bannen {mc} ({', '.join(refs)}): {antwort}")
+                continue
+            log(f"bannen {mc} ({', '.join(refs)}): {antwort}")
             zustand[mc.lower()] = {"name": mc, "seit": dt.datetime.now().isoformat(timespec="seconds"),
                                    "issues": refs}
         betroffen = {mc.lower() for mc in soll}
@@ -246,8 +259,9 @@ def tellraw(rcon, name, teile):
 
 
 def issue_zeile(i, heute):
-    ref = i.get("references", {}).get("short") or f"#{i['iid']}"
-    titel = i["title"] if len(i["title"]) <= 45 else i["title"][:42] + "..."
+    # Projekt und Nummer (z. B. hub-core#45), der volle Pfad steht im Tooltip
+    ref = (i.get("references", {}).get("full") or f"#{i['iid']}").rsplit("/", 1)[-1]
+    titel = i["title"] if len(i["title"]) <= 40 else i["title"][:37] + "..."
     teile = [{"text": " • ", "color": "dark_gray"},
              {"text": ref, "color": "aqua", "underlined": True,
               "clickEvent": {"action": "open_url", "value": i["web_url"]},
