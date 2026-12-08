@@ -593,7 +593,7 @@ v1.3.1 ändert nur den TMM-Wächter: Verknüpfte Spieler bekommen ihre offenen I
 
 v1.3.2 repariert den TMM-Wächter: Minecraft nimmt als Bann-Grund höchstens 256 Zeichen, die Gründe von v1.3.1 waren länger, daher scheiterte jeder Bann („Chat message was too long“). Der Wächter merkte die Spieler trotzdem in `tmm/gebannt.json`. Jetzt ist der Grund kürzer (Projekt#Nummer, Titel gekürzt, Link) und gemerkt wird nur ein Bann, der geklappt hat. Einen falsch gemerkten Spieler bannt der nächste Lauf richtig, von Hand ist nichts zu tun. **Mods, Datenpakete und Configs sind unverändert.**
 
-1. **Update:** wie in Abschnitt 8.5, Schritt 1, mit `v1.3.2`. Der Server startet einmal kurz neu, `deploy.sh` erzeugt den Wächter neu.
+1. **Update:** wie in Abschnitt 8.5, Schritt 1, mit `v1.3.2`. Der Server startet einmal kurz neu. Den Wächter startet `deploy.sh` **nicht** neu (seine Einstellungen sind gleich), daher danach: `docker compose restart tmm-waechter`.
 2. **Prüfen:** `docker compose logs --tail 20 tmm-waechter` zeigt „bannen NAME (...): Banned NAME: ...“, `docker compose exec mc rcon-cli banlist players` die Banns.
 3. **Rollback:** `scripts/deploy.sh v1.3.1`.
 
