@@ -17,7 +17,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-12-07): v1.3.0 erschienen, Update auf dem Server offen (Abschnitt 8.5)
+## Aktueller Stand (2026-12-08): Server auf v1.3.0, v1.3.1 erschienen (Abschnitt 8.6)
 
 | Teil | Stand |
 |---|---|
@@ -576,6 +576,18 @@ v1.3.0 bringt die Sozialstunden mit Stempeluhr und XP-Tausch (Abschnitt 6.4), `/
 5. **Vorgenerieren** über Nacht (Abschnitt 6.7).
 6. **TMM-Wächter** nur, wenn Token und Verknüpfung da sind (Abschnitt 6.6). Ohne `tmm` in `COMPOSE_PROFILES` startet er nicht.
 7. **Rollback:** `scripts/deploy.sh v1.2.1` (die Welt bleibt). Die Datenpakete bleiben dann in der Welt liegen. Blei-Umleitung abschalten: `rcon-cli datapack disable "file/createa-blei"`.
+
+### 8.6 Checkliste: Update auf v1.3.1
+
+v1.3.1 ändert nur den TMM-Wächter: Verknüpfte Spieler bekommen ihre offenen Issues eine Minute nach dem Einloggen und dann stündlich in den Chat (Abschnitt 6.6, `TMM_ERINNERUNG`). **Mods, Datenpakete und Configs sind unverändert**, das Pack unterscheidet sich nur in der Versionsnummer. Client 1.2.x und 1.3.0 verbinden weiter.
+
+1. **Update:** wie in Abschnitt 8.5, Schritt 1, mit `v1.3.1`. Der Server startet dabei einmal kurz neu.
+2. **TMM-Wächter einschalten** (Abschnitt 6.6): Token in `.env`, `tmm` in `COMPOSE_PROFILES`, erst `TMM_MODUS=protokoll`, dann:
+   ```bash
+   docker compose up -d tmm-waechter
+   docker compose logs -f tmm-waechter    # "N offene Issues bei M Verknuepfungen, ..."
+   ```
+3. **Rollback:** `scripts/deploy.sh v1.3.0`.
 
 ## 9. Backups
 
