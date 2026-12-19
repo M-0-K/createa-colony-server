@@ -379,6 +379,10 @@ Pausieren mit `chunky pause`, weiter mit `chunky continue` (auch nach einem Neus
 - **Vor dem Update prüfen**, ob das End schon Chunks hat: `ls data/world/DIM1/region 2>/dev/null | wc -l`. 0 oder Fehler heißt: nichts generiert, alles gut. Sonst vor dem Update nachfragen, ob dort jemand gebaut hat. Wenn nicht: Server stoppen, Backup, `mv data/world/DIM1 backups/DIM1-vor-v1.4.0`, dann das Update. Der Drachenkampf beginnt dann neu.
 - **Last:** Elytra-Flüge erzeugen im End schnell viel neues Gelände. Vorgenerieren geht wie in Abschnitt 6.7, mit `chunky world minecraft:the_end`, `chunky center 0 0` und `chunky radius 3000`.
 
+### 6.9 Gepanzerte Elytra (Datenpaket `createa-elytra`, ab v1.4.1)
+
+Eigenes Datenpaket, nur Server. Liegen eine Elytra und ein Vanilla-Brustpanzer als Items auf einem Amboss, wird daraus alle 10 Ticks eine Elytra mit der Rüstung des Panzers (Werte fest je Material in `werte.mcfunction`) und den Verzauberungen beider Teile. Der Panzer steckt vollständig in `custom_data.createa_elytra.brust` und kommt auf einem Schleifstein unverändert zurück, die Elytra bekommt ihre alten Verzauberungen wieder. Bekannte Grenzen: Die Elytra nutzt sich durch Treffer nicht ab (Minecraft beschädigt nur echte Rüstungsteile), Verzauberungen, die erst nach dem Panzern dazukommen, gehen beim Trennen verloren. Abschalten: `docker compose exec mc rcon-cli datapack disable "file/createa-elytra"`.
+
 ## 7. Typische Fehler
 
 | Meldung im Log | Ursache und Lösung |
