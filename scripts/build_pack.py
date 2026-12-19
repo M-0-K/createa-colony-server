@@ -24,6 +24,7 @@ import subprocess
 import sys
 import tarfile
 import zipfile
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -206,6 +207,40 @@ def modlist_html(mods: list[dict]) -> str:
     return f"<ul>\n{rows}\n</ul>\n"
 
 
+# ---- Profilbild (assets/profilbild.png, gezeichnet von make_icon.py) ----
+PROFILBILD = ROOT / "assets" / "profilbild.png"
+PROFILBILD_ZIP = "Profilbild.png"   # Name im Profilordner, Profil-Update.ps1 traegt ihn in CurseForge ein
+
+
+def png_text(path: Path, key: str) -> str | None:
+    """Wert eines tEXt-Felds einer PNG-Datei (ohne Pillow)."""
+    data = path.read_bytes()
+    pos = 8
+    while pos + 8 <= len(data):
+        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + length]
+        if kind == b"tEXt":
+            k, _, v = body.partition(b"\0")
+            if k.decode("latin-1") == key:
+                return v.decode("latin-1")
+        elif kind == b"zTXt":
+            k, _, v = body.partition(b"\0")
+            if k.decode("latin-1") == key:
+                return zlib.decompress(v[1:]).decode("latin-1")
+        pos += 12 + length
+    return None
+
+
+def profilbild_fehler(pack: dict) -> str | None:
+    if not PROFILBILD.exists():
+        return f"{PROFILBILD.relative_to(ROOT).as_posix()} fehlt - 'python scripts/make_icon.py' ausfuehren"
+    got = png_text(PROFILBILD, "createa-version")
+    if got != pack["version"]:
+        return (f"{PROFILBILD.relative_to(ROOT).as_posix()} zeigt Version {got}, pack.json hat {pack['version']}"
+                " - 'python scripts/make_icon.py' ausfuehren und committen")
+    return None
+
+
 # ---- Hilfsdateien fuer Profil-Update.ps1 (im Client-ZIP) ----
 REF_NAME = "Profil-Update-Referenz.json"
 NOT_PACK = {"options.txt", "Profil-Update.ps1", "Profil-Update.cmd"}   # nicht als Pack-Configs vergleichen
@@ -309,6 +344,7 @@ def build(pack: dict, data: dict) -> list[Path]:
                     if f.is_file():
                         z.write(f, "overrides/" + f.relative_to(base).as_posix())
             if target == "client":
+                z.write(PROFILBILD, "overrides/" + PROFILBILD_ZIP)
                 z.writestr("overrides/" + REF_NAME, json.dumps(reference(pack), ensure_ascii=False, separators=(",", ":")))
                 if pack.get("serverAddress"):
                     z.writestr("overrides/servers.dat", servers_dat(pack))
@@ -417,6 +453,9 @@ def main() -> int:
 
     pack, data = load("pack.json"), load("mods.json")
     errors, warnings = check(pack, data)
+    bild = profilbild_fehler(pack)
+    if bild:
+        errors.append(bild)
     c, s = len(side_set(data["mods"], "client")), len(side_set(data["mods"], "server"))
     print(f"Pruefung {pack['name']} {pack['version']}: Client {c} Eintraege, Server {s} Eintraege")
     for w in warnings:

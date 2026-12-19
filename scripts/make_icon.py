@@ -2,17 +2,23 @@
 
     python scripts/make_icon.py
 
-Schreibt assets/server-icon.png (64x64, fuer die Minecraft-Serverliste) und
-assets/logo-512.png (512x512, z. B. als Discord-Servericon). Braucht Pillow.
+Schreibt assets/server-icon.png (64x64, fuer die Minecraft-Serverliste),
+assets/logo-512.png (512x512, z. B. als Discord-Servericon) und
+assets/profilbild.png (512x512 mit Versionsnummer aus pack/pack.json, Bild des
+CurseForge-Profils). Nach jeder Versionsaenderung neu ausfuehren, build_pack.py
+prueft das. Braucht Pillow.
 """
+import json
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, PngImagePlugin
 
 S = 1024  # Zeichengroesse, wird am Ende herunterskaliert
 C = S / 2
-OUT = Path(__file__).resolve().parent.parent / "assets"
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "assets"
+VERSION_KEY = "createa-version"  # PNG-Textfeld, liest build_pack.py ohne Pillow
 
 
 def lerp(a, b, t):
@@ -55,7 +61,35 @@ def masked(fill_img, mask):
     return out
 
 
-def main():
+def font(size):
+    for name in ("arialbd.ttf", "DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default(size)
+
+
+def stempeln(logo, version):
+    """Versions-Banner unten ueber dem Logo, gross genug fuer die kleine Profilkachel."""
+    img = logo.copy()
+    text = f"v{version}"
+    d = ImageDraw.Draw(img)
+    f = font(230)
+    while d.textlength(text, font=f) > S - 220:
+        f = font(f.size - 10)
+    x0, y0, x1, y1 = d.textbbox((0, 0), text, font=f)
+    w, h = x1 - x0, y1 - y0
+    bx0, bx1 = (S - w) / 2 - 50, (S + w) / 2 + 50
+    by1 = S - 40
+    by0 = by1 - h - 70
+    d.rounded_rectangle([bx0, by0 + 12, bx1, by1 + 12], radius=60, fill=(0, 0, 0, 150))
+    d.rounded_rectangle([bx0, by0, bx1, by1], radius=60, fill=(150, 30, 24, 255), outline=(255, 214, 120, 255), width=14)
+    d.text(((S - w) / 2 - x0, by0 + 35 - y0), text, font=f, fill=(255, 245, 225, 255))
+    return img
+
+
+def zeichnen():
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 
     # Hintergrund: abgerundetes Quadrat, Nachtblau mit warmem Leuchten
@@ -129,12 +163,20 @@ def main():
 
     # Innenkante des Rings
     d.ellipse([C - r_hole, C - r_hole, C + r_hole, C + r_hole], outline=(92, 52, 12, 255), width=12)
+    return img
 
+
+def main():
+    img = zeichnen()
     OUT.mkdir(exist_ok=True)
     img.resize((512, 512), Image.LANCZOS).save(OUT / "logo-512.png", optimize=True)
     small = img.resize((256, 256), Image.LANCZOS).resize((64, 64), Image.LANCZOS)
     small.save(OUT / "server-icon.png", optimize=True)
-    print("assets/server-icon.png (64x64), assets/logo-512.png (512x512)")
+    version = json.loads((ROOT / "pack" / "pack.json").read_text(encoding="utf-8"))["version"]
+    info = PngImagePlugin.PngInfo()
+    info.add_text(VERSION_KEY, version)
+    stempeln(img, version).resize((512, 512), Image.LANCZOS).save(OUT / "profilbild.png", optimize=True, pnginfo=info)
+    print(f"assets/server-icon.png (64x64), assets/logo-512.png (512x512), assets/profilbild.png (v{version})")
 
 
 if __name__ == "__main__":

@@ -54,6 +54,25 @@ function Lies-Profil([string]$Ordner) {
   try { return [IO.File]::ReadAllText($f, [Text.Encoding]::UTF8) | ConvertFrom-Json } catch { return $null }
 }
 
+# Traegt Profilbild.png (kommt mit dem Pack) als Bild des CurseForge-Profils ein.
+# Nur das eine Feld wird ersetzt, der Rest von minecraftinstance.json bleibt Byte fuer Byte.
+function Setze-Profilbild([string]$Ordner) {
+  $bild = Join-Path $Ordner 'Profilbild.png'
+  if (-not (Test-Path -LiteralPath $bild)) { return }
+  $f = Join-Path $Ordner 'minecraftinstance.json'
+  try {
+    $json = [IO.File]::ReadAllText($f, [Text.Encoding]::UTF8)
+    $wert = '"profileImagePath":' + (ConvertTo-Json $bild -Compress)
+    $re = [regex]'"profileImagePath"\s*:\s*(null|"(?:[^"\\]|\\.)*")'
+    if (-not $re.IsMatch($json)) { Say '  Profilbild: Feld profileImagePath nicht gefunden, nicht eingetragen.' 'Yellow'; return }
+    $neuJson = $re.Replace($json, [Text.RegularExpressions.MatchEvaluator] { param($m) $wert }, 1)
+    if ($neuJson -ne $json) { [IO.File]::WriteAllText($f, $neuJson, $Utf8) }
+    Say '  ok      Profilbild eingetragen (erscheint nach einem Neustart von CurseForge)' 'Green'
+  } catch {
+    Say "  Profilbild nicht eingetragen: $($_.Exception.Message)" 'Yellow'
+  }
+}
+
 function Als-Datum($v) {
   if ($v -is [datetime]) { return $v }
   if (-not $v) { return [datetime]::MinValue }
@@ -204,6 +223,7 @@ $neuVersion = if ($neu.manifest) { [string]$neu.manifest.version } else { '?' }
 Say ''
 Say "Neues Profil: $($neu.name)  (Pack-Version $neuVersion)"
 Say "              $Ziel"
+Setze-Profilbild $Ziel
 
 $Ref = $null
 $refDatei = Join-Path $Ziel 'Profil-Update-Referenz.json'
@@ -518,6 +538,10 @@ $ram = 8192
 if ($neu.manifest -and $neu.manifest.minecraft -and $neu.manifest.minecraft.recommendedRam) { $ram = [int]$neu.manifest.minecraft.recommendedRam }
 $altRam = if ($altP.isMemoryOverride) { "im alten Profil waren $($altP.allocatedMemory) MB eingestellt" } else { 'im alten Profil stand "Use System Memory Settings"' }
 Say "  Arbeitsspeicher: beim neuen Profil ... -> Profile Options, mindestens $ram MB ($altRam)."
+if (Test-Path -LiteralPath (Join-Path $Ziel 'Profilbild.png')) {
+  Say '  Profilbild: fehlt das Logo mit der Versionsnummer auch nach einem Neustart von CurseForge,'
+  Say '  beim neuen Profil ... -> Profile Options das Bild ändern: Profilbild.png in diesem Ordner.'
+}
 
 if ($Fehler.Count -gt 0) {
   Titel 'Fehler'

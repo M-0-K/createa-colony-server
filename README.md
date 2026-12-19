@@ -219,7 +219,7 @@ Server und Client müssen **dieselben Mods** haben, sonst lehnt der Server die V
    ```
    `build_pack.py` bricht ab, wenn eine Pflicht-Abhängigkeit fehlt, eine Version nicht passt, eine harte Inkompatibilität besteht oder ein Server-Mod einen reinen Client-Mod braucht.
    Neue Client-only-Mods in `pack/sides.json` eintragen.
-3. Version in `pack/pack.json` erhöhen, dann `python scripts/build_pack.py --docs` (aktualisiert Seite und README).
+3. Version in `pack/pack.json` erhöhen, dann `python scripts/make_icon.py` (Profilbild mit der neuen Versionsnummer, braucht Pillow: `pip install pillow`) und `python scripts/build_pack.py --docs` (aktualisiert Seite und README). Ohne neues Profilbild bricht `build_pack.py` ab.
 4. Committen, Tag setzen und pushen:
    ```powershell
    git commit -am "Pack 1.0.1: ..."
