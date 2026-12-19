@@ -10,7 +10,7 @@ und schreibt Rezept-, Loot- und Weltgen-Overrides:
 * Rezepte (aller Mods), die Going-Nuclear-Blei als Zutat verlangen, nehmen den
   c:-Tag; Rezepte, die Going-Nuclear-Blei erzeugen, geben TFMG-Blei aus.
 * Going-Nuclear-Bleierz droppt TFMG-Rohblei, das Erz entsteht in neuen Chunks
-  nicht mehr (Biome-Modifier neoforge:lead_ore -> neoforge:none).
+  nicht mehr (Biome-Modifier goingnuclear:lead_ore -> neoforge:none).
 * Umwandlung 1:1 in der Steinsaege fuer Altbestaende, Waschen von zerstossenem Blei.
 
 Aufruf (nach Mod-Updates erneut ausfuehren, Ergebnis committen):
@@ -71,12 +71,16 @@ def main():
         shutil.rmtree(ZIEL)
 
     rezepte = 0
+    erz_modifier = []
     for jar in jars:
         with zipfile.ZipFile(jar) as z:
             for name in z.namelist():
                 if not (name.startswith("data/") and name.endswith(".json")):
                     continue
                 teile = name.split("/")
+                if jar.name.startswith("goingnuclear") and "/neoforge/biome_modifier/" in name \
+                        and '"goingnuclear:lead_ore"' in z.read(name).decode("utf-8", "ignore"):
+                    erz_modifier.append(name)
                 if len(teile) < 4 or teile[2] not in ("recipe", "loot_table"):
                     continue
                 text = z.read(name).decode("utf-8", "ignore")
@@ -94,8 +98,14 @@ def main():
                     schreiben(name, json.loads(text))
                     print(f"Loot     {teile[1]}:{'/'.join(teile[3:])[:-5]}")
 
-    # Going-Nuclear-Bleierz nicht mehr generieren (die Mod legt ihren Modifier unter neoforge: ab)
-    schreiben("data/neoforge/neoforge/biome_modifier/lead_ore.json", {"type": "neoforge:none"})
+    # Going-Nuclear-Bleierz nicht mehr generieren: den Biome-Modifier der Mod am selben Pfad ersetzen.
+    # Bis 0.512 lag er unter data/neoforge/biome_modifier/, wo NeoForge nicht liest (Erz entstand nie);
+    # ab 0.612 unter data/goingnuclear/neoforge/biome_modifier/.
+    if not erz_modifier:
+        sys.exit("Kein Biome-Modifier mit goingnuclear:lead_ore im goingnuclear-Jar gefunden")
+    for name in erz_modifier:
+        schreiben(name, {"type": "neoforge:none"})
+        print(f"Weltgen  {name}")
 
     # Altbestaende 1:1 in der Steinsaege umwandeln (in der Werkbank kollidiert ein einzelner
     # Barren/Block mit TFMGs Zerlegen per Tag: Barren -> 9 Nuggets, Block -> 9 Barren)

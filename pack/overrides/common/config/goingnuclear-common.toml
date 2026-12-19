@@ -8,7 +8,7 @@
 	#        its way down and the ground around is contaminated; no fallout cloud and no cascade.
 	#Allowed Values: ARCADE, REALISTIC
 	disasterMode = "ARCADE"
-	#If true, a reactor that melts down during a prompt critical power excursion above 4x full power tears a
+	#physicsMode REALISTIC only. If true, a reactor that melts down during a prompt critical power excursion above 4x full power tears a
 	#resonance cascade: rifts open around the ruin for a few minutes (lightning, displaced blocks and creatures, gravity
 	#anomalies) and leave scars of the other side behind. False: such a reactor only explodes.
 	resonanceCascade = true
@@ -16,8 +16,7 @@
 	# Default: -32
 	# Range: -64 ~ 320
 	repositoryMaxY = -32
-	#If true the protection system scrams the reactor when the reactor period gets shorter than 10 seconds
-	#(the power rises tenfold in about 23 seconds). Pull the rods slowly: work out the critical position at the Physics Desk first.
+	#If true Argus also watches the reactor period and scrams when it gets shorter than 4 seconds at power. Needs Argus on.
 	periodTrip = true
 	#Argus, the safety AI: a small AI that watches the reactor and steps in. It reads the trends, not only the limits:
 	#it starts the pump, opens the relief valve or drives rods in a little first, and scrams only when that is not enough
@@ -37,15 +36,16 @@
 	#        rods slowly; a rod withdrawal block holds them when the power rises too fast.
 	#Allowed Values: SIMPLE, REALISTIC
 	physicsMode = "SIMPLE"
-	#Use the new reactor model (sim package: dollars of reactivity, decay heat, xenon, boil-off). False runs the old model.
+	#physicsMode REALISTIC only: use the new reactor model (dollars of reactivity, decay heat, xenon, boil-off). False runs the old model.
 	useNewModel = true
-	#The reactor protection system (two out of four voting) scrams the reactor automatically. False: only the manual scram works.
+	#physicsMode REALISTIC only: Argus also listens to the protection channels (two out of four voting); two or more tripped make it worry.
+	#It does not scram by itself. Needs Argus on.
 	protectionSystem = true
 	#Real-world seconds per game second for the slow processes (xenon, decay heat, boil-off). 120 means one real hour is 30 game seconds.
 	# Default: 60.0
 	# Range: 10.0 ~ 1000.0
 	timeCompression = 60.0
-	#How fast the control rods move, fraction of the full stroke per second. A scram is much faster.
+	#physicsMode REALISTIC only (SIMPLE uses simpleResponseSeconds): how fast the reactivity follows the control rods, fraction of the full stroke per second. The rods you see move on their own: the full stroke in five seconds, 25 on an RBMK.
 	# Default: 0.015
 	# Range: 0.001 ~ 1.0
 	rodSpeed = 0.015
@@ -61,9 +61,9 @@
 	# Default: 0.0
 	# Range: 0.0 ~ 1.0
 	stuckValveChance = 0.0
-	#If true, a running reactor now and then has a small incident: a coolant disturbance that heats it up, a spurious trip or a burst of the relief valve.
+	#Only in mode REALISTIC and CHAOS; mode SIMPLE (the default) never has any. If true, a running reactor now and then has a small incident: a coolant disturbance that heats it up, a spurious trip or a burst of the relief valve.
 	randomIncidents = true
-	#If false, hydrogen explosions and containment failures are switched off.
+	#If false, hydrogen explosions and containment failures are switched off. If true they happen in mode CHAOS, and in every mode with Argus off.
 	accidentsEnabled = true
 	#Core temperature in degrees C at which autoScram inserts all rods. Normal running is about 300 to 650.
 	# Default: 1000.0
@@ -84,6 +84,54 @@
 	# Default: 8.0
 	# Range: 0.5 ~ 120.0
 	simpleResponseSeconds = 8.0
+	#If true, a player who breaks a block of a reactor whose core is still hot (running, or above about 150 C or still
+	#making decay heat after a SCRAM) exposes the core: a radiation burst that grows with the heat (several Sv at full
+	#power, close up), and the fuel channels turn to corium that melts a few blocks down, without an explosion.
+	#If false, a reactor can be taken apart at any time without consequences.
+	hotDisassemblyMeltdown = true
+	#How forgiving the reactor is. Not the same as physicsMode: the softer physics of SIMPLE need physicsMode REALISTIC; incidents,
+	#explosions, water use and how gently Argus acts follow this setting in both.
+	#SIMPLE: thermal lag, slower reactivity from the rods, strong Doppler, filtered void feedback, slower boil-off, an automatic power hold once the rods rest. No random incidents or explosions.
+	#REALISTIC: the unmodified physics values, with automatic rod control against xenon (realisticPowerHold). No explosions.
+	#CHAOS: REALISTIC with hydrogen explosions and containment failures allowed. With Argus off (/argus off or autoScram false) they are allowed in every mode.
+	#Allowed Values: SIMPLE, REALISTIC, CHAOS
+	mode = "SIMPLE"
+	#physicsMode REALISTIC only, mode REALISTIC and CHAOS: automatic rod control, like a real plant's. Once the rods rest and the power settles,
+	#it holds that power against xenon and temperature drift, at most 3 $ either way. Needs Argus on.
+	#Off: xenon is yours to compensate with the rods.
+	realisticPowerHold = true
+	#mode SIMPLE with physicsMode REALISTIC: seconds of lag between neutron power and thermal power.
+	# Default: 4.0
+	# Range: 0.0 ~ 60.0
+	thermalTau = 4.0
+	#mode SIMPLE with physicsMode REALISTIC: how fast the reactivity follows the rods, fraction of the stroke per second (0.005 = 0.5 %/s).
+	# Default: 0.005
+	# Range: 1.0E-4 ~ 1.0
+	simpleRodSpeed = 0.005
+	#mode SIMPLE with physicsMode REALISTIC: multiplier of the Doppler (fuel temperature) coefficient.
+	# Default: 1.8
+	# Range: 1.0 ~ 5.0
+	dopplerScale = 1.8
+	#mode SIMPLE with physicsMode REALISTIC: fuel heat-up time constant in seconds (smaller = faster Doppler response).
+	# Default: 3.0
+	# Range: 0.5 ~ 30.0
+	fuelTimeConstant = 3.0
+	#mode SIMPLE with physicsMode REALISTIC: low-pass time constant in seconds of the void (steam fraction) feedback.
+	# Default: 2.0
+	# Range: 0.0 ~ 30.0
+	voidTau = 2.0
+	#mode SIMPLE: multiplier of the water lost to boiling.
+	# Default: 0.4
+	# Range: 0.05 ~ 1.0
+	evaporationScale = 0.4
+	#mode SIMPLE: Argus ignores thermal power changes smaller than this fraction.
+	# Default: 0.03
+	# Range: 0.0 ~ 0.5
+	argusDeadband = 0.03
+	#mode SIMPLE: most rod insertion in percent Argus makes in one correction.
+	# Default: 5
+	# Range: 1 ~ 100
+	argusMaxStep = 5
 
 [steam]
 	#Steam of one sixth of a reactor at full power, millibuckets per second (the plant heat sink is turbinesPerPlant x this).
@@ -157,53 +205,42 @@
 [radiation]
 	#If false, reactors never poison players standing next to them.
 	radiationEffects = true
-	#If false, carrying raw or processed uranium never irradiates the player.
-	itemRadiation = true
-	#Time scale of exposure: one game second counts as this many real seconds of exposure.
-	#Real dose rates from uranium are tiny; without this scale nobody would ever get a dose in a play session.
-	# Default: 20000.0
-	# Range: 0.0 ~ 1.0E9
-	doseTimeScale = 20000.0
-	#How many millisievert of accumulated dose the body repairs every second.
-	# Default: 0.05
-	# Range: 0.0 ~ 1000.0
-	doseRecoveryMsvPerSecond = 0.05
-	#The body clears the accumulated dose by itself: it halves in this many seconds (600 = 10 minutes). 0 turns it off.
-	# Default: 600.0
-	# Range: 0.0 ~ 1.0E7
-	doseHalfLifeSeconds = 600.0
-	#How many centimetres of material one block counts as when radiation passes through it (shielding).
-	# Default: 10.0
-	# Range: 0.1 ~ 1000.0
-	blockThicknessCm = 10.0
+	#Once your health is down to the hearts your dose has made sick (the healthy red ones are gone), you take 1.5 times the
+	#damage, up to twice at 8 Sv: radiation sickness wrecks the bone marrow, and the body can no longer stop bleeding or fight off harm.
+	sickHeartsHurtMore = true
 
 [worldgen]
 	#Chance per chunk of a radioactive cavern (a big cave with uranium ore in the walls) deep underground.
 	# Default: 0.03
 	# Range: 0.0 ~ 1.0
 	cavernChancePerChunk = 0.03
-	#Generate uranium ore.
+	#Generate uranium deposits and radioactive caverns.
 	oreEnabled = true
-	#Chance that a chunk contains a uranium vein at all. Never more than one vein per chunk.
-	# Default: 0.12
+	#Chance that a chunk holds the middle of a uranium deposit: a lens of banded rock with uranium ore, and pitchblende
+	#in its core. Uranium Bloom on the ground and on cave walls above it gives it away.
+	# Default: 0.025
 	# Range: 0.0 ~ 1.0
-	veinChancePerChunk = 0.12
-	#Smallest vein size in blocks.
-	# Default: 1
-	# Range: 1 ~ 64
-	minVeinSize = 1
-	#Largest vein size in blocks.
-	# Default: 3
-	# Range: 1 ~ 64
-	maxVeinSize = 3
-	#Lowest Y level of a vein.
-	# Default: -64
+	depositChancePerChunk = 0.025
+	#How many times more likely a deposit is in a chunk with a mineshaft. Its middle then sits at the height of the corridors.
+	# Default: 5.0
+	# Range: 1.0 ~ 40.0
+	depositMineshaftFactor = 5.0
+	#Smallest horizontal radius of a deposit, in blocks.
+	# Default: 7
+	# Range: 3 ~ 12
+	depositMinRadius = 7
+	#Largest horizontal radius of a deposit, in blocks. 12 at most, so a deposit fits into the chunks around it.
+	# Default: 11
+	# Range: 3 ~ 12
+	depositMaxRadius = 11
+	#Lowest Y level of the middle of a deposit.
+	# Default: -48
 	# Range: -64 ~ 320
-	minY = -64
-	#Highest Y level of a vein.
-	# Default: -40
+	depositMinY = -48
+	#Highest Y level of the middle of a deposit.
+	# Default: 24
 	# Range: -64 ~ 320
-	maxY = -40
+	depositMaxY = 24
 
 #How the Control Desk shows the reactor (each player's own file in multiplayer).
 [display]

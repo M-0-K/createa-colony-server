@@ -1607,15 +1607,15 @@
                  {
                      "name":  "Create: Going Nuclear",
                      "projectID":  1732437,
-                     "fileID":  9714992,
-                     "fileName":  "goingnuclear-0.512-6-1.jar",
+                     "fileID":  10283112,
+                     "fileName":  "goingnuclear-0.612.jar",
                      "kind":  "mod",
                      "side":  "both",
                      "modIds":  [
                                     "goingnuclear"
                                 ],
                      "modVersions":  {
-                                         "goingnuclear":  "0.512-6-1"
+                                         "goingnuclear":  "0.612"
                                      },
                      "dependencies":  [
                                           {
@@ -1623,6 +1623,12 @@
                                               "type":  "required",
                                               "side":  "BOTH",
                                               "range":  "[6.0.0,)"
+                                          },
+                                          {
+                                              "modId":  "isotope",
+                                              "type":  "required",
+                                              "side":  "BOTH",
+                                              "range":  "[0.2.0,0.3.0)"
                                           },
                                           {
                                               "modId":  "minecraft",
@@ -1634,7 +1640,7 @@
                                               "modId":  "neoforge",
                                               "type":  "required",
                                               "side":  "BOTH",
-                                              "range":  "[21.1.256,)"
+                                              "range":  "[21.1.268,)"
                                           }
                                       ]
                  },
@@ -2527,6 +2533,40 @@
                                       ]
                  },
                  {
+                     "name":  "Isotope Lib",
+                     "projectID":  1817761,
+                     "fileID":  10279602,
+                     "fileName":  "isotope-0.2.0.jar",
+                     "kind":  "mod",
+                     "side":  "both",
+                     "modIds":  [
+                                    "isotope"
+                                ],
+                     "modVersions":  {
+                                         "isotope":  "0.2.0"
+                                     },
+                     "dependencies":  [
+                                          {
+                                              "modId":  "goingnuclear",
+                                              "type":  "incompatible",
+                                              "side":  "BOTH",
+                                              "range":  "(,0.612)"
+                                          },
+                                          {
+                                              "modId":  "minecraft",
+                                              "type":  "required",
+                                              "side":  "BOTH",
+                                              "range":  "[1.21.1]"
+                                          },
+                                          {
+                                              "modId":  "neoforge",
+                                              "type":  "required",
+                                              "side":  "BOTH",
+                                              "range":  "[21.1.256,)"
+                                          }
+                                      ]
+                 },
+                 {
                      "name":  "Jade",
                      "projectID":  324717,
                      "fileID":  7545219,
@@ -2970,6 +3010,24 @@
                      "source":  "add.json"
                  },
                  {
+                     "name":  "Moog\u0027s End Structures",
+                     "projectID":  892382,
+                     "fileID":  6918257,
+                     "fileName":  "mes-1.4.6-1.21.jar",
+                     "kind":  "mod",
+                     "side":  "server",
+                     "modIds":  [
+                                    "mes"
+                                ],
+                     "modVersions":  {
+                                         "mes":  "1.4.6-1.21"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
+                 },
+                 {
                      "name":  "Mouse Tweaks",
                      "projectID":  60089,
                      "fileID":  5637846,
@@ -3087,6 +3145,24 @@
                                               "range":  "[21.0.0-beta,)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "Nullscape",
+                     "projectID":  570354,
+                     "fileID":  7078265,
+                     "fileName":  "Nullscape_1.21.x_v1.2.14.jar",
+                     "kind":  "mod",
+                     "side":  "server",
+                     "modIds":  [
+                                    "nullscape"
+                                ],
+                     "modVersions":  {
+                                         "nullscape":  "1.2.14"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  },
                  {
                      "name":  "Oh The Trees You\u0027ll Grow",
@@ -3713,6 +3789,24 @@
                                               "range":  "[21.1.0,)"
                                           }
                                       ]
+                 },
+                 {
+                     "name":  "Sorted - Inventory \u0026 Chest Sorting, Quick Stack",
+                     "projectID":  1595605,
+                     "fileID":  10412727,
+                     "fileName":  "sorted-neoforge-0.4.0-1.21.1.jar",
+                     "kind":  "mod",
+                     "side":  "client",
+                     "modIds":  [
+                                    "sorted"
+                                ],
+                     "modVersions":  {
+                                         "sorted":  "0.4.0+1.21.1"
+                                     },
+                     "dependencies":  [
+
+                                      ],
+                     "source":  "add.json"
                  },
                  {
                      "name":  "Sound Physics Remastered",

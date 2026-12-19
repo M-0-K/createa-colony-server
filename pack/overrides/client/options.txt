@@ -193,3 +193,5 @@ key_key.voice_chat_group:key.keyboard.g:ALT
 key_key.mute_microphone:key.keyboard.m:ALT
 key_key.disable_voice_chat:key.keyboard.n:ALT
 key_key.hide_icons:key.keyboard.h:ALT
+key_key.sorted.quick_sort:key.keyboard.r:CONTROL
+key_key.sorted.search:key.keyboard.grave.accent:CONTROL

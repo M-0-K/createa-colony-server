@@ -21,6 +21,8 @@
     "key.voice_chat_group":                         { "label": "Sprachchat: Gruppen",             "was": "key.keyboard.g",          "key": "key.keyboard.g:ALT",            "why": "G = Feuermodus", "addJson": true },
     "key.mute_microphone":                          { "label": "Sprachchat: Mikro stumm",         "was": "key.keyboard.m",          "key": "key.keyboard.m:ALT",            "why": "M = Weltkarte", "addJson": true },
     "key.disable_voice_chat":                       { "label": "Sprachchat: aus/an",              "was": "key.keyboard.n",          "key": "key.keyboard.n:ALT",            "why": "N = Neuer Wegpunkt", "addJson": true },
-    "key.hide_icons":                               { "label": "Sprachchat: Symbole ausblenden",  "was": "key.keyboard.h",          "key": "key.keyboard.h:ALT",            "why": "H = TaCZ Waffe ansehen", "addJson": true }
+    "key.hide_icons":                               { "label": "Sprachchat: Symbole ausblenden",  "was": "key.keyboard.h",          "key": "key.keyboard.h:ALT",            "why": "H = TaCZ Waffe ansehen", "addJson": true },
+    "key.sorted.quick_sort":                        { "label": "Sorted: Inventar sortieren",      "was": "key.keyboard.r",          "key": "key.keyboard.r:CONTROL",        "why": "R = Waffe nachladen / JEI-Rezept", "addJson": true },
+    "key.sorted.search":                            { "label": "Sorted: Items in Kisten suchen",  "was": "key.keyboard.grave.accent", "key": "key.keyboard.grave.accent:CONTROL", "why": "^ = Effortless Building: Radialmenü", "addJson": true }
   }
 }

@@ -15,11 +15,11 @@ Modpack (Minecraft 1.21.1, NeoForge) auf Basis von *Create'a Colony* (SbeevYT) m
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.3.2 |
+| **Pack-Version** | 1.4.0 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.3.2)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.4.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ### 1. Was du brauchst
 
@@ -77,6 +77,8 @@ Das Pack bringt eine aufgeräumte Tastenbelegung mit, damit sich keine Tasten do
 | Sprachchat: Mikro stumm | `M` | **`Alt + M`** |
 | Sprachchat: aus/an | `N` | **`Alt + N`** |
 | Sprachchat: Symbole ausblenden | `H` | **`Alt + H`** |
+| Sorted: Inventar sortieren | `R` | **`Strg + R`** |
+| Sorted: Items in Kisten suchen | `^` | **`Strg + ^`** |
 
 Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten nur mit Waffe in der Hand, TFMG-Tasten nur im Fahrzeug, JEI-Tasten nur im Rezeptfenster), sind absichtlich so.
 Ändern kannst du alles unter *Optionen → Steuerung → Tastenbelegung*; dort zeigt Minecraft die Taste so an, wie sie auf deiner Tastatur heißt.
@@ -88,6 +90,16 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 **Karte (Xaero's Minimap und World Map):** Was du oder andere Spieler erkundet haben, speichert der Server und schickt es beim Joinen auf deine Karte, auch auf einen zweiten PC. Nur die **Wegpunkte** bleiben lokal auf deinem PC. Höhlen werden nicht geteilt: Unter Tage zeigt die Karte nur, wo du selbst warst.
 
 **Schlafen:** Es reicht, wenn **ein** Spieler schläft, dann ist die Nacht für alle vorbei.
+
+**Kisten sortieren (Sorted, ab 1.4.0):** In jeder Kiste, jedem Fass und jeder Shulkerkiste ist rechts oben ein Sortierknopf. Sortiert wird nach Art: Redstone-Teile zusammen, jede Holzsorte für sich. **Shift + Klick** sortiert in Spalten (eine Sorte pro Spalte), **Strg + Klick** in Zeilen, **Alt + Klick** dicht gepackt. Jede Kiste merkt sich die Anordnung. **Strg + R** sortiert dein Inventar, die Hotbar bleibt dabei, wie sie ist.
+- **Quick Stack:** Knopf im Inventar, räumt alles in die Kisten in der Nähe, in denen schon solche Items liegen. **Alt + Klick** auf ein Item behält es bei dir. Was in eine Kiste gehört, kannst du ihr auch sagen: über der geöffneten Kiste auf das Etikett klicken und z. B. *Holz* wählen.
+- **Suchen:** **Strg + ^** (oder das Feld unter dem Inventar), Namen tippen, Item anklicken: Alle Kisten mit dem Item leuchten auf, auch durch Wände. Die Mod kennt nur Kisten, die du schon einmal geöffnet hast.
+- **Anzeige auf den Kisten:** Ab Werk zeigen nur Shulkerkisten ihren Inhalt. Für Kisten und Fässer: `/sorted config` → Reiter *Labels* → *Chests and Barrels* einschalten. Einen Namen gibst du einer Kiste im Amboss, bevor du sie hinstellst.
+- Rucksäcke und Items, die beim Anklicken ein Fenster öffnen, bleiben beim Sortieren an ihrem Platz. Nach dem Tod sortiert Sorted nichts zurück, das macht schon das Grab. Alle Befehle: `/sorted help`.
+
+**Das End (ab 1.4.0):** Das End erzeugt jetzt *Nullscape*, mit schwebenden Inseln, Bögen und Höhlen. Dazu kommen rund 25 Bauwerke von *Moog's End Structures* mit Beute. Die Hauptinsel mit dem Drachen bleibt, wie sie ist. Wer mit der Elytra weit hinausfliegt, erzeugt viel neues Gelände: lieber gemeinsam in eine Richtung als alle durcheinander, das schont den Server.
+
+**Going Nuclear (ab 1.4.0):** Uran gibt es jetzt als **Lagerstätten** tief unter der Erde (etwa jeder 40. Chunk, Y −48 bis 24, in der Nähe von Minen häufiger), und **radioaktive Höhlen** entstehen. Beides nur in Gelände, das ab 1.4.0 neu erkundet wird. Strahlung macht krank: Mit dem **Dosimeter** (Item) siehst du deine Dosis, die Anzeige oben links gibt es nicht mehr.
 
 ### 6. Chunks geladen halten (Claims)
 
@@ -216,6 +228,8 @@ Server und Client müssen **dieselben Mods** haben, sonst lehnt der Server die V
    ```
    Die GitHub Action baut Client- und Server-ZIP und hängt sie ans Release. Die Webseite verlinkt automatisch das neueste Release.
 5. Admin: `scripts/deploy.sh` auf dem Server ausführen ([ADMIN.md](docs/ADMIN.md#8-updates-die-welt-bleibt-erhalten)).
+
+**Achtung beim nächsten Export:** v1.4.0 wurde ohne Export gebaut (Einträge in `add.json` und `mods.json` von Hand). Bevor `export-pack.ps1` wieder läuft, braucht die Vorlagen-Instanz: *Create: Going Nuclear* 0.612 und *Isotope Lib* 0.2.0 (sonst fällt das Pack auf 0.512 zurück), `config/sorted.pack.json` und die neue `config/goingnuclear-common.toml` aus `pack/overrides/` (der Export löscht und füllt `overrides/*/config` aus der Instanz). Sorted, Nullscape und Moog's End Structures kommen über `add.json` und müssen nicht in die Instanz.
 
 ## Bekannte Punkte (Stand 1.0.2)
 

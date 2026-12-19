@@ -17,7 +17,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-12-08): v1.3.2 erschienen (Abschnitt 8.7), TMM-Wächter scharf
+## Aktueller Stand (2026-12-19): in Betrieb mit v1.3.2, TMM-Wächter scharf. Update auf v1.4.0 offen (Abschnitt 8.8)
 
 | Teil | Stand |
 |---|---|
@@ -319,6 +319,8 @@ Die Ecken dürfen in beliebiger Reihenfolge stehen, die Höhe zählt nicht. Der 
 
 *Create: The Factory Must Grow* und *Create: Going Nuclear* bringen beide Blei mit. Das Datenpaket macht TFMG-Blei zum einzigen: Die Going-Nuclear-Rezepte nehmen jedes Blei (`c:ingots/lead` usw.) und geben TFMG-Blei aus, Going-Nuclear-Bleierz droppt TFMG-Rohblei und entsteht **in neuen Chunks** nicht mehr. Altbestände wandeln Spieler in der Steinsäge 1:1 um. Das Paket wird mit `scripts/make_blei.py` aus den Mod-Jars erzeugt: **Nach einem Update von TFMG oder Going Nuclear neu erzeugen** und committen (Aufruf steht im Skript).
 
+Ab v1.4.0 (Going Nuclear 0.612) nehmen die Going-Nuclear-Rezepte von sich aus jedes Blei. Das Paket ersetzt nur noch die Rezepte, die Blei ausgeben, die Loot-Tabellen der Erze und den Biome-Modifier `goingnuclear:lead_ore` (Pfad `data/goingnuclear/neoforge/biome_modifier/`). Bis 0.512 lagen die Biome-Modifier der Mod in `data/neoforge/biome_modifier/`, einem Ordner, den NeoForge nicht liest: Going-Nuclear-Bleierz, Uran und radioaktive Höhlen sind in der bisherigen Welt **nie entstanden**. Das lag an der Mod, nicht am Paket. Dessen damalige Abschaltung (`data/neoforge/neoforge/biome_modifier/lead_ore.json`) traf eine ID, die es gar nicht gab, und hatte keine Wirkung. Ab 0.612 entstehen Uran-Lagerstätten und radioaktive Höhlen in neuen Chunks, das Bleierz unterdrückt das Paket weiter.
+
 ### 6.6 TMM-Wächter: Bann bei überfälligen Issues (ab v1.3.0)
 
 Regel 6: Wer im TMM-Team ist und verknüpft wurde, ist gebannt, solange ihm in GitLab ein Issue der Gruppe `tmm-racedeveloping` zugewiesen ist, dessen Fälligkeitsdatum vor heute liegt. Das erledigt der Container `createa-colony-tmm-waechter` (`tmm-waechter/waechter.py`) alle 15 Minuten per RCON. Er hebt nur Banns auf, die er selbst gesetzt hat (`tmm/gebannt.json`). Banns von dir bleiben unberührt, auch wenn das Issue erledigt ist.
@@ -369,6 +371,13 @@ docker compose exec mc rcon-cli chunky progress              # Stand und Restzei
 Pausieren mit `chunky pause`, weiter mit `chunky continue` (auch nach einem Neustart). Chunky nimmt sich nur die freie Zeit im Tick, spielen geht nebenbei, ist aber zäher. Rechne mit mehreren Stunden und einigen GB mehr in `data/world` und in den Backups. Danach lohnt eine **Weltgrenze** knapp innerhalb des generierten Bereichs, damit niemand mehr neues Gelände erzeugt: `rcon-cli worldborder center -650 -1389` und `rcon-cli worldborder set 7800`. Die Grenze ist eine Spielregel-Entscheidung (Wildnis ab 1000 Blöcken bleibt), deshalb ist sie nicht voreingestellt.
 
 **Wenn es trotzdem laggt:** während des Lags `rcon-cli spark profiler start --timeout 120` und den Link aus dem Ergebnis an Moritz schicken. Darin steht, welche Mod und welcher Ort die Zeit braucht. Typische Funde: eine Farm mit sehr vielen Tieren (`/mobcaps`, ServerCore), eine riesige Create-Anlage in einem Chunk-Loader, viele Kolonien. Weitere Stellschrauben, alle in `pack/overrides/server/config/servercore/config.yml`: `target-mspt` niedriger (drosselt früher), `min`-Werte der dynamischen Einstellungen. Die Werte `VIEW_DISTANCE`/`SIMULATION_DISTANCE` in `.env` sind die Obergrenzen.
+
+### 6.8 Das End (Nullscape und Moog's End Structures, ab v1.4.0)
+
+*Nullscape* ersetzt das Gelände des End (schwebende Inseln, Bögen, Höhlen), *Moog's End Structures* setzt rund 25 Bauwerke dazu. Beide sind reine Server-Mods (nur Daten, keine neuen Blöcke), die Spieler brauchen sie nicht. Nullscape macht das End 384 statt 256 Blöcke hoch und stellt End-Städte weiter auseinander (Abstand 26 statt 20 Chunks). Neues Gelände entsteht nur in Chunks, die noch nie generiert wurden. Bis v1.3.2 hat niemand das End betreten, deshalb gilt es dort überall. Waren doch schon Chunks da, gibt es an ihrem Rand eine harte Kante zum neuen Gelände.
+
+- **Vor dem Update prüfen**, ob das End schon Chunks hat: `ls data/world/DIM1/region 2>/dev/null | wc -l`. 0 oder Fehler heißt: nichts generiert, alles gut. Sonst vor dem Update nachfragen, ob dort jemand gebaut hat. Wenn nicht: Server stoppen, Backup, `mv data/world/DIM1 backups/DIM1-vor-v1.4.0`, dann das Update. Der Drachenkampf beginnt dann neu.
+- **Last:** Elytra-Flüge erzeugen im End schnell viel neues Gelände. Vorgenerieren geht wie in Abschnitt 6.7, mit `chunky world minecraft:the_end`, `chunky center 0 0` und `chunky radius 3000`.
 
 ## 7. Typische Fehler
 
@@ -596,6 +605,21 @@ v1.3.2 repariert den TMM-Wächter: Minecraft nimmt als Bann-Grund höchstens 256
 1. **Update:** wie in Abschnitt 8.5, Schritt 1, mit `v1.3.2`. Der Server startet einmal kurz neu. Den Wächter startet `deploy.sh` **nicht** neu (seine Einstellungen sind gleich), daher danach: `docker compose restart tmm-waechter`.
 2. **Prüfen:** `docker compose logs --tail 20 tmm-waechter` zeigt „bannen NAME (...): Banned NAME: ...“, `docker compose exec mc rcon-cli banlist players` die Banns.
 3. **Rollback:** `scripts/deploy.sh v1.3.1`.
+
+### 8.8 Checkliste: Update auf v1.4.0
+
+v1.4.0 bringt *Sorted* (Kisten sortieren, nur Client), ein neues End (Abschnitt 6.8, nur Server) und *Create: Going Nuclear* 0.612 mit der neuen Pflicht-Bibliothek *Isotope Lib*. **Neue Mods auf beiden Seiten:** Alle Spieler müssen die Client-ZIP 1.4.0 importieren, Client 1.3.x kommt nicht mehr auf den Server. VPS und Ports bleiben, wie sie sind.
+
+1. **End prüfen** (Abschnitt 6.8): `ls data/world/DIM1/region 2>/dev/null | wc -l`.
+2. **Update:** wie in Abschnitt 8.5, Schritt 1, mit `v1.4.0`. Den TMM-Wächter danach mit `docker compose restart tmm-waechter` neu starten, falls er läuft.
+3. **Prüfen:**
+   ```bash
+   docker compose logs mc | grep -iE "nullscape|isotope|goingnuclear" | head     # Mods geladen
+   docker compose exec mc rcon-cli datapack list enabled                         # file/createa-blei weiter dabei
+   ls data/config/goingnuclear-common.toml.bak* 2>/dev/null                      # leer: Config passt zur neuen Version
+   ```
+   Im Spiel: ins End gehen (oder `rcon-cli execute in minecraft:the_end run tp NAME 0 80 300`). Hinter der Hauptinsel sieht das Gelände anders aus als in Vanilla.
+4. **Rollback:** `scripts/deploy.sh v1.3.2`. Achtung: Was in v1.4.0 im End generiert wurde, bleibt Nullscape-Gelände. Neue Going-Nuclear-Blöcke (Control Desk, Anzeigen …) verschwinden beim Rollback aus der Welt.
 
 ## 9. Backups
 

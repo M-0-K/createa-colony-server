@@ -55,6 +55,16 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 
 **Schlafen:** Es reicht, wenn **ein** Spieler schläft, dann ist die Nacht für alle vorbei.
 
+**Kisten sortieren (Sorted, ab 1.4.0):** In jeder Kiste, jedem Fass und jeder Shulkerkiste ist rechts oben ein Sortierknopf. Sortiert wird nach Art: Redstone-Teile zusammen, jede Holzsorte für sich. **Shift + Klick** sortiert in Spalten (eine Sorte pro Spalte), **Strg + Klick** in Zeilen, **Alt + Klick** dicht gepackt. Jede Kiste merkt sich die Anordnung. **Strg + R** sortiert dein Inventar, die Hotbar bleibt dabei, wie sie ist.
+- **Quick Stack:** Knopf im Inventar, räumt alles in die Kisten in der Nähe, in denen schon solche Items liegen. **Alt + Klick** auf ein Item behält es bei dir. Was in eine Kiste gehört, kannst du ihr auch sagen: über der geöffneten Kiste auf das Etikett klicken und z. B. *Holz* wählen.
+- **Suchen:** **Strg + ^** (oder das Feld unter dem Inventar), Namen tippen, Item anklicken: Alle Kisten mit dem Item leuchten auf, auch durch Wände. Die Mod kennt nur Kisten, die du schon einmal geöffnet hast.
+- **Anzeige auf den Kisten:** Ab Werk zeigen nur Shulkerkisten ihren Inhalt. Für Kisten und Fässer: `/sorted config` → Reiter *Labels* → *Chests and Barrels* einschalten. Einen Namen gibst du einer Kiste im Amboss, bevor du sie hinstellst.
+- Rucksäcke und Items, die beim Anklicken ein Fenster öffnen, bleiben beim Sortieren an ihrem Platz. Nach dem Tod sortiert Sorted nichts zurück, das macht schon das Grab. Alle Befehle: `/sorted help`.
+
+**Das End (ab 1.4.0):** Das End erzeugt jetzt *Nullscape*, mit schwebenden Inseln, Bögen und Höhlen. Dazu kommen rund 25 Bauwerke von *Moog's End Structures* mit Beute. Die Hauptinsel mit dem Drachen bleibt, wie sie ist. Wer mit der Elytra weit hinausfliegt, erzeugt viel neues Gelände: lieber gemeinsam in eine Richtung als alle durcheinander, das schont den Server.
+
+**Going Nuclear (ab 1.4.0):** Uran gibt es jetzt als **Lagerstätten** tief unter der Erde (etwa jeder 40. Chunk, Y −48 bis 24, in der Nähe von Minen häufiger), und **radioaktive Höhlen** entstehen. Beides nur in Gelände, das ab 1.4.0 neu erkundet wird. Strahlung macht krank: Mit dem **Dosimeter** (Item) siehst du deine Dosis, die Anzeige oben links gibt es nicht mehr.
+
 ## 6. Chunks geladen halten (Claims)
 
 Mit **Open Parties and Claims** beanspruchst du Chunks für dich (andere Spieler können dort nichts abbauen, setzen oder aus Kisten nehmen) und kannst sie **geladen halten**, damit Farmen, Create-Maschinen und deine Kolonie weiterlaufen, wenn niemand in der Nähe ist.
