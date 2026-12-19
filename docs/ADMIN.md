@@ -17,7 +17,7 @@ Spieler ──TCP 25565 + UDP 24454──▶ VPS (frps) ◀══ TLS, Port 7000
 
 ---
 
-## Aktueller Stand (2026-12-19): in Betrieb mit v1.3.2, TMM-Wächter scharf. Update auf v1.4.0 offen (Abschnitt 8.8)
+## Aktueller Stand (2026-12-19): in Betrieb mit v1.3.2, TMM-Wächter scharf. Update auf v1.4.1 offen (Abschnitte 8.8 und 8.9, direkt auf v1.4.1 geht)
 
 | Teil | Stand |
 |---|---|
@@ -624,6 +624,14 @@ v1.4.0 bringt *Sorted* (Kisten sortieren, nur Client), ein neues End (Abschnitt 
    ```
    Im Spiel: ins End gehen (oder `rcon-cli execute in minecraft:the_end run tp NAME 0 80 300`). Hinter der Hauptinsel sieht das Gelände anders aus als in Vanilla.
 4. **Rollback:** `scripts/deploy.sh v1.3.2`. Achtung: Was in v1.4.0 im End generiert wurde, bleibt Nullscape-Gelände. Neue Going-Nuclear-Blöcke (Control Desk, Anzeigen …) verschwinden beim Rollback aus der Welt.
+
+### 8.9 Checkliste: Update auf v1.4.1
+
+v1.4.1 bringt das Datenpaket *Gepanzerte Elytra* (Abschnitt 6.9, nur Server) und im Client-Paket ein Profilbild mit Versionsnummer. **Die Mods sind unverändert**, Spieler mit Client 1.4.0 können weiter verbinden. Wer noch auf v1.3.2 ist, geht direkt auf v1.4.1 und arbeitet dabei die Checkliste 8.8 ab (mit `v1.4.1` statt `v1.4.0`).
+
+1. **Update:** `scripts/deploy.sh v1.4.1`, danach `docker compose restart tmm-waechter`.
+2. **Prüfen:** `docker compose exec mc rcon-cli datapack list enabled` nennt `file/createa-elytra` (neben `createa-statistik` und `createa-blei`). Fehlt es, wie in 8.5 beschrieben nach `data/world/datapacks/` kopieren und `rcon-cli reload`.
+3. **Rollback:** `scripts/deploy.sh v1.4.0`, dann `rcon-cli datapack disable "file/createa-elytra"`. Schon gepanzerte Elytren behalten ihre Rüstung, lassen sich aber nicht mehr trennen.
 
 ## 9. Backups
 

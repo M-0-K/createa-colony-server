@@ -10,11 +10,11 @@ title: Mitspielen
 | | |
 |---|---|
 | **Server-Adresse** | `mc.mtm-elcetric.uk` |
-| **Pack-Version** | 1.4.0 |
+| **Pack-Version** | 1.4.1 |
 | **Minecraft** | 1.21.1 mit NeoForge 21.1.268 |
 | **Arbeitsspeicher fürs Spiel** | 8 GB |
 
-**[⬇ Modpack herunterladen (Client-ZIP, Version 1.4.0)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
+**[⬇ Modpack herunterladen (Client-ZIP, Version 1.4.1)](https://github.com/M-0-K/createa-colony-server/releases/latest/download/createa-colony-client.zip)** · [alle Versionen](https://github.com/M-0-K/createa-colony-server/releases)
 
 ## 1. Was du brauchst
 
@@ -93,6 +93,8 @@ Gleiche Tasten, die nur in verschiedenen Situationen wirken (z. B. TaCZ-Tasten n
 - Rucksäcke und Items, die beim Anklicken ein Fenster öffnen, bleiben beim Sortieren an ihrem Platz. Nach dem Tod sortiert Sorted nichts zurück, das macht schon das Grab. Alle Befehle: `/sorted help`.
 
 **Das End (ab 1.4.0):** Das End erzeugt jetzt *Nullscape*, mit schwebenden Inseln, Bögen und Höhlen. Dazu kommen rund 25 Bauwerke von *Moog's End Structures* mit Beute. Die Hauptinsel mit dem Drachen bleibt, wie sie ist. Wer mit der Elytra weit hinausfliegt, erzeugt viel neues Gelände: lieber gemeinsam in eine Richtung als alle durcheinander, das schont den Server.
+
+**Gepanzerte Elytra (ab 1.4.1):** Wirf eine Elytra und einen Brustpanzer (Leder bis Netherit) zusammen auf einen **Amboss**. Daraus wird eine *Gepanzerte Elytra*: Du kannst damit fliegen und hast die Rüstung und die Verzauberungen des Panzers. Wirfst du sie auf einen **Schleifstein**, bekommst du Elytra und Brustpanzer wieder einzeln zurück, so wie sie vorher waren.
 
 **Going Nuclear (ab 1.4.0):** Uran gibt es jetzt als **Lagerstätten** tief unter der Erde (etwa jeder 40. Chunk, Y −48 bis 24, in der Nähe von Minen häufiger), und **radioaktive Höhlen** entstehen. Beides nur in Gelände, das ab 1.4.0 neu erkundet wird. Strahlung macht krank: Mit dem **Dosimeter** (Item) siehst du deine Dosis, die Anzeige oben links gibt es nicht mehr.
 
